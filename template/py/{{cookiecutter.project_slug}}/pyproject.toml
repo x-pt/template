@@ -5,12 +5,12 @@ build-backend = "hatchling.build"
 [project]
 name = "{{cookiecutter.project_slug}}"
 version = "{{cookiecutter.project_version}}"
-description = "{{cookiecutter.project_desc}}"
+description = {{ cookiecutter.project_desc | tojson }}
 readme = "README.md"
 requires-python = ">={{cookiecutter.python_version}}"
-license = "MIT"
+license = "MIT OR Apache-2.0"
 authors = [
-    { name = "{{cookiecutter.full_name}}", email = "{{cookiecutter.email}}" },
+    { name = {{ cookiecutter.full_name | tojson }}, email = {{ cookiecutter.email | tojson }} },
 ]
 classifiers = [
     "Development Status :: 4 - Beta",

@@ -1,20 +1,30 @@
-.PHONY: help init build run test fmt clippy doc image clean
+{% if cookiecutter.crate_type == "bin" -%}
+.PHONY: help init build run test fmt clippy doc image compose-up compose-down clean
+{%- else -%}
+.PHONY: help init build test fmt clippy doc clean
+{%- endif %}
 .DEFAULT_GOAL := help
 
 APP_NAME := {{cookiecutter.project_slug}}
 
 # Init git hooks
 init:
-	@prek install --hook-type commit-msg --hook-type pre-commit --hook-type pre-push
+	@if command -v prek >/dev/null 2>&1; then \
+		prek install --hook-type commit-msg --hook-type pre-commit --hook-type pre-push; \
+	else \
+		echo "prek not found; skipping Git hook installation"; \
+	fi
 
 # Build the project
 build:
 	@cargo build --release
 
+{% if cookiecutter.crate_type == "bin" -%}
 # Run the project
 run:
 	@cargo run
 
+{% endif -%}
 # Run tests
 test:
 	@cargo test
@@ -50,8 +60,8 @@ clean:
 	@cargo clean
 	@rm -rf target
 {%- if cookiecutter.crate_type == "bin" %}
-	@docker compose -f ./compose.yml down -v
-	@docker image rm -f $(APP_NAME)
+	-@docker compose -f ./compose.yml down -v
+	-@docker image rm -f $(APP_NAME)
 {%- endif %}
 
 # Show help

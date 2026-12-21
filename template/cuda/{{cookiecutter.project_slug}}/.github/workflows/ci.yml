@@ -7,6 +7,9 @@ on:
     pull_request:
     workflow_dispatch:
 
+permissions:
+    contents: read
+
 jobs:
     build-and-test:
         runs-on: ubuntu-22.04
@@ -22,13 +25,14 @@ jobs:
                 with:
                     cuda: '12.6.2'
                     method: 'local'
-{% raw %}
             -   name: Check CUDA
+                env:
+                    CUDA_VERSION: {{ "${{ steps.cuda-toolkit.outputs.cuda }}" }}
+                    CUDA_PATH: {{ "${{ steps.cuda-toolkit.outputs.CUDA_PATH }}" }}
                 run: |
-                    echo "Installed cuda version is: ${{steps.cuda-toolkit.outputs.cuda}}"
-                    echo "Cuda install location: ${{steps.cuda-toolkit.outputs.CUDA_PATH}}"
+                    echo "Installed cuda version is: $CUDA_VERSION"
+                    echo "Cuda install location: $CUDA_PATH"
                     nvcc -V
-{% endraw %}
             -   name: Build
                 run: make build
 

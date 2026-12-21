@@ -34,8 +34,13 @@ COMMON_VARS: dict[str, Any] = {
     "email": "email@example.com",
     "full_name": "Firstname Lastname",
     "github_username": "your-org-or-username",
-    # Computed/derived variable
+}
+
+# Computed/derived variables shared by all templates
+COMPUTED_VARS: dict[str, Any] = {
     "__gh_slug": "{{ cookiecutter.github_username }}/{{ cookiecutter.project_slug }}",
+    "__gh_slug_lower": "{{ (cookiecutter.github_username ~ '/' ~ cookiecutter.project_slug) | lower }}",
+    "__project_version_numeric": "{{ cookiecutter.project_version.split('-')[0].split('+')[0] }}",
 }
 
 # Common __prompts__ shared by ALL sub-templates
@@ -133,18 +138,15 @@ def build_cookiecutter_json(template_name: str) -> dict[str, Any]:
     """
     config = TEMPLATE_CONFIGS[template_name]
 
-    # Separate __gh_slug (computed) from other common vars for ordering
-    common_public = {k: v for k, v in COMMON_VARS.items() if k != "__gh_slug"}
-
-    # 1. Common variables (except __gh_slug)
-    result: dict[str, Any] = dict(common_public)
+    # 1. Common variables
+    result: dict[str, Any] = dict(COMMON_VARS)
     # Override the project_desc for this template
     result["project_desc"] = config["desc"]
     # 2. Template-specific variables
     extra_vars: dict[str, Any] = config.get("extra_vars", {})
     result.update(extra_vars)
-    # 3. __gh_slug (computed, placed after template-specific vars)
-    result["__gh_slug"] = COMMON_VARS["__gh_slug"]
+    # 3. Computed variables, placed after template-specific vars
+    result.update(COMPUTED_VARS)
     # 4. __prompts__: common prompts + any template-specific prompts
     prompts = dict(COMMON_PROMPTS)
     extra_prompts: dict[str, str] = config.get("extra_prompts", {})
@@ -173,25 +175,18 @@ def format_cookiecutter_json(data: dict[str, Any], template_name: str) -> str:
     config = TEMPLATE_CONFIGS[template_name]
     extra_keys = list(config.get("extra_vars", {}).keys())
 
-    # Build key ordering: common, extra, __gh_slug, __prompts__, _copy_without_render
+    # Build key ordering: common, extra, computed, __prompts__, _copy_without_render
     all_ordered_keys: list[str] = []
-    # Common vars (excluding __gh_slug, which goes later)
-    for key in COMMON_VARS:
-        if key == "__gh_slug":
-            continue
-        all_ordered_keys.append(key)
-    # Extra vars
+    all_ordered_keys.extend(COMMON_VARS)
     all_ordered_keys.extend(extra_keys)
-    # __gh_slug
-    all_ordered_keys.append("__gh_slug")
-    # __prompts__
+    all_ordered_keys.extend(COMPUTED_VARS)
     all_ordered_keys.append("__prompts__")
-    # _copy_without_render
     if "copy_without_render" in config:
         all_ordered_keys.append("_copy_without_render")
 
     # Insert blank lines between groups
-    group_boundaries = {"__gh_slug", "__prompts__"}
+    computed_keys = list(COMPUTED_VARS)
+    group_boundaries = {computed_keys[0], "__prompts__"}
     if extra_keys:
         group_boundaries.add(extra_keys[0])
     if "copy_without_render" in config:

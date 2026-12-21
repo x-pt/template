@@ -48,7 +48,7 @@ make test
 
 This command will compile the code and run all tests, ensuring all components work as expected.
 
-[Consider adding specific details on the structure of tests, testing strategy, or how to add new tests.]
+Add unit tests next to the code with `#[cfg(test)]` modules, and integration tests under `tests/`.
 
 ## Building the Project
 
@@ -58,7 +58,7 @@ To build the project in release mode, use:
 make build
 ```
 
-This command will generate an optimized executable in the `target/release` directory.
+This command compiles the crate in release mode. Binary crates produce an executable under `target/release/`; library crates produce compiled artifacts there as well.
 
 ## Code Style and Linting
 

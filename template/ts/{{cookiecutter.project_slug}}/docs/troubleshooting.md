@@ -3,10 +3,10 @@
 ## `pnpm: command not found`
 
 Install pnpm from <https://pnpm.io/installation> and verify with
-`pnpm --version`. Alternatively enable it through Corepack:
+`pnpm --version`. Alternatively install it with npm:
 
 ```bash
-corepack enable
+npm install -g pnpm@12.30.1
 ```
 
 ## `pnpm install --frozen-lockfile` fails

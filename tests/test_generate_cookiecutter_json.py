@@ -1,6 +1,13 @@
 """Tests for the cookiecutter.json generator and template configuration integrity."""
 
 import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import tomli as tomllib
+import yaml
 
 from scripts import generate_cookiecutter_json as generator
 
@@ -45,6 +52,8 @@ def test_generated_cookiecutter_json_is_valid_and_has_prompts() -> None:
             assert variable in data
             assert variable in prompts
         assert "__gh_slug" in data
+        assert "__gh_slug_lower" in data
+        assert "__project_version_numeric" in data
 
 
 def test_copy_without_render_only_on_cxx() -> None:
@@ -66,3 +75,99 @@ def test_extra_vars_have_expected_defaults() -> None:
     assert generator.build_cookiecutter_json("rs")["crate_type"] == ["bin", "lib"]
     assert generator.build_cookiecutter_json("cxx")["cxx_build_tool"] == ["cmake", "xmake"]
     assert generator.build_cookiecutter_json("cuda")["cxx_build_tool"] == ["cmake", "xmake"]
+
+
+def _cookiecutter_executable() -> Path:
+    executable = Path(sys.executable).with_name("cookiecutter")
+    assert executable.exists(), f"cookiecutter executable not found at {executable}"
+    return executable
+
+
+def _run_cookiecutter(
+    template: str,
+    context: dict[str, str],
+    output_dir: Path,
+    extra_args: list[str] | None = None,
+) -> subprocess.CompletedProcess[str]:
+    config_path = output_dir / "context.yml"
+    config_path.parent.mkdir(parents=True, exist_ok=True)
+    config_path.write_text(yaml.safe_dump({"default_context": context}), encoding="utf-8")
+    env = os.environ.copy()
+    env["HUSKY"] = "0"
+    return subprocess.run(
+        [
+            str(_cookiecutter_executable()),
+            "--no-input",
+            "--config-file",
+            str(config_path),
+            "-o",
+            str(output_dir / template),
+            str(generator.ROOT / "template" / template),
+            *(extra_args or []),
+        ],
+        capture_output=True,
+        text=True,
+        env=env,
+        check=False,
+    )
+
+
+def test_special_characters_generate_valid_projects(tmp_path: Path) -> None:
+    """Quotes, colons, pre-release versions, and uppercase owners render valid files."""
+    context = {
+        "project_name": 'My: "Special" Project',
+        "project_slug": "special-test",
+        "package_name": "special_test",
+        "project_desc": 'A "quoted" description: with colon #hash and \\ slash',
+        "project_version": "1.2.3-alpha.1",
+        "email": "author@example.com",
+        "full_name": 'Ada "The Count" Lovelace',
+        "github_username": "X-Pt-Org",
+    }
+    for template in ("py", "ts", "rs", "go", "cxx", "cuda"):
+        result = _run_cookiecutter(template, context, tmp_path)
+        assert result.returncode == 0, f"{template}: {result.stdout}\n{result.stderr}"
+        project = tmp_path / template / "special-test"
+        assert (project / ".git" / "HEAD").read_text(encoding="utf-8").strip() == "ref: refs/heads/main"
+
+        for json_file in project.rglob("*.json"):
+            json.loads(json_file.read_text(encoding="utf-8"))
+        for toml_file in project.rglob("*.toml"):
+            tomllib.loads(toml_file.read_text(encoding="utf-8"))
+        for pattern in ("*.yml", "*.yaml"):
+            for yaml_file in project.rglob(pattern):
+                list(yaml.safe_load_all(yaml_file.read_text(encoding="utf-8")))
+
+        docker = (project / ".github" / "workflows" / "docker.yml").read_text(encoding="utf-8")
+        assert "ghcr.io/x-pt-org/special-test" in docker
+        release = yaml.safe_load((project / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8"))
+        assert release["name"].endswith(" Release")
+        if template in {"cxx", "cuda"}:
+            cmake = (project / "CMakeLists.txt").read_text(encoding="utf-8")
+            assert "VERSION 1.2.3" in cmake
+            assert 'DESCRIPTION "A \\"quoted\\" description: with colon #hash and \\\\ slash"' in cmake
+
+
+def test_invalid_context_is_rejected(tmp_path: Path) -> None:
+    """Invalid template options fail cleanly without leaving a generated project."""
+    config_cases = [
+        ("py", {"python_version": "3.9"}),
+        ("go", {"go_version": "1.22"}),
+        ("ts", {"node_version": "18"}),
+    ]
+    cli_cases = [
+        ("cxx", ["cxx_build_tool=make"]),
+        ("rs", ['crate_type=bin"; __import__("os").system("true") #']),
+    ]
+    for template, override in config_cases:
+        output_dir = tmp_path / template
+        result = _run_cookiecutter(template, override, output_dir)
+        assert result.returncode != 0, f"{template} unexpectedly accepted {override}"
+        generated_root = output_dir / template
+        assert not generated_root.exists() or not any(generated_root.iterdir())
+    for template, extra_args in cli_cases:
+        output_dir = tmp_path / f"{template}-cli"
+        result = _run_cookiecutter(template, {}, output_dir, extra_args=extra_args)
+        assert result.returncode != 0, f"{template} unexpectedly accepted {extra_args}"
+        generated_root = output_dir / template
+        assert not generated_root.exists() or not any(generated_root.iterdir())

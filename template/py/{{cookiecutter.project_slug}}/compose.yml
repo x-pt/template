@@ -3,11 +3,4 @@ services:
         build: .
         image: {{cookiecutter.project_slug}}
         ports:
-            - 8000:8000
-
-networks:
-    {{cookiecutter.project_slug}}-net:
-        name: {{cookiecutter.project_slug}}-net
-        ipam:
-            config:
-                -   subnet: 172.16.238.0/24
+            - "127.0.0.1:8000:8000"

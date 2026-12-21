@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.22)
 
 project({{cookiecutter.project_slug}}
-        VERSION {{cookiecutter.project_version}}
-        DESCRIPTION "{{cookiecutter.project_desc}}"
+        VERSION {{cookiecutter.__project_version_numeric}}
+        DESCRIPTION "{{ cookiecutter.project_desc | replace('\\', '\\\\') | replace('"', '\\"') }}"
         HOMEPAGE_URL "https://github.com/{{cookiecutter.__gh_slug}}"
         LANGUAGES CXX CUDA
 )

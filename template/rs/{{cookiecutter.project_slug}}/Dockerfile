@@ -18,7 +18,7 @@ COPY . .
 RUN cargo build --release
 
 # Stage 2: Create a minimal image using distroless for running the app
-FROM gcr.io/distroless/cc-debian12
+FROM gcr.io/distroless/cc-debian12:nonroot
 
 # Create app directory
 WORKDIR /app
@@ -26,8 +26,7 @@ WORKDIR /app
 # Copy the built executable from the builder stage
 COPY --from=builder /app/target/release/{{ cookiecutter.project_slug }} /app/
 
-# Expose the port (for example, 8080)
-EXPOSE 8080
+USER nonroot:nonroot
 
 # Run the binary
 CMD ["./{{ cookiecutter.project_slug }}"]

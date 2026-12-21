@@ -18,6 +18,7 @@ target("{{cookiecutter.package_name}}_lib")
     add_packages("cuda")
     add_links("cudart", "cublas")
     add_cugencodes("sm_75", "sm_80", "sm_86", "sm_89", "sm_90")
+    add_cuflags("-std=c++{{cookiecutter.cuda_standard_version}}")
 
 -- Define the target for the executable
 target("{{cookiecutter.project_slug}}")

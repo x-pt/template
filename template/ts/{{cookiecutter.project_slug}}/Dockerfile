@@ -2,7 +2,7 @@ FROM node:{{cookiecutter.node_version}}-bookworm AS builder
 
 WORKDIR /app
 
-RUN corepack enable
+RUN npm install -g pnpm@12.30.1
 
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile --ignore-scripts
@@ -17,11 +17,15 @@ RUN pnpm test
 
 FROM node:{{cookiecutter.node_version}}-bookworm-slim
 
-LABEL author="{{cookiecutter.full_name}}"
+LABEL author="{{ cookiecutter.full_name | replace('\\', '\\\\') | replace('"', '\\"') }}"
 
 WORKDIR /app
 
-COPY --from=builder /app/package.json ./
-COPY --from=builder /app/dist ./dist
+ENV NODE_ENV=production
+
+COPY --from=validator /app/package.json ./
+COPY --from=validator /app/dist ./dist
+
+USER node
 
 CMD ["node", "dist/index.js"]

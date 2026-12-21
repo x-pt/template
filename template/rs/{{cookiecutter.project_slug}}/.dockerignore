@@ -1,5 +1,9 @@
 # all start with .(dot), including directories and files
 .*
+**/.*
+**/.env*
+**/*.pem
+**/*.key
 CHANGELOG.md
 CODE_OF_CONDUCT.md
 compose.yml

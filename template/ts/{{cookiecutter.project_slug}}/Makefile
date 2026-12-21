@@ -38,8 +38,8 @@ compose-down:
 # Clean build artifacts
 clean:
 	@rm -rf dist coverage lib *.tsbuildinfo
-	@docker compose -f ./compose.yml down -v
-	@docker image rm -f $(APP_NAME)
+	-@docker compose -f ./compose.yml down -v
+	-@docker image rm -f $(APP_NAME)
 
 # Show help
 help:

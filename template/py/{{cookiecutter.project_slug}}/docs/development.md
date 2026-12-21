@@ -65,7 +65,7 @@ make test
 
 This command will execute the test suite using `pytest`, ensuring all components work as expected.
 
-[Consider adding specific details on the structure of tests, testing strategy, or how to add new tests.]
+Tests live in `tests/` and use `pytest`; add new test modules following the `test_*.py` naming convention.
 
 ## Building the Project
 

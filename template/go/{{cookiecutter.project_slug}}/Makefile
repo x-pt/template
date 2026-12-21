@@ -32,8 +32,8 @@ lint:
 # clean
 clean:
 	@rm -rf bin
-	@docker compose -f ./compose.yml down -v
-	@docker image rm -f $(APP_NAME)
+	-@docker compose -f ./compose.yml down -v
+	-@docker image rm -f $(APP_NAME)
 
 # Show help
 help:

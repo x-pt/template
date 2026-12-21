@@ -1,3 +1,3 @@
 # Code of Conduct
 
-This project adheres to the [TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html).
+This project follows the [Contributor Covenant Code of Conduct, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/).

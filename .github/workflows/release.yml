@@ -5,6 +5,9 @@ on:
         tags:
             - "v*.*.*"
 
+permissions:
+    contents: write
+
 jobs:
     changelog:
         runs-on: ubuntu-latest
@@ -29,13 +32,16 @@ jobs:
 
             -   name: Commit Changelog
                 run: |
-                    git config user.name 'Mystic'
-                    git config user.email '215104920@qq.com'
-                    set +e
+                    git config user.name 'github-actions[bot]'
+                    git config user.email 'github-actions[bot]@users.noreply.github.com'
                     git switch main
                     git add CHANGELOG.md
-                    git commit -m "chore(release-bot): prepare for release notes on ${CURRENT_TAG}"
-                    git push
+                    if git diff --cached --quiet; then
+                        echo "No changelog changes to commit"
+                    else
+                        git commit -m "chore(release-bot): prepare for release notes on ${CURRENT_TAG}"
+                        git push
+                    fi
 
     release:
         runs-on: ubuntu-latest

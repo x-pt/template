@@ -11,6 +11,8 @@
     "crate_type": ["bin", "lib"],
 
     "__gh_slug": "{{ cookiecutter.github_username }}/{{ cookiecutter.project_slug }}",
+    "__gh_slug_lower": "{{ (cookiecutter.github_username ~ '/' ~ cookiecutter.project_slug) | lower }}",
+    "__project_version_numeric": "{{ cookiecutter.project_version.split('-')[0].split('+')[0] }}",
 
     "__prompts__": {
         "project_name": "Enter your project name",

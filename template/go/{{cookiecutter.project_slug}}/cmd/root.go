@@ -13,7 +13,7 @@ var cfgFile string
 
 var rootCmd = &cobra.Command{
 	Use:     "{{cookiecutter.project_slug}}",
-	Short:   "{{cookiecutter.project_desc}}",
+	Short:   {{ cookiecutter.project_desc | tojson }},
 	Version: "{{cookiecutter.project_version}}",
 	Long: `A long desc for the {{cookiecutter.project_slug}}.
 Such as:

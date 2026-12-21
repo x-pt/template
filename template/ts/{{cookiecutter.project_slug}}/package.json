@@ -1,13 +1,13 @@
 {
     "name": "{{cookiecutter.project_slug}}",
     "version": "{{cookiecutter.project_version}}",
-    "description": "{{cookiecutter.project_desc}}",
-    "author": "{{cookiecutter.full_name}}",
+    "description": {{ cookiecutter.project_desc | tojson }},
+    "author": {{ cookiecutter.full_name | tojson }},
     "repository": {
         "type": "git",
         "url": "git+https://github.com/{{cookiecutter.__gh_slug}}"
     },
-    "license": "MIT",
+    "license": "MIT OR Apache-2.0",
     "main": "dist/index.js",
     "types": "dist/index.d.ts",
     "files": [

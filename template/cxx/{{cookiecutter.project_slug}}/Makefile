@@ -5,7 +5,11 @@ APP_NAME := {{cookiecutter.project_slug}}
 
 # init
 init:
-	@prek install --hook-type commit-msg --hook-type pre-commit --hook-type pre-push
+	@if command -v prek >/dev/null 2>&1; then \
+		prek install --hook-type commit-msg --hook-type pre-commit --hook-type pre-push; \
+	else \
+		echo "prek not found; skipping Git hook installation"; \
+	fi
 
 # compile and build
 build:
@@ -39,8 +43,8 @@ compose-down:
 # Clean build artifacts
 clean:
 	@rm -rf build
-	@docker compose -f ./compose.yml down -v
-	@docker image rm -f $(APP_NAME)
+	-@docker compose -f ./compose.yml down -v
+	-@docker image rm -f $(APP_NAME)
 
 # Show help
 help:

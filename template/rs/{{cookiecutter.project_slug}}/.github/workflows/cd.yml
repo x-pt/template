@@ -5,11 +5,16 @@ on:
         tags:
             - 'v*.*.*'
 
+permissions:
+    contents: read
+
 jobs:
 {%- if cookiecutter.crate_type == "bin" %}
     publish:
         name: Publishing for {{ "${{ matrix.job.os }}" }}
         runs-on: {{ "${{ matrix.job.os }}" }}
+        permissions:
+            contents: write
         strategy:
             fail-fast: false
             matrix:
@@ -77,6 +82,8 @@ jobs:
     publish-cargo:
         name: Publishing to Cargo
         runs-on: ubuntu-latest
+        permissions:
+            contents: read
         steps:
             -   name: Checkout repository
                 uses: actions/checkout@v7

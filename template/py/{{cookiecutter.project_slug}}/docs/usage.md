@@ -24,5 +24,7 @@ Run the example server:
 uv run python src/{{cookiecutter.package_name}}/app.py
 ```
 
-The server listens on port `8000` by default. Override the port in code by
-calling `run_server(port=...)` from `{{cookiecutter.package_name}}.app`.
+The server listens on `127.0.0.1:8000` by default and returns a JSON status
+payload (`{"status": "ok"}`). Set the `HOST` environment variable to `0.0.0.0`
+to listen on all interfaces, or call `run_server(host=..., port=...)` from
+`{{cookiecutter.package_name}}.app`.

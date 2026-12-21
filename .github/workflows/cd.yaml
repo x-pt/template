@@ -5,8 +5,12 @@ on:
         branches: [ main ]
     workflow_dispatch:  # Allow the workflow to be triggered manually
 
+permissions:
+    contents: read
+
 jobs:
     deployment:
+        if: github.ref == 'refs/heads/main'
         runs-on: ubuntu-latest
         strategy:
             matrix:

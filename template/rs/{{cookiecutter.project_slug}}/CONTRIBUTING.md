@@ -39,7 +39,7 @@ If the required subsection does not exist yet under **Unreleased**, create it!
 
 ### Set up
 
-This is no different from other Python projects.
+This is no different from other Rust projects.
 
 ```shell
 git clone https://github.com/{{cookiecutter.__gh_slug}}
@@ -48,3 +48,7 @@ make test
 ```
 
 ### Useful Commands
+
+- `make init`: install dependencies and Git hooks
+- `make test`: run the test suite
+- `make build`: build the project

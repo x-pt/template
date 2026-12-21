@@ -48,3 +48,7 @@ make test
 ```
 
 ### Useful Commands
+
+- `make init`: install dependencies and Git hooks
+- `make test`: run the test suite
+- `make build`: build the project

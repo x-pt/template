@@ -53,6 +53,22 @@ jobs:
                     uv run cookiecutter --no-input --directory template/py -o /tmp/nested-check .
                     test -d /tmp/nested-check/my-awesome-project
 
+            -   uses: actions/setup-go@v7
+                with:
+                    go-version: "stable"
+                    cache: false
+
+            -   name: Lint GitHub Actions workflows
+                run: |
+                    go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+                    ACTIONLINT="$(go env GOPATH)/bin/actionlint"
+                    "$ACTIONLINT" .github/workflows/*.yml .github/workflows/*.yaml
+                    for dir in /tmp/generated/* /tmp/nested-check/*; do
+                        if [ -d "$dir/.github/workflows" ]; then
+                            "$ACTIONLINT" "$dir"/.github/workflows/*.yml
+                        fi
+                    done
+
     python:
         name: Python template
         runs-on: ubuntu-latest
@@ -109,6 +125,7 @@ jobs:
                     uvx --from cookiecutter==2.7.1 cookiecutter --no-input --config-file .github/configs/template_inputs_rs.yml -o /tmp/generated-lib template/rs crate_type=lib
                     test ! -e /tmp/generated-lib/example-rs/Dockerfile
                     test ! -e /tmp/generated-lib/example-rs/compose.yml
+                    test ! -e /tmp/generated-lib/example-rs/.github/workflows/docker.yml
             -   uses: dtolnay/rust-toolchain@stable
                 with:
                     components: rustfmt, clippy

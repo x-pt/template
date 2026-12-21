@@ -1,4 +1,4 @@
-.PHONY: help init sync build test lint ruff type allure image compose-up compose-down clean
+.PHONY: help init sync build test lint ruff type image compose-up compose-down clean
 .DEFAULT_GOAL := help
 
 APP_NAME := {{cookiecutter.project_slug}}
@@ -33,10 +33,6 @@ ruff:
 type:
 	@uv run ty check .
 
-# Allure report
-allure:
-	@allure serve allure-results
-
 # Build image
 image:
 	@docker image build -t $(APP_NAME) .
@@ -51,9 +47,9 @@ compose-down:
 
 # Clean build artifacts
 clean:
-	@rm -rf build dist *.egg-info htmlcov .coverage coverage.xml coverage.lcov
-	@docker compose -f ./compose.yml down -v
-	@docker image rm -f $(APP_NAME)
+	@rm -rf build dist *.egg-info htmlcov allure-results .coverage coverage.xml coverage.lcov
+	-@docker compose -f ./compose.yml down -v
+	-@docker image rm -f $(APP_NAME)
 
 # Show help
 help:
