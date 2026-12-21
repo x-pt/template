@@ -19,7 +19,7 @@ jobs:
 
             -   name: Get Tag Version
                 id: tag_version
-                run: echo "CURRENT_TAG=${GITHUB_REF#refs/tags/}" >> $GITHUB_ENV
+                run: echo "CURRENT_TAG=${GITHUB_REF#refs/tags/}" >> ""
 
             -   name: Generate Full Changelog
                 uses: orhun/git-cliff-action@v4.9.1
