@@ -3,7 +3,7 @@ name: Build and Push Docker Image
 on:
     push:
         tags:
-            - '^v[0-9]+\.[0-9]+\.[0-9]+.*$'
+            - 'v*.*.*'
 
 jobs:
     docker:
@@ -11,26 +11,26 @@ jobs:
         steps:
             -
                 name: Checkout
-                uses: actions/checkout@v5
+                uses: actions/checkout@v7
             -
                 name: Acquire tag name
                 run: echo "RELEASE_VERSION=${GITHUB_REF_NAME#refs/*/}" >> $GITHUB_ENV
             -
                 name: Set up QEMU
-                uses: docker/setup-qemu-action@v3
+                uses: docker/setup-qemu-action@v4.4.0
             -
                 name: Set up Docker Buildx
-                uses: docker/setup-buildx-action@v3
+                uses: docker/setup-buildx-action@v4.4.1
             -
                 name: Login to GitHub Container Registry
-                uses: docker/login-action@v3
+                uses: docker/login-action@v4.8.0
                 with:
                     registry: ghcr.io
                     username: {{ "${{ github.repository_owner }}" }}
                     password: {{ "${{ secrets.GITHUB_TOKEN }}" }}
             -
                 name: Build and Export to Docker
-                uses: docker/build-push-action@v6
+                uses: docker/build-push-action@v7.4.0
                 with:
                     context: .
                     load: true
@@ -40,11 +40,20 @@ jobs:
             -
                 name: Test it before Push
                 run: |
-                    docker run --rm ghcr.io/{{cookiecutter.__gh_slug}}:latest
-                    docker run --rm ghcr.io/{{cookiecutter.__gh_slug}}:${GITHUB_REF_NAME:1}
+                    IMAGE="ghcr.io/{{cookiecutter.__gh_slug}}:${GITHUB_REF_NAME:1}"
+                    docker run --rm -d --name app-test -p 18000:8000 "$IMAGE"
+                    trap 'docker rm -f app-test' EXIT
+                    for _ in $(seq 1 15); do
+                        if curl -fsS http://127.0.0.1:18000/ >/dev/null; then
+                            exit 0
+                        fi
+                        sleep 1
+                    done
+                    docker logs app-test
+                    exit 1
             -
                 name: Build and Push
-                uses: docker/build-push-action@v6
+                uses: docker/build-push-action@v7.4.0
                 with:
                     context: .
                     platforms: linux/amd64,linux/arm64

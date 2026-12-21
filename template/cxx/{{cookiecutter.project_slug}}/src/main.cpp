@@ -7,7 +7,7 @@
 int main(int argc, char* argv[]) {
     try {
         // Define the options
-        cxxopts::Options options("MyProgram", "A simple HTTP server with command-line options");
+        cxxopts::Options options("{{cookiecutter.project_slug}}", "A simple HTTP server with command-line options");
 
         // Add command-line options
         options.add_options()

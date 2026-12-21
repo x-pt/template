@@ -1,0 +1,29 @@
+[project]
+name = "x-pt-template"
+version = "0.1.0"
+description = "Cookiecutter templates for x-pt projects"
+requires-python = ">=3.10"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "cookiecutter>=2.7.1",
+    "prek>=0.6.2",
+    "pytest>=8.3.5",
+    "ruff>=0.17.8",
+    "rumdl>=0.4.3",
+    "ty>=1.5.0",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+extend-exclude = ["template"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C4", "SIM", "RUF", "PT", "LOG"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

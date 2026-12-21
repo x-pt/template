@@ -10,7 +10,7 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             -   name: Checkout Code
-                uses: actions/checkout@v5
+                uses: actions/checkout@v7
                 with:
                     fetch-depth: 0
 
@@ -19,7 +19,7 @@ jobs:
                 run: echo "CURRENT_TAG=${GITHUB_REF#refs/tags/}" >> $GITHUB_ENV
 
             -   name: Generate Full Changelog
-                uses: orhun/git-cliff-action@v4
+                uses: orhun/git-cliff-action@v4.9.1
                 with:
                     config: cliff.toml
                     args: --verbose
@@ -41,13 +41,13 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             -   name: Checkout Code
-                uses: actions/checkout@v5
+                uses: actions/checkout@v7
                 with:
                     fetch-depth: 0
 
             -   name: Generate Latest Release Notes
                 id: latest_release_notes
-                uses: orhun/git-cliff-action@v4
+                uses: orhun/git-cliff-action@v4.9.1
                 with:
                     config: cliff.toml
                     args: --latest --strip all

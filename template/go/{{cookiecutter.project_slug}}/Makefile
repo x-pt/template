@@ -1,12 +1,11 @@
-.PHONY: help init image run build test
+.PHONY: help init image run build test lint clean
 .DEFAULT_GOAL := help
 
 APP_NAME := {{cookiecutter.project_slug}}
-APP_PATH=.
 
 # init
 init:
-	@go mod tidy; go get -u ./...
+	@go mod download
 
 # build image
 image:
@@ -14,15 +13,27 @@ image:
 
 # run
 run:
-	@go run $(APP_PATH)/main.go
+	@go run .
 
 # build
 build:
-	@go build -trimpath -ldflags="-w -s" -o bin/ $(APP_PATH)
+	@mkdir -p bin
+	@go build -trimpath -ldflags="-w -s" -o bin/ .
 
 # test
 test:
 	@go test -v ./...
+
+# lint
+lint:
+	@go vet ./...
+	@test -z "$$(gofmt -l .)"
+
+# clean
+clean:
+	@rm -rf bin
+	@docker compose -f ./compose.yml down -v
+	@docker image rm -f $(APP_NAME)
 
 # Show help
 help:

@@ -1,11 +1,19 @@
-.PHONY: help build test fmt clippy doc image clean
+.PHONY: help init build run test fmt clippy doc image clean
 .DEFAULT_GOAL := help
 
 APP_NAME := {{cookiecutter.project_slug}}
 
+# Init git hooks
+init:
+	@prek install --hook-type commit-msg --hook-type pre-commit --hook-type pre-push
+
 # Build the project
 build:
 	@cargo build --release
+
+# Run the project
+run:
+	@cargo run
 
 # Run tests
 test:
@@ -24,6 +32,7 @@ doc:
 	@cargo doc --no-deps
 
 # Build image
+{%- if cookiecutter.crate_type == "bin" %}
 image:
 	@docker image build -t $(APP_NAME) .
 
@@ -34,13 +43,16 @@ compose-up:
 # Shutdown a compose service
 compose-down:
 	@docker compose -f ./compose.yml down
+{%- endif %}
 
 # Clean build artifacts
 clean:
 	@cargo clean
 	@rm -rf target
+{%- if cookiecutter.crate_type == "bin" %}
 	@docker compose -f ./compose.yml down -v
 	@docker image rm -f $(APP_NAME)
+{%- endif %}
 
 # Show help
 help:

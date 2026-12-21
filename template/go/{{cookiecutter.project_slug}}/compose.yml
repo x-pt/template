@@ -1,11 +1,4 @@
-service:
-    {{cookiecutter.package_name}}:
+services:
+    {{cookiecutter.project_slug}}:
         build: .
         image: {{cookiecutter.project_slug}}
-
-networks:
-    {{cookiecutter.package_name}}-net:
-        name: {{cookiecutter.package_name}}-net
-        ipam:
-            config:
-                -   subnet: 172.16.238.0/24

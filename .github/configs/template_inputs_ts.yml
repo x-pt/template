@@ -9,4 +9,4 @@ default_context:
     project_version: 0.0.1
 
     # Node
-    node_version: 20
+    node_version: 24

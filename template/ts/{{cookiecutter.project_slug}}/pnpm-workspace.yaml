@@ -1,0 +1,4 @@
+allowBuilds:
+  "@parcel/watcher": true
+minimumReleaseAgeExclude:
+  - lint-staged@17.7.1

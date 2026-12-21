@@ -1,13 +1,11 @@
 [package]
 name = "{{cookiecutter.project_slug}}"
 version = "{{cookiecutter.project_version}}"
-edition = "2021"
+edition = "2024"
+rust-version = "1.85"
+authors = ["{{cookiecutter.full_name}} <{{cookiecutter.email}}>"]
 description = "{{cookiecutter.project_desc}}"
 repository = "https://github.com/{{cookiecutter.__gh_slug}}"
-homepage = "https://github.com/{{cookiecutter.__gh_slug}}"
 license = "MIT OR Apache-2.0"
 
 [dependencies]
-
-[dev-dependencies]
-husky-rs = "0.1.0"

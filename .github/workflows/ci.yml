@@ -1,0 +1,242 @@
+name: CI
+
+on:
+    push:
+        branches:
+            - main
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+env:
+    UV_VERSION: "0.14.0"
+
+jobs:
+    repository:
+        name: Repository checks
+        runs-on: ubuntu-latest
+        steps:
+            -   uses: actions/checkout@v7
+
+            -   uses: astral-sh/setup-uv@v10
+                with:
+                    version: ${{ env.UV_VERSION }}
+                    enable-cache: true
+
+            -   name: Sync development environment
+                run: uv sync --locked
+
+            -   name: Lint, type check, and test
+                run: make check
+
+            -   name: Generate all template variants and validate Compose files
+                run: |
+                    set -euo pipefail
+                    mkdir -p /tmp/generated
+                    while read -r template config; do
+                        uv run cookiecutter --no-input --config-file "$config" -o /tmp/generated "$template"
+                    done <<'EOF'
+                    template/cuda .github/configs/template_inputs_cuda_cmake.yml
+                    template/cuda .github/configs/template_inputs_cuda_xmake.yml
+                    template/cxx .github/configs/template_inputs_cxx_cmake.yml
+                    template/cxx .github/configs/template_inputs_cxx_xmake.yml
+                    template/go .github/configs/template_inputs_go.yml
+                    template/py .github/configs/template_inputs_py.yml
+                    template/rs .github/configs/template_inputs_rs.yml
+                    template/ts .github/configs/template_inputs_ts.yml
+                    EOF
+                    for project in /tmp/generated/*; do
+                        docker compose -f "$project/compose.yml" config >/dev/null
+                    done
+                    uv run cookiecutter --no-input --directory template/py -o /tmp/nested-check .
+                    test -d /tmp/nested-check/my-awesome-project
+
+    python:
+        name: Python template
+        runs-on: ubuntu-latest
+        steps:
+            -   uses: actions/checkout@v7
+            -   uses: astral-sh/setup-uv@v10
+                with:
+                    version: ${{ env.UV_VERSION }}
+                    enable-cache: true
+            -   name: Generate template
+                run: uvx --from cookiecutter==2.7.1 cookiecutter --no-input --config-file .github/configs/template_inputs_py.yml -o /tmp/generated template/py
+            -   name: Build, lint, type check, and test
+                run: |
+                    cd /tmp/generated/example-py
+                    make sync
+                    make lint
+                    make type
+                    make build
+                    make test
+
+    go:
+        name: Go template
+        runs-on: ubuntu-latest
+        steps:
+            -   uses: actions/checkout@v7
+            -   uses: astral-sh/setup-uv@v10
+                with:
+                    version: ${{ env.UV_VERSION }}
+            -   name: Generate template
+                run: uvx --from cookiecutter==2.7.1 cookiecutter --no-input --config-file .github/configs/template_inputs_go.yml -o /tmp/generated template/go
+            -   uses: actions/setup-go@v7
+                with:
+                    go-version-file: /tmp/generated/example-go/go.mod
+                    cache: false
+            -   name: Build, lint, and test
+                run: |
+                    cd /tmp/generated/example-go
+                    make init
+                    make lint
+                    make build
+                    make test
+
+    rust:
+        name: Rust template
+        runs-on: ubuntu-latest
+        steps:
+            -   uses: actions/checkout@v7
+            -   uses: astral-sh/setup-uv@v10
+                with:
+                    version: ${{ env.UV_VERSION }}
+            -   name: Generate bin and lib templates
+                run: |
+                    uvx --from cookiecutter==2.7.1 cookiecutter --no-input --config-file .github/configs/template_inputs_rs.yml -o /tmp/generated-bin template/rs
+                    uvx --from cookiecutter==2.7.1 cookiecutter --no-input --config-file .github/configs/template_inputs_rs.yml -o /tmp/generated-lib template/rs crate_type=lib
+                    test ! -e /tmp/generated-lib/example-rs/Dockerfile
+                    test ! -e /tmp/generated-lib/example-rs/compose.yml
+            -   uses: dtolnay/rust-toolchain@stable
+                with:
+                    components: rustfmt, clippy
+            -   name: Check bin template
+                run: |
+                    cd /tmp/generated-bin/example-rs
+                    cargo fmt --all --check
+                    cargo clippy --all-targets --all-features -- -D warnings
+                    cargo test
+            -   name: Check lib template
+                run: |
+                    cd /tmp/generated-lib/example-rs
+                    cargo fmt --all --check
+                    cargo clippy --all-targets --all-features -- -D warnings
+                    cargo test
+
+    typescript:
+        name: TypeScript template
+        runs-on: ubuntu-latest
+        env:
+            HUSKY: "0"
+        steps:
+            -   uses: actions/checkout@v7
+            -   uses: astral-sh/setup-uv@v10
+                with:
+                    version: ${{ env.UV_VERSION }}
+            -   name: Generate template
+                run: uvx --from cookiecutter==2.7.1 cookiecutter --no-input --config-file .github/configs/template_inputs_ts.yml -o /tmp/generated template/ts
+            -   uses: pnpm/action-setup@v6
+                with:
+                    version: 12.30.1
+            -   uses: actions/setup-node@v7
+                with:
+                    node-version: "24"
+            -   name: Install dependencies, lint, type check, build, and test
+                run: |
+                    cd /tmp/generated/example-ts
+                    pnpm install --frozen-lockfile
+                    pnpm lint
+                    pnpm exec tsc --noEmit
+                    pnpm build
+                    pnpm test
+
+    cxx:
+        name: C++ template (${{ matrix.build_tool }})
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                build_tool: [cmake, xmake]
+        steps:
+            -   uses: actions/checkout@v7
+            -   uses: astral-sh/setup-uv@v10
+                with:
+                    version: ${{ env.UV_VERSION }}
+            -   name: Generate template
+                run: uvx --from cookiecutter==2.7.1 cookiecutter --no-input --config-file ".github/configs/template_inputs_cxx_${{ matrix.build_tool }}.yml" -o /tmp/generated template/cxx
+            -   uses: xmake-io/github-action-setup-xmake@v1
+                if: matrix.build_tool == 'xmake'
+                with:
+                    xmake-version: v3.1.3
+            -   name: Build and test
+                run: |
+                    cd "/tmp/generated/example-cxx-${{ matrix.build_tool }}"
+                    make build
+                    make run
+                    make test
+
+    cuda:
+        name: CUDA template (${{ matrix.build_tool }})
+        runs-on: ubuntu-22.04
+        strategy:
+            fail-fast: false
+            matrix:
+                build_tool: [cmake, xmake]
+        steps:
+            -   uses: actions/checkout@v7
+            -   uses: astral-sh/setup-uv@v10
+                with:
+                    version: ${{ env.UV_VERSION }}
+            -   name: Generate template
+                run: uvx --from cookiecutter==2.7.1 cookiecutter --no-input --config-file ".github/configs/template_inputs_cuda_${{ matrix.build_tool }}.yml" -o /tmp/generated template/cuda
+            -   uses: Jimver/cuda-toolkit@v0.2.36
+                with:
+                    cuda: '12.6.2'
+                    method: 'local'
+            -   uses: xmake-io/github-action-setup-xmake@v1
+                if: matrix.build_tool == 'xmake'
+                with:
+                    xmake-version: v3.1.3
+            -   name: Build and test
+                run: |
+                    cd "/tmp/generated/example-cuda-${{ matrix.build_tool }}"
+                    make build
+                    make run
+                    make test
+
+    docker:
+        name: Docker build (${{ matrix.project }})
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                include:
+                    -   project: example-py
+                        template: py
+                        config: .github/configs/template_inputs_py.yml
+                    -   project: example-go
+                        template: go
+                        config: .github/configs/template_inputs_go.yml
+                    -   project: example-rs
+                        template: rs
+                        config: .github/configs/template_inputs_rs.yml
+                    -   project: example-ts
+                        template: ts
+                        config: .github/configs/template_inputs_ts.yml
+                    -   project: example-cxx-cmake
+                        template: cxx
+                        config: .github/configs/template_inputs_cxx_cmake.yml
+                    -   project: example-cxx-xmake
+                        template: cxx
+                        config: .github/configs/template_inputs_cxx_xmake.yml
+        steps:
+            -   uses: actions/checkout@v7
+            -   uses: astral-sh/setup-uv@v10
+                with:
+                    version: ${{ env.UV_VERSION }}
+            -   name: Generate template
+                run: uvx --from cookiecutter==2.7.1 cookiecutter --no-input --config-file "${{ matrix.config }}" -o /tmp/generated "template/${{ matrix.template }}"
+            -   name: Build Docker image
+                run: docker build -t template-smoke "/tmp/generated/${{ matrix.project }}"

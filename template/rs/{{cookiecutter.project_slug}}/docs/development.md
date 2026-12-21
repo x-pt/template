@@ -7,13 +7,17 @@ This document will walk you through setting up your development environment, run
 
 - [Setting Up the Development Environment](#setting-up-the-development-environment)
     - [Prerequisites](#prerequisites)
-    - [Installation Steps](#installation-steps)
 - [Running Tests](#running-tests)
 - [Building the Project](#building-the-project)
 - [Code Style and Linting](#code-style-and-linting)
 - [Generating Documentation](#generating-documentation)
 
 ## Setting Up the Development Environment
+
+### Prerequisites
+
+- Rust 1.85+ with `rustfmt` and `clippy` components
+- GNU Make (optional; Cargo commands can be run directly)
 
 1. **Clone the Repository**: Start by cloning the project repository to your local machine and navigate to the project directory:
 
@@ -26,6 +30,12 @@ This document will walk you through setting up your development environment, run
 
     ```bash
     make build
+    ```
+
+3. **Install Git Hooks** (optional): Install the pre-configured hooks with `prek`:
+
+    ```bash
+    make init
     ```
 
 ## Running Tests

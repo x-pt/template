@@ -9,11 +9,9 @@
 ### Build
 
 - Ensure you have a C++ compiler installed (e.g., `g++`, `clang++`).
-{% if cookiecutter.cxx_build_tool == 'cmake' %}
-- Install [CMake](https://cmake.org/install/) and any necessary dependencies.
-{% else %}
-- Install [XMake](https://xmake.io/#/guide/installation) and any necessary dependencies.
-{% endif %}
+
+- Install {% if cookiecutter.cxx_build_tool == 'cmake' %}[CMake](https://cmake.org/install/){% else %}[XMake](https://xmake.io/#/guide/installation){% endif %} and any necessary dependencies.
+
 - Clone the repository:
 
     ```sh
@@ -29,9 +27,9 @@
 Licensed under either of
 
 - Apache License, Version 2.0
-  ([LICENSE-APACHE](LICENSE-APACHE) or http://www.apache.org/licenses/LICENSE-2.0)
+  ([LICENSE-APACHE](LICENSE-APACHE) or <http://www.apache.org/licenses/LICENSE-2.0>)
 - MIT license
-  ([LICENSE-MIT](LICENSE-MIT) or http://opensource.org/licenses/MIT)
+  ([LICENSE-MIT](LICENSE-MIT) or <http://opensource.org/licenses/MIT>)
 
 at your option.
 

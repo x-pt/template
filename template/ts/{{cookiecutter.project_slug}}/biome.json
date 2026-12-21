@@ -1,24 +1,32 @@
 {
-    "$schema": "https://biomejs.dev/schemas/1.8.3/schema.json",
+    "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
     "files": {
-        "ignore": ["**/node_modules/**", "**/dist/**", "**/build/**", "**/coverage/**", "lib"]
+        "includes": [
+            "src/**/*.ts",
+            "tests/**/*.ts",
+            "package.json",
+            "tsconfig.json",
+            "biome.json",
+            "jest.config.json",
+            "commitlint.config.cjs"
+        ]
     },
     "formatter": {
         "enabled": true,
-        "formatWithErrors": false,
         "indentStyle": "space",
         "indentWidth": 4,
         "lineEnding": "lf",
-        "lineWidth": 120,
-        "attributePosition": "auto"
+        "lineWidth": 120
     },
     "linter": {
         "enabled": true,
         "rules": {
-            "recommended": true
+            "preset": "recommended"
         }
     },
-    "organizeImports": {
-        "enabled": true
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "double"
+        }
     }
 }

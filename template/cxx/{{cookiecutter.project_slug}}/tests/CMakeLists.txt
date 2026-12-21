@@ -7,7 +7,7 @@ if(NOT TARGET GTest::gtest)
     include(FetchContent)
     FetchContent_Declare(
         googletest
-        URL https://github.com/google/googletest/archive/refs/tags/v1.15.2.tar.gz
+        URL https://github.com/google/googletest/archive/refs/tags/v1.18.0.tar.gz
     )
     # Force GoogleTest to use shared runtime libraries (useful on Windows).
     set(gtest_force_shared_crt ON CACHE BOOL "Use shared CRT" FORCE)

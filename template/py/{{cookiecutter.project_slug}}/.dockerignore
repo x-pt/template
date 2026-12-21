@@ -6,5 +6,9 @@ compose.yml
 CONTRIBUTING.md
 Dockerfile
 LICENSE*
-README.md
 SECURITY.md
+allure-results
+build
+coverage.lcov
+dist
+htmlcov

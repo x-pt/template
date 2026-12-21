@@ -53,16 +53,18 @@ jobs:
                         repo_name: x-pt/example-ts
 
         steps:
-            -   uses: actions/checkout@v5
+            -   uses: actions/checkout@v7
 
-            -   name: Setup CookieCutter
-                run: pipx install cookiecutter
+            -   name: Setup uv
+                uses: astral-sh/setup-uv@v10
+                with:
+                    version: "0.14.0"
 
             -   name: Generate ${{ matrix.config.name }}
-                run: cookiecutter --no-input --config-file ${{ matrix.config.config_file }} ${{ matrix.config.template_dir }}
+                run: uvx --from cookiecutter==2.7.1 cookiecutter --no-input --config-file ${{ matrix.config.config_file }} ${{ matrix.config.template_dir }}
 
             -   name: Push to ${{ matrix.config.repo_name }}
-                uses: peaceiris/actions-gh-pages@v4
+                uses: peaceiris/actions-gh-pages@v4.1.0
                 with:
                     deploy_key: ${{ secrets.GH_EXAMPLE_DEPLOY_SECRET }}
                     external_repository: ${{ matrix.config.repo_name }}

@@ -1,16 +1,14 @@
 # Base image for building the virtual environment
+FROM ghcr.io/astral-sh/uv:0.14.0 AS uv
+
 FROM python:{{cookiecutter.python_version}}-bookworm AS builder
 
-ENV PATH="/root/.cargo/bin:$PATH" \
-    UV_INDEX_URL="https://mirrors.cernet.edu.cn/pypi/web/simple" \
-    PIP_INDEX_URL="https://mirrors.cernet.edu.cn/pypi/web/simple"
-
-# Install uv and tools
-RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+COPY --from=uv /uv /uvx /bin/
 
 WORKDIR /app
 
-COPY pyproject.toml .
+COPY pyproject.toml README.md ./
+COPY src ./src
 
 # Create and install dependencies in the virtual environment
 RUN uv sync
@@ -39,6 +37,6 @@ WORKDIR /app
 COPY --from=builder /app/.venv /app/.venv
 COPY src ./src
 
-HEALTHCHECK --start-period=30s CMD python -c "import requests; requests.get('http://localhost:8000', timeout=2)"
+HEALTHCHECK --start-period=30s CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000', timeout=2)"
 
 CMD ["python", "src/{{cookiecutter.package_name}}/app.py"]

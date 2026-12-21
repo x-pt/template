@@ -9,4 +9,4 @@ default_context:
     project_version: 0.0.1
 
     # Go
-    go_version: 1.22
+    go_version: 1.27

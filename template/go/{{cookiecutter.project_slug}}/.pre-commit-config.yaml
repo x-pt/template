@@ -12,12 +12,12 @@ repos:
                 args: [ --fix=lf ]
             -   id: trailing-whitespace
     -   repo: https://github.com/commitizen-tools/commitizen
-        rev: v4.9.1
+        rev: v4.20.6
         hooks:
             -   id: commitizen
             -   id: commitizen-branch
                 stages: [ pre-push ]
     -   repo: https://github.com/golangci/golangci-lint
-        rev: v2.4.0
+        rev: v2.16.0
         hooks:
             -   id: golangci-lint

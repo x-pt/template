@@ -1,0 +1,16 @@
+#:schema https://raw.githubusercontent.com/rvben/rumdl/main/rumdl.schema.json
+# rumdl configuration file
+
+[global]
+disable = ["MD013"]
+exclude = [
+    ".git",
+    ".venv",
+    "CHANGELOG.md",
+    "LICENSE.md",
+    "template/**/CHANGELOG.md",
+]
+respect-gitignore = true
+
+[MD007]
+indent = 4

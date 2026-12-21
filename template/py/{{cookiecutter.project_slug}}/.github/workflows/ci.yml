@@ -12,18 +12,22 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             -   name: Checkout repository
-                uses: actions/checkout@v5
+                uses: actions/checkout@v7
 
             -   name: Set up UV Environment
-                uses: astral-sh/setup-uv@v6
+                uses: astral-sh/setup-uv@v10
                 with:
-                    version: "latest"
+                    version: "0.14.0"
+                    enable-cache: true
 
-            -   name: Format Code
-                run: uvx ruff format --diff .
+            -   name: Synchronize Dependencies
+                run: make sync
 
-            -   name: Lint Code
-                run: uvx ruff check .
+            -   name: Lint
+                run: make lint
+
+            -   name: Type check
+                run: make type
 
     build-and-test:
         runs-on: {{ "${{ matrix.os }}" }}
@@ -34,15 +38,16 @@ jobs:
 
         steps:
             -   name: Checkout repository
-                uses: actions/checkout@v5
+                uses: actions/checkout@v7
 
             -   name: Set up UV Environment
-                uses: astral-sh/setup-uv@v6
+                uses: astral-sh/setup-uv@v10
                 with:
-                    version: "latest"
+                    version: "0.14.0"
+                    enable-cache: true
 
             -   name: Synchronize Dependencies
-                run: make init
+                run: make sync
 
             -   name: Build Project
                 run: make build

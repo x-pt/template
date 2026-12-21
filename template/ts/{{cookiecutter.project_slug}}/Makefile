@@ -1,19 +1,27 @@
-.PHONY: help build test image clean
+.PHONY: help init build test lint typecheck image compose-up compose-down clean
 .DEFAULT_GOAL := help
 
 APP_NAME := {{cookiecutter.project_slug}}
 
-# Init the venv
+# Init dependencies and git hooks
 init:
-	@pnpm i
+	@pnpm install
 
-# Build wheel
+# Build the project
 build:
 	@pnpm build
 
 # Test
 test:
 	@pnpm test
+
+# Lint and format check
+lint:
+	@pnpm lint
+
+# Type check
+typecheck:
+	@pnpm exec tsc --noEmit
 
 # Build image
 image:
@@ -29,7 +37,7 @@ compose-down:
 
 # Clean build artifacts
 clean:
-	@rm -rf build dist *.egg-info htmlcov .coverage coverage.xml coverage.lcov coverage
+	@rm -rf dist coverage lib *.tsbuildinfo
 	@docker compose -f ./compose.yml down -v
 	@docker image rm -f $(APP_NAME)
 

@@ -3,10 +3,10 @@ set_project("{{cookiecutter.project_slug}}")
 set_version("{{cookiecutter.project_version}}")
 
 -- Specify languages
-set_languages("cxx17")
+set_languages("cxx{{cookiecutter.cxx_standard_version}}")
 
 -- Add CUDA support
-add_requires("cuda")
+add_requires("cuda", {system = true})
 
 -- Define the target for the library
 target("{{cookiecutter.package_name}}_lib")
@@ -14,10 +14,10 @@ target("{{cookiecutter.package_name}}_lib")
     set_kind("static")
     set_policy("build.cuda.devlink", true)
     add_includedirs("include", {public = true})
-    add_files("src/**.cpp", "src/**.cu")
+    add_files("src/**.cpp|main.cpp", "src/**.cu")
     add_packages("cuda")
     add_links("cudart", "cublas")
-    add_cugencodes("native")
+    add_cugencodes("sm_75", "sm_80", "sm_86", "sm_89", "sm_90")
 
 -- Define the target for the executable
 target("{{cookiecutter.project_slug}}")

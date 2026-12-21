@@ -20,12 +20,12 @@ dependencies = []
 
 [dependency-groups]
 dev = [
-    "pytest>=8.3.5",
-    "pytest-cov>=6.0.0",
     "allure-pytest>=2.13.5",
-    "ruff>=0.9.9",
-    "mypy>=1.15.0",
-    "pre-commit>=4.1.0",
+    "prek>=0.6.2",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
 ]
 
 [project.urls]
@@ -41,7 +41,7 @@ minversion = "8.1"
 addopts = [
     "-ra",
     "-q",
-    "--cov={{cookiecutter.project_slug}}",
+    "--cov={{cookiecutter.package_name}}",
     "--cov-report=term-missing",
     "--cov-report=html",
     "--cov-report=lcov",
@@ -58,7 +58,6 @@ markers = [
 ]
 
 [tool.coverage.run]
-source_pkgs = ["{{cookiecutter.package_name}}"]
 branch = true
 parallel = true
 omit = [
@@ -83,27 +82,3 @@ exclude_lines = [
 ]
 show_missing = true  # Show missing lines in the report
 precision = 2  # Number of decimal places to use when rounding
-
-[tool.mypy]
-# Enable strict mode for comprehensive type checking
-strict = true
-python_version = "{{cookiecutter.python_version}}"
-
-# Error reporting settings
-pretty = true              # Beautify output for better readability
-show_error_codes = true    # Display error codes for easier troubleshooting
-show_error_context = true  # Show context for errors to aid debugging
-
-# Ignore missing type hints for third-party libraries
-ignore_missing_imports = true
-
-# Exclude specific paths or files from type checking
-exclude = [
-    "tests/",
-    "setup.py",
-]
-
-# Relax type-checking rules for test files (e.g., allow functions without type annotations)
-[[tool.mypy.overrides]]
-module = "tests.*"
-disallow_untyped_defs = false

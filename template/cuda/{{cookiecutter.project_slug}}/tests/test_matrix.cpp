@@ -29,6 +29,12 @@ protected:
 
     // SetUp method to print CUDA versions before each test
     void SetUp() override {
+        int device_count = 0;
+        const cudaError_t status = cudaGetDeviceCount(&device_count);
+        if (status != cudaSuccess || device_count == 0) {
+            GTEST_SKIP() << "No CUDA device available: " << cudaGetErrorString(status);
+        }
+
         int runtime_version, driver_version;
 
         cudaRuntimeGetVersion(&runtime_version);

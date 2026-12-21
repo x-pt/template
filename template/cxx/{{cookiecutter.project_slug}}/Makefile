@@ -1,4 +1,4 @@
-.PHONY: help init build image
+.PHONY: help init build run test image compose-up compose-down clean
 .DEFAULT_GOAL := help
 
 APP_NAME := {{cookiecutter.project_slug}}
@@ -10,10 +10,10 @@ init:
 # compile and build
 build:
 {%- if cookiecutter.cxx_build_tool == "cmake" %}
-	@cmake -S . -B build
+	@cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 	@cmake --build build --parallel
 {%- else %}
-	@xmake -y
+	@xmake --root -y
 {%- endif %}
 
 # run
@@ -27,6 +27,20 @@ test:
 # build image
 image:
 	@docker image build -t $(APP_NAME) .
+
+# Start a compose service
+compose-up:
+	@docker compose -f ./compose.yml -p $(APP_NAME) up -d
+
+# Shutdown a compose service
+compose-down:
+	@docker compose -f ./compose.yml down
+
+# Clean build artifacts
+clean:
+	@rm -rf build
+	@docker compose -f ./compose.yml down -v
+	@docker image rm -f $(APP_NAME)
 
 # Show help
 help:

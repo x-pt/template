@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Generate cookiecutter.json files for each sub-template from a common definition.
 
-This script DRYs the 9 common cookiecutter variables and 9 common __prompts__
-that are duplicated across all 6 sub-templates (cuda, cxx, go, py, rs, ts).
+This script DRYs the common cookiecutter variables and __prompts__ that are
+duplicated across all sub-templates (cuda, cxx, go, py, rs, ts).
 
 Usage:
-    python scripts/generate_cookiecutter_json.py
+    uv run python scripts/generate_cookiecutter_json.py
 
 The per-template overrides are defined in the TEMPLATE_CONFIGS dict below.
 The script writes cookiecutter.json to each `template/<type>/` directory.
@@ -16,6 +16,8 @@ import logging
 from pathlib import Path
 from typing import Any
 
+logger = logging.getLogger(__name__)
+
 # Repository root
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -23,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 JSON_INDENT = 4
 
 # Common variables shared by ALL sub-templates
-COMMON_VARS = {
+COMMON_VARS: dict[str, Any] = {
     "project_name": "My Awesome Project",
     "project_slug": "{{ cookiecutter.project_name | slugify }}",
     "package_name": "{{ cookiecutter.project_slug | replace('-', '_') }}",
@@ -37,7 +39,7 @@ COMMON_VARS = {
 }
 
 # Common __prompts__ shared by ALL sub-templates
-COMMON_PROMPTS = {
+COMMON_PROMPTS: dict[str, str] = {
     "project_name": "Enter your project name",
     "project_slug": "Generated project identifier (slug)",
     "package_name": "Generated package/module name",
@@ -54,13 +56,18 @@ COMMON_PROMPTS = {
 #   - extra_vars: additional cookiecutter variables specific to this template
 #   - extra_prompts: additional __prompts__ specific to this template
 #   - copy_without_render: list of paths to exclude from rendering (optional)
-TEMPLATE_CONFIGS = {
+TEMPLATE_CONFIGS: dict[str, dict[str, Any]] = {
     "cuda": {
         "desc": "A nice cuda project",
         "extra_vars": {
             "cxx_build_tool": ["cmake", "xmake"],
             "cuda_standard_version": "17",
             "cxx_standard_version": "20",
+        },
+        "extra_prompts": {
+            "cxx_build_tool": "Build tool for the CUDA project (cmake or xmake)",
+            "cuda_standard_version": "CUDA C++ standard version",
+            "cxx_standard_version": "C++ standard version",
         },
     },
     "cxx": {
@@ -69,18 +76,28 @@ TEMPLATE_CONFIGS = {
             "cxx_build_tool": ["cmake", "xmake"],
             "cxx_standard_version": "20",
         },
+        "extra_prompts": {
+            "cxx_build_tool": "Build tool for the C++ project (cmake or xmake)",
+            "cxx_standard_version": "C++ standard version",
+        },
         "copy_without_render": ["third_party"],
     },
     "go": {
         "desc": "A nice go project",
         "extra_vars": {
-            "go_version": "1.22",
+            "go_version": "1.27",
+        },
+        "extra_prompts": {
+            "go_version": "Go version",
         },
     },
     "py": {
         "desc": "A nice python project",
         "extra_vars": {
-            "python_version": "3.13",
+            "python_version": "3.14",
+        },
+        "extra_prompts": {
+            "python_version": "Python version",
         },
     },
     "rs": {
@@ -88,11 +105,17 @@ TEMPLATE_CONFIGS = {
         "extra_vars": {
             "crate_type": ["bin", "lib"],
         },
+        "extra_prompts": {
+            "crate_type": "Rust crate type (bin or lib)",
+        },
     },
     "ts": {
         "desc": "A nice typescript project",
         "extra_vars": {
-            "node_version": "20",
+            "node_version": "24",
+        },
+        "extra_prompts": {
+            "node_version": "Node.js version",
         },
     },
 }
@@ -114,18 +137,23 @@ def build_cookiecutter_json(template_name: str) -> dict[str, Any]:
     common_public = {k: v for k, v in COMMON_VARS.items() if k != "__gh_slug"}
 
     # 1. Common variables (except __gh_slug)
-    result = dict(common_public)
+    result: dict[str, Any] = dict(common_public)
     # Override the project_desc for this template
     result["project_desc"] = config["desc"]
     # 2. Template-specific variables
-    result.update(config["extra_vars"])
+    extra_vars: dict[str, Any] = config.get("extra_vars", {})
+    result.update(extra_vars)
     # 3. __gh_slug (computed, placed after template-specific vars)
     result["__gh_slug"] = COMMON_VARS["__gh_slug"]
     # 4. __prompts__: common prompts + any template-specific prompts
-    result["__prompts__"] = dict(COMMON_PROMPTS)
+    prompts = dict(COMMON_PROMPTS)
+    extra_prompts: dict[str, str] = config.get("extra_prompts", {})
+    prompts.update(extra_prompts)
+    result["__prompts__"] = prompts
     # 5. _copy_without_render (if applicable)
-    if "copy_without_render" in config:
-        result["_copy_without_render"] = config["copy_without_render"]
+    copy_without_render: list[str] | None = config.get("copy_without_render")
+    if copy_without_render is not None:
+        result["_copy_without_render"] = copy_without_render
 
     return result
 
@@ -146,15 +174,12 @@ def format_cookiecutter_json(data: dict[str, Any], template_name: str) -> str:
     extra_keys = list(config.get("extra_vars", {}).keys())
 
     # Build key ordering: common, extra, __gh_slug, __prompts__, _copy_without_render
-    all_ordered_keys = []
+    all_ordered_keys: list[str] = []
     # Common vars (excluding __gh_slug, which goes later)
-    for k in COMMON_VARS:
-        if k == "__gh_slug":
+    for key in COMMON_VARS:
+        if key == "__gh_slug":
             continue
-        if k == "project_desc":
-            all_ordered_keys.append(k)  # value overridden below
-        else:
-            all_ordered_keys.append(k)
+        all_ordered_keys.append(key)
     # Extra vars
     all_ordered_keys.extend(extra_keys)
     # __gh_slug
@@ -166,27 +191,26 @@ def format_cookiecutter_json(data: dict[str, Any], template_name: str) -> str:
         all_ordered_keys.append("_copy_without_render")
 
     # Insert blank lines between groups
-    group_boundaries = {
-        extra_keys[0] if extra_keys else "__gh_slug",  # before extra vars or __gh_slug
-        "__gh_slug",  # before __gh_slug
-    }
+    group_boundaries = {"__gh_slug", "__prompts__"}
+    if extra_keys:
+        group_boundaries.add(extra_keys[0])
+    if "copy_without_render" in config:
+        group_boundaries.add("_copy_without_render")
 
-    for i, key in enumerate(all_ordered_keys):
-        if i > 0 and key in group_boundaries:
+    for index, key in enumerate(all_ordered_keys):
+        if index > 0 and key in group_boundaries:
             lines.append("")
         val = data[key]
+        comma = "" if index == len(all_ordered_keys) - 1 else ","
         if isinstance(val, dict):
             # Dict values (like __prompts__) get multi-line pretty formatting
             formatted = json.dumps(val, indent=JSON_INDENT, ensure_ascii=False)
             formatted = formatted.replace("\n", "\n    ")
-            comma = "" if i == len(all_ordered_keys) - 1 else ","
             lines.append(f'    "{key}": {formatted}{comma}')
         elif isinstance(val, list):
             # List values (like choices) stay on a single line
-            comma = "" if i == len(all_ordered_keys) - 1 else ","
             lines.append(f'    "{key}": {json.dumps(val, ensure_ascii=False)}{comma}')
         else:
-            comma = "" if i == len(all_ordered_keys) - 1 else ","
             lines.append(f'    "{key}": {json.dumps(val, ensure_ascii=False)}{comma}')
 
     lines.append("}")
@@ -203,22 +227,18 @@ def main() -> None:
         content = format_cookiecutter_json(data, template_name)
         out_path = ROOT / "template" / template_name / "cookiecutter.json"
         try:
-            out_path.write_text(content)
+            out_path.write_text(content, encoding="utf-8")
         except OSError as exc:
-            logging.error("Error writing %s: %s", out_path, exc)
+            logger.error("Error writing %s: %s", out_path, exc)
             raise SystemExit(1) from exc
-        logging.info("Generated %s", out_path)
+        logger.info("Generated %s", out_path)
 
-    logging.info(
+    logger.info(
         "Generated cookiecutter.json for %d sub-templates.",
         len(TEMPLATE_CONFIGS),
     )
-    logging.info(
-        "__gh_slug is computed from github_username and project_slug."
-    )
-    logging.info(
-        "To regenerate, run: python scripts/generate_cookiecutter_json.py"
-    )
+    logger.info("__gh_slug is computed from github_username and project_slug.")
+    logger.info("To regenerate, run: uv run python scripts/generate_cookiecutter_json.py")
 
 
 if __name__ == "__main__":

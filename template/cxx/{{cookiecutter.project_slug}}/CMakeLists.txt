@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.25 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.22 FATAL_ERROR)
 
 # Project setup with version, description, homepage, and languages.
 project(
@@ -35,7 +35,7 @@ include(FetchContent)
 FetchContent_Declare(
     spdlog
     GIT_REPOSITORY "https://github.com/gabime/spdlog.git"
-    GIT_TAG "v1.15.0"
+    GIT_TAG "v1.17.0"
     GIT_SHALLOW TRUE
 )
 FetchContent_MakeAvailable(spdlog)

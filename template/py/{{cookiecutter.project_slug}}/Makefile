@@ -1,15 +1,15 @@
-.PHONY: help build test ruff image clean
+.PHONY: help init sync build test lint ruff type allure image compose-up compose-down clean
 .DEFAULT_GOAL := help
 
 APP_NAME := {{cookiecutter.project_slug}}
 
-# Init the venv
+# Init the venv and install git hooks
 init: sync
-	@uvx prek install --hook-type commit-msg --hook-type pre-commit --hook-type pre-push
+	@uv run prek install --hook-type commit-msg --hook-type pre-commit --hook-type pre-push
 
 # Sync the project with the venv
 sync:
-	@uv sync --dev
+	@uv sync
 
 # Build wheel
 build:
@@ -19,18 +19,23 @@ build:
 test:
 	@uv run pytest
 
-# Allure report
-allure:
-	@allure serve allure-results
+# Lint code and formatting
+lint:
+	@uv run ruff format --check .
+	@uv run ruff check .
 
-# Ruff
+# Format and fix lint issues
 ruff:
-	@uvx ruff format .
-	@uvx ruff check . --fix
+	@uv run ruff format .
+	@uv run ruff check . --fix
 
 # Type check
 type:
-	@uvx mypy .
+	@uv run ty check .
+
+# Allure report
+allure:
+	@allure serve allure-results
 
 # Build image
 image:

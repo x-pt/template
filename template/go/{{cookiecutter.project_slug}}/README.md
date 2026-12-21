@@ -17,20 +17,16 @@
 - [License](#license)
 - [Changelog](#changelog)
 - [Contact](#contact)
-- [Acknowledgements](#acknowledgements)
 
 ## Overview
 
-`{{cookiecutter.project_slug}}` is a Golang-based project designed to [brief description of the project's main purpose or functionality]. It aims to provide [explain the primary goals or problems it solves].
+`{{cookiecutter.project_slug}}` is a Go project: {{cookiecutter.project_desc}}.
 
 ## Features
 
 - **Fast and Lightweight**: Built using Go, ensuring high performance and low memory usage.
-- **Feature 1**: [Detailed description of feature 1 and its benefits].
-- **Feature 2**: [Detailed description of feature 2 and its benefits].
+- **Cobra and Viper**: Command-line structure and configuration management included.
 - **Cross-platform**: Compatible with major platforms like Linux, macOS, and Windows.
-
-[Add more features as needed]
 
 ## Quick Start
 
@@ -117,8 +113,8 @@ We welcome contributions from the community! Please read our [Contributing Guide
 
 This project is licensed under either of:
 
-- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE) or http://www.apache.org/licenses/LICENSE-2.0)
-- MIT License ([LICENSE-MIT](LICENSE-MIT) or http://opensource.org/licenses/MIT)
+- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE) or <http://www.apache.org/licenses/LICENSE-2.0>)
+- MIT License ([LICENSE-MIT](LICENSE-MIT) or <http://opensource.org/licenses/MIT>)
 
 at your option.
 
@@ -128,8 +124,4 @@ For a detailed history of changes, please refer to our [CHANGELOG.md](CHANGELOG.
 
 ## Contact
 
-If you have any questions or feedback, feel free to [contact us](mailto:support@{{cookiecutter.project_slug}}.com) or open an issue on GitHub.
-
-## Acknowledgements
-
-Special thanks to all contributors and libraries used in this project. [Mention any significant inspirations or resources].
+If you have any questions or feedback, please [open an issue](https://github.com/{{cookiecutter.__gh_slug}}/issues).

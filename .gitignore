@@ -1,3 +1,16 @@
 .idea
 .vscode
 .DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.rumdl_cache/
+.ty_cache/
+.coverage
+htmlcov/
+dist/
+build/

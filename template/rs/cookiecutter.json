@@ -11,6 +11,7 @@
     "crate_type": ["bin", "lib"],
 
     "__gh_slug": "{{ cookiecutter.github_username }}/{{ cookiecutter.project_slug }}",
+
     "__prompts__": {
         "project_name": "Enter your project name",
         "project_slug": "Generated project identifier (slug)",
@@ -19,6 +20,7 @@
         "project_version": "Initial project version",
         "email": "Author's email address",
         "full_name": "Author's full name",
-        "github_username": "GitHub username or organization"
+        "github_username": "GitHub username or organization",
+        "crate_type": "Rust crate type (bin or lib)"
     }
 }

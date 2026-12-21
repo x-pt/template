@@ -53,7 +53,7 @@ Before you start, make sure you have the following installed on your system:
     make init
     ```
 
-    This step will also install any pre-commit hooks, ensuring your code adheres to the project’s coding standards before each commit.
+   This step syncs dependencies and installs the Git hooks with `prek`, ensuring your code adheres to the project’s coding standards before each commit.
 
 ## Running Tests
 
@@ -79,13 +79,25 @@ This command will generate a `.whl` file in the `dist` directory, which can be u
 
 ## Code Style and Linting
 
-Maintaining consistent code style is essential. We use `ruff` for linting and formatting. To check for any style issues, run:
+Maintaining consistent code style is essential. We use `ruff` for linting and formatting and `ty` for type checking.
+
+To check formatting and lint rules without modifying files, run:
+
+```bash
+make lint
+```
+
+To apply formatting and safe lint fixes, run:
 
 ```bash
 make ruff
 ```
 
-This command will automatically check and optionally fix any code style issues according to the project's style guide.
+To run static type checking, run:
+
+```bash
+make type
+```
 
 ---
 

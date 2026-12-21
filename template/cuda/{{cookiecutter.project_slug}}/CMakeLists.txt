@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.25)
+cmake_minimum_required(VERSION 3.22)
 
 project({{cookiecutter.project_slug}}
         VERSION {{cookiecutter.project_version}}
@@ -18,7 +18,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_CUDA_STANDARD {{cookiecutter.cuda_standard_version}})
 set(CMAKE_CUDA_STANDARD_REQUIRED ON)
 set(CMAKE_CUDA_EXTENSIONS OFF)
-set(CMAKE_CUDA_ARCHITECTURES 60 70 80 90)
+set(CMAKE_CUDA_ARCHITECTURES 75 80 86 89 90)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 

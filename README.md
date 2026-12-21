@@ -12,7 +12,7 @@ Visit our [website](https://x-pt.github.io) for more details.
 
 - **Clean and Modular Structure**: Predefined directory structure to keep your code organized.
 - **CI/CD Integration**: Pre-configured GitHub Actions workflows for automated testing and deployment.
-- **Pre-configured Linters**: Integrated with some tools to maintain code quality.
+- **Pre-configured Linters**: Integrated with language-appropriate linters and type checkers.
 - **Docker Support**: Ready-to-use Dockerfile and Docker Compose setup for easy containerization.
 - **Customizable Templates**: Modify to fit your project’s specific needs with minimal effort.
 
@@ -20,8 +20,9 @@ Visit our [website](https://x-pt.github.io) for more details.
 
 ### Prerequisites
 
-- Python 3.8+
-- [CookieCutter](https://cookiecutter.readthedocs.io/en/latest/installation.html)
+- Python 3.10+
+- [CookieCutter](https://cookiecutter.readthedocs.io/en/latest/installation.html) 2.7+ (verified with 2.7.1)
+- Optional: `uv` for maintaining this repository
 
 ### Available Templates
 
@@ -31,10 +32,10 @@ This repository contains 6 sub-templates. After running `cookiecutter`, you will
 |----------|-------------|-------------|
 | `cuda` | CUDA project with CMake/XMake | `cxx_build_tool`, `cuda_standard_version` |
 | `cxx` | C++ project with CMake/XMake | `cxx_build_tool`, `cxx_standard_version` |
-| `go` | Go project | `go_version` |
-| `py` | Python project | `python_version` |
-| `rs` | Rust project | `crate_type` (bin/lib) |
-| `ts` | TypeScript project | `node_version` |
+| `go` | Go project | `go_version` (default `1.27`) |
+| `py` | Python project | `python_version` (default `3.14`) |
+| `rs` | Rust project | `crate_type` (`bin`/`lib`) |
+| `ts` | TypeScript project | `node_version` (default `24`) |
 
 ### Usage
 
@@ -45,6 +46,7 @@ cookiecutter gh:x-pt/template
 ```
 
 You will be prompted to:
+
 1. **Select a template** (cuda, cxx, go, py, rs, ts)
 2. **Enter project details** (name, slug, description, version, author info, etc.)
 3. **Configure template-specific options** (e.g., `cxx_build_tool`, `crate_type`, etc.)
@@ -52,22 +54,27 @@ You will be prompted to:
 Example selecting the Python template non-interactively:
 
 ```bash
-cookiecutter --no-input -o my-project gh:x-pt/template templates:py
+cookiecutter --no-input --directory template/py -o my-project gh:x-pt/template
 ```
 
 ### Template-Specific Details
 
 **C++ / CUDA** — Choose between CMake and XMake as the build system.
-The selected build tool's files are kept; the other is removed.
+The selected build tool's files are kept; the other is removed. CUDA tests skip
+GPU-dependent cases automatically when no CUDA device is available.
 
 **Rust** — Choose between `bin` (executable) and `lib` (library) crate type.
-The unused entry point (`main.rs` or `lib.rs`) is removed.
+The unused entry point (`main.rs` or `lib.rs`) is removed. Library crates do
+not include Docker files.
 
-**Python** — Uses uv for dependency management and project configuration.
+**Python** — Uses uv for dependency management, ruff for linting, ty for type
+checking, pytest with coverage for tests, and prek for Git hooks.
 
 **Go** — Standard Go module layout with `cmd/`, `internal/`, and `docs/`.
+Includes `go.sum`, Cobra/Viper wiring, and a root command test.
 
-**TypeScript** — Uses npm with Husky for git hooks.
+**TypeScript** — Uses pnpm with a committed lockfile, Biome for linting and
+formatting, Jest for tests, and Husky with commitlint for Git hooks.
 
 ## Example Project
 
@@ -95,11 +102,25 @@ make gen-config
 
 This runs `scripts/generate_cookiecutter_json.py`, which merges the common
 variable definitions in the script with per-template overrides and writes
-`cookiecutter.json` for each sub-template.
+`cookiecutter.json` for each sub-template. Tests fail when the committed JSON
+files are out of sync with the generator.
+
+Set up the repository tooling and run all checks:
+
+```bash
+make init   # uv sync + install prek hooks
+make check  # ruff format --check, ruff check, rumdl check, ty check, pytest
+```
 
 All hooks across sub-templates follow a consistent pattern: template-specific
-cleanup (e.g., removing unused build files) followed by `git init` with
+cleanup (e.g., removing unused build files) followed by `git init -b main` with
 standardized error handling.
+
+Pull requests are validated by `.github/workflows/ci.yml`: repository checks,
+template generation for every configured variant, per-language build/test
+smoke runs, Compose validation, and Docker builds for the CPU-based templates.
+After merge to `main`, `.github/workflows/cd.yaml` regenerates the example
+repositories.
 
 ## Contributing
 

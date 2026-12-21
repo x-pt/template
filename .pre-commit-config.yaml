@@ -12,7 +12,7 @@ repos:
                 args: [ --fix=lf ]
             -   id: trailing-whitespace
     -   repo: https://github.com/commitizen-tools/commitizen
-        rev: v4.9.1
+        rev: v4.20.6
         hooks:
             -   id: commitizen
             -   id: commitizen-branch
