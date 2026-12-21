@@ -15,7 +15,7 @@ jobs:
                 uses: actions/checkout@v7
 
             -   name: Set up UV Environment
-                uses: astral-sh/setup-uv@v10
+                uses: astral-sh/setup-uv@v10.4.2
                 with:
                     version: "0.14.0"
                     enable-cache: true
@@ -41,7 +41,7 @@ jobs:
                 uses: actions/checkout@v7
 
             -   name: Set up UV Environment
-                uses: astral-sh/setup-uv@v10
+                uses: astral-sh/setup-uv@v10.4.2
                 with:
                     version: "0.14.0"
                     enable-cache: true

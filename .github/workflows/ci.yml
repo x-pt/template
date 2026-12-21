@@ -20,7 +20,7 @@ jobs:
         steps:
             -   uses: actions/checkout@v7
 
-            -   uses: astral-sh/setup-uv@v10
+            -   uses: astral-sh/setup-uv@v10.4.2
                 with:
                     version: ${{ env.UV_VERSION }}
                     enable-cache: true
@@ -58,7 +58,7 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             -   uses: actions/checkout@v7
-            -   uses: astral-sh/setup-uv@v10
+            -   uses: astral-sh/setup-uv@v10.4.2
                 with:
                     version: ${{ env.UV_VERSION }}
                     enable-cache: true
@@ -78,7 +78,7 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             -   uses: actions/checkout@v7
-            -   uses: astral-sh/setup-uv@v10
+            -   uses: astral-sh/setup-uv@v10.4.2
                 with:
                     version: ${{ env.UV_VERSION }}
             -   name: Generate template
@@ -100,7 +100,7 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             -   uses: actions/checkout@v7
-            -   uses: astral-sh/setup-uv@v10
+            -   uses: astral-sh/setup-uv@v10.4.2
                 with:
                     version: ${{ env.UV_VERSION }}
             -   name: Generate bin and lib templates
@@ -132,7 +132,7 @@ jobs:
             HUSKY: "0"
         steps:
             -   uses: actions/checkout@v7
-            -   uses: astral-sh/setup-uv@v10
+            -   uses: astral-sh/setup-uv@v10.4.2
                 with:
                     version: ${{ env.UV_VERSION }}
             -   name: Generate template
@@ -161,7 +161,7 @@ jobs:
                 build_tool: [cmake, xmake]
         steps:
             -   uses: actions/checkout@v7
-            -   uses: astral-sh/setup-uv@v10
+            -   uses: astral-sh/setup-uv@v10.4.2
                 with:
                     version: ${{ env.UV_VERSION }}
             -   name: Generate template
@@ -186,7 +186,7 @@ jobs:
                 build_tool: [cmake, xmake]
         steps:
             -   uses: actions/checkout@v7
-            -   uses: astral-sh/setup-uv@v10
+            -   uses: astral-sh/setup-uv@v10.4.2
                 with:
                     version: ${{ env.UV_VERSION }}
             -   name: Generate template
@@ -233,7 +233,7 @@ jobs:
                         config: .github/configs/template_inputs_cxx_xmake.yml
         steps:
             -   uses: actions/checkout@v7
-            -   uses: astral-sh/setup-uv@v10
+            -   uses: astral-sh/setup-uv@v10.4.2
                 with:
                     version: ${{ env.UV_VERSION }}
             -   name: Generate template
