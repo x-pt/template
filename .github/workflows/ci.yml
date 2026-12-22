@@ -169,10 +169,14 @@ jobs:
                     make test
 
     rust:
-        name: Rust template
+        name: Rust template (${{ matrix.toolchain }})
         runs-on: ubuntu-latest
         env:
             NO_HUSKY_HOOKS: "1"
+        strategy:
+            fail-fast: false
+            matrix:
+                toolchain: ["stable", "1.100.0"]
         steps:
             -   uses: actions/checkout@v7
             -   uses: astral-sh/setup-uv@v10.4.2
@@ -185,8 +189,9 @@ jobs:
                     test ! -e /tmp/generated-lib/example-rs/Dockerfile
                     test ! -e /tmp/generated-lib/example-rs/compose.yml
                     test ! -e /tmp/generated-lib/example-rs/.github/workflows/docker.yml
-            -   uses: dtolnay/rust-toolchain@stable
+            -   uses: dtolnay/rust-toolchain@master
                 with:
+                    toolchain: ${{ matrix.toolchain }}
                     components: rustfmt, clippy
             -   name: Check bin template
                 run: |
