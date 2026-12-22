@@ -26,6 +26,7 @@
 - **Fast and Lightweight**: Built using Go, ensuring high performance and low memory usage.
 - **Cobra and Viper**: Command-line structure and configuration management included.
 - **Cross-platform**: Compatible with major platforms like Linux, macOS, and Windows.
+- **Release automation**: GoReleaser builds Linux, macOS, and Windows archives and checksums on version tags.
 
 ## Quick Start
 
@@ -65,7 +66,9 @@ make init
 make build
 ```
 
-You can also build a binary from source with `make build` and attach it to a GitHub release.
+Pushing a `v*.*.*` tag triggers the release workflow, which builds Linux, macOS,
+and Windows binaries with GoReleaser, attaches checksums, and publishes the
+release notes.
 
 ## Usage
 

@@ -64,7 +64,7 @@ uvx cookiecutter --no-input --directory template/rs -o . gh:x-pt/template crate_
 | Template | Stack & tooling                                                                  | Key options                                                                                 |
 | -------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | `py`     | `uv` · `uv_build` · ruff · ty · pytest + coverage · prek                         | `python_version` (`3.10`–`3.15`, default `3.15`)                                            |
-| `go`     | Go modules · Cobra · Viper · GolangCI-Lint v2 · prek                             | `go_version` (`1.23`–`1.27`, default `1.27`)                                                |
+| `go`     | Go modules · Cobra · Viper · GolangCI-Lint v2 · GoReleaser · prek                | `go_version` (`1.23`–`1.27`, default `1.27`)                                                |
 | `rs`     | Rust 2024 · Cargo · rustfmt · clippy · husky-rs                                  | `crate_type` (`bin` / `lib`)                                                                |
 | `ts`     | Vite+ (Vite, Vitest, Oxlint, Oxfmt, tsdown, tsrs) · pnpm · Husky · commitlint    | `node_version` (`22` / `24` / `26`, default `26`)                                           |
 | `cxx`    | CMake Presets / XMake · FetchContent/packages · GoogleTest · clang-format · prek | `cxx_build_tool`, `cxx_standard_version` (`11`–`26`, default `20`)                          |
@@ -98,6 +98,7 @@ my-project/
 
 - Standard Go module layout with `cmd/`, `internal/`, and `docs/`, wired with Cobra and Viper.
 - `gofmt`, `go vet`, GolangCI-Lint v2, prek hooks, and a root command test.
+- GoReleaser builds cross-platform release archives and checksums on version tags.
 - Multi-stage distroless Docker image and Compose setup; `go.sum` is committed.
 
 ### Rust
