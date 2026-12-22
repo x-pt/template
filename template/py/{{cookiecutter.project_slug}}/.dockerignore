@@ -9,7 +9,6 @@ CODE_OF_CONDUCT.md
 compose.yml
 CONTRIBUTING.md
 Dockerfile
-LICENSE*
 SECURITY.md
 build
 coverage.lcov
