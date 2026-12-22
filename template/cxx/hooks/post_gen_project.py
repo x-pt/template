@@ -63,6 +63,7 @@ if cxx_standard_version not in {"11", "14", "17", "20", "23", "26"}:
 
 cmake_root = "CMakeLists.txt"
 cmake_test = "tests/CMakeLists.txt"
+cmake_presets = "CMakePresets.json"
 cmake_custom = "cmake"
 
 xmake_root = "xmake.lua"
@@ -74,6 +75,7 @@ if cxx_build_tool == "cmake":
 else:
     remove_path_if_exists(cmake_root)
     remove_path_if_exists(cmake_test)
+    remove_path_if_exists(cmake_presets)
     remove_path_if_exists(cmake_custom)
 
 # Initialize Git repository

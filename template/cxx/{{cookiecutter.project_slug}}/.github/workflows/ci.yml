@@ -26,7 +26,7 @@ jobs:
                 if: matrix.os == 'ubuntu-latest'
                 uses: j178/prek-action@v3.1.3
                 with:
-                    prek-version: latest-known
+                    prek-version: "0.6.2"
 {% if cookiecutter.cxx_build_tool == "xmake" %}
             -   uses: xmake-io/github-action-setup-xmake@v1
                 with:

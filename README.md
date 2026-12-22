@@ -22,7 +22,7 @@ Visit our [website](https://x-pt.github.io) for more details.
 
 - Python 3.10+
 - [Cookiecutter](https://cookiecutter.readthedocs.io/en/latest/installation.html) 2.7+ (verified with 2.7.1)
-- Optional: `uv` for maintaining this repository
+- Optional: `uv` for running repository checks and `make` targets
 
 ### Available Templates
 
@@ -63,11 +63,12 @@ cookiecutter --no-input --directory template/py -o my-project gh:x-pt/template
 
 ### Template-Specific Details
 
- **C++ / CUDA** — Choose between CMake and XMake as the build system.
- The selected build tool's files are kept; the other is removed. C++ dependencies
- are resolved with CMake FetchContent or XMake packages instead of vendored
- headers, and C++/CUDA sources are checked with `clang-format`. CUDA tests skip
- GPU-dependent cases automatically when no CUDA device is available.
+**C++ / CUDA** — Choose between CMake and XMake as the build system.
+The selected build tool's files are kept; the other is removed. C++ dependencies
+are resolved with CMake FetchContent or XMake packages instead of vendored
+headers, CMake presets cover debug/release builds, and C++/CUDA sources are
+checked with `clang-format`. CUDA tests skip GPU-dependent cases automatically
+when no CUDA device is available.
 
 **Rust** — Choose between `bin` (executable) and `lib` (library) crate type.
 The unused entry point (`main.rs` or `lib.rs`) is removed. Git hooks are
@@ -123,16 +124,17 @@ All hooks across sub-templates follow a consistent pattern: template-specific
 cleanup (e.g., removing unused build files) followed by `git init -b main` with
 standardized error handling. Root, Python, Go, C++, and CUDA templates use
 `.pre-commit-config.yaml` with native `builtin` hooks plus commitizen and
-language plugins (rumdl at the root; ruff, ty, and uv for Python; golangci-lint
-for Go), and run hooks in CI via `j178/prek-action`; TypeScript uses Husky with
-commitlint and Vite+ staged checks, while Rust uses `husky-rs` with standalone
-`.husky` scripts.
+language plugins (rumdl for prek-managed templates, clang-format for
+C++/CUDA, ruff/ty/uv for Python, and golangci-lint for Go), and run hooks in
+CI via `j178/prek-action`;
+TypeScript uses Husky with commitlint and Vite+ staged checks, while Rust uses
+`husky-rs` with standalone `.husky` scripts.
 
 Pull requests are validated by `.github/workflows/ci.yml`: repository checks,
 prek hooks, template generation for every configured variant, per-language
-build/test smoke runs, Compose validation, and Docker builds for the CPU-based
-templates. After CI passes on `main`, `.github/workflows/cd.yaml` regenerates
-the example repositories.
+build/test smoke runs, Compose validation, and Docker builds plus runtime smoke
+tests for the CPU-based templates. After CI passes on `main`,
+`.github/workflows/cd.yaml` regenerates the example repositories.
 
 ## Contributing
 

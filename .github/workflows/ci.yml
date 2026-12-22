@@ -23,7 +23,7 @@ jobs:
             -   name: Run prek hooks
                 uses: j178/prek-action@v3.1.3
                 with:
-                    prek-version: latest-known
+                    prek-version: "0.6.2"
 
     repository:
         name: Repository checks
@@ -183,19 +183,20 @@ jobs:
                     version: ${{ env.UV_VERSION }}
             -   name: Generate template
                 run: uvx --from cookiecutter==2.7.1 cookiecutter --no-input --config-file .github/configs/template_inputs_ts.yml -o /tmp/generated template/ts
-            -   uses: pnpm/action-setup@v6
+            -   name: Set up Vite+
+                uses: voidzero-dev/setup-vp@v1.23.1
                 with:
-                    version: 12.30.1
-            -   uses: actions/setup-node@v7
-                with:
-                    node-version: "24"
+                    working-directory: /tmp/generated/example-ts
+                    node-version-file: .node-version
+                    cache: true
+                    run-install: false
             -   name: Install dependencies, check, test, and build
+                working-directory: /tmp/generated/example-ts
                 run: |
-                    cd /tmp/generated/example-ts
-                    pnpm install --frozen-lockfile
-                    pnpm check
-                    pnpm test
-                    pnpm build
+                    vp install --frozen-lockfile
+                    vp check
+                    vp test
+                    vp pack
 
     cxx:
         name: C++ template (${{ matrix.build_tool }})

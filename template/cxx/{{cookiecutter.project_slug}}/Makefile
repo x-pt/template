@@ -14,8 +14,8 @@ init:
 # compile and build
 build:
 {%- if cookiecutter.cxx_build_tool == "cmake" %}
-	@cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-	@cmake --build build --parallel
+	@cmake --preset release
+	@cmake --build --preset release
 {%- else %}
 	@xmake --root -y
 {%- endif %}

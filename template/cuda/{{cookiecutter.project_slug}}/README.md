@@ -9,7 +9,7 @@
 
 - Ensure you have a C++ compiler installed (e.g., `g++`, `clang++`).
 
-- Install {% if cookiecutter.cxx_build_tool == 'cmake' %}[CMake](https://cmake.org/install/){% else %}[XMake](https://xmake.io/#/guide/installation){% endif %} and any necessary dependencies.
+- Install {% if cookiecutter.cxx_build_tool == 'cmake' %}[CMake](https://cmake.org/install/){% else %}[XMake](https://xmake.io/#/guide/installation){% endif %} and any necessary dependencies.{% if cookiecutter.cxx_build_tool == 'cmake' %} CMake presets (`debug` and `release`) are available for local builds and IDEs.{% endif %}
 
 - Clone the repository:
 
