@@ -215,10 +215,10 @@ jobs:
             -   name: Install dependencies, check, test, and build
                 working-directory: /tmp/generated/example-ts
                 run: |
-                    vp install --frozen-lockfile
-                    vp check
-                    vp test
-                    vp pack
+                    pnpm install --frozen-lockfile
+                    pnpm check
+                    pnpm test
+                    pnpm build
 
     cxx:
         name: C++ template (${{ matrix.build_tool }})

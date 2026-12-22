@@ -31,10 +31,10 @@ jobs:
                     run-install: false
 
             -   name: Install dependencies
-                run: vp install --frozen-lockfile
+                run: pnpm install --frozen-lockfile
 
             -   name: Check
-                run: vp check
+                run: pnpm check
 
     build-and-test:
         name: Node.js on {{ '${{ matrix.os }}' }}
@@ -61,10 +61,10 @@ jobs:
                     run-install: false
 
             -   name: Install dependencies
-                run: vp install --frozen-lockfile
+                run: pnpm install --frozen-lockfile
 
             -   name: Test
-                run: vp test
+                run: pnpm test
 
             -   name: Build
-                run: vp pack
+                run: pnpm build
