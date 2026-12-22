@@ -114,6 +114,18 @@ Licensed under either of:
 
 at your option.
 
+## Release
+
+Pushing a `v*.*.*` tag runs the release workflows:
+
+- `release.yml` generates `CHANGELOG.md` and GitHub release notes from `cliff.toml`.
+{% if cookiecutter.crate_type == "bin" -%}
+- `cd.yml` builds cross-platform binary archives and SHA-256 checksums and attaches them to the GitHub Release.
+{%- else -%}
+- `cd.yml` publishes the crate to crates.io when `CARGO_REGISTRY_TOKEN` is configured.
+{%- endif %}
+- `cargo publish` runs only when the `CARGO_REGISTRY_TOKEN` repository secret is set.
+
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md).
