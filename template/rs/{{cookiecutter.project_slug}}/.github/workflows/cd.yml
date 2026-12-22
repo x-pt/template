@@ -41,7 +41,7 @@ jobs:
 
             -   name: Install cross for cross-compilation
                 if: matrix.job.use-cross
-                run: cargo install cross --locked
+                run: cargo install cross --version 0.2.5 --locked
 
             -   name: Build Cargo package
                 shell: bash
