@@ -52,7 +52,7 @@ set(HTTPLIB_USE_ZSTD_IF_AVAILABLE OFF CACHE BOOL "" FORCE)
 set(HTTPLIB_USE_NON_BLOCKING_GETADDRINFO OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(
     httplib
-    URL "https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.28.0.tar.gz"
+    URL "https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.72.0.tar.gz"
     DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 FetchContent_MakeAvailable(httplib)

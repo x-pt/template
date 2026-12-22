@@ -264,7 +264,7 @@ jobs:
 
     cuda:
         name: CUDA template (${{ matrix.build_tool }})
-        runs-on: ubuntu-22.04
+        runs-on: ubuntu-24.04
         strategy:
             fail-fast: false
             matrix:
@@ -278,7 +278,7 @@ jobs:
                 run: uvx --from "cookiecutter==${COOKIECUTTER_VERSION}" cookiecutter --no-input --config-file ".github/configs/template_inputs_cuda_${{ matrix.build_tool }}.yml" -o /tmp/generated template/cuda
             -   uses: Jimver/cuda-toolkit@v0.2.36
                 with:
-                    cuda: '12.6.2'
+                    cuda: '13.3.1'
                     method: 'local'
             -   uses: xmake-io/github-action-setup-xmake@v1
                 if: matrix.build_tool == 'xmake'

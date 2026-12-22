@@ -16,7 +16,7 @@ permissions:
 
 jobs:
     build-and-test:
-        runs-on: ubuntu-22.04
+        runs-on: ubuntu-24.04
         steps:
             -   uses: actions/checkout@v7
 
@@ -32,7 +32,7 @@ jobs:
             -   uses: Jimver/cuda-toolkit@v0.2.36
                 id: cuda-toolkit
                 with:
-                    cuda: '12.6.2'
+                    cuda: '13.3.1'
                     method: 'local'
             -   name: Check CUDA
                 env:

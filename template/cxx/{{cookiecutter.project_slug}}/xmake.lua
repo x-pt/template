@@ -6,7 +6,7 @@ set_languages("c++{{cookiecutter.cxx_standard_version}}")
 -- Dependencies
 add_requires("spdlog v1.17.0") -- Pin spdlog to match the CMake template
 add_requires("cxxopts v3.3.1")
-add_requires("cpp-httplib v0.28.0")
+add_requires("cpp-httplib v0.72.0")
 
 -- Define Library Target
 target("{{cookiecutter.package_name}}_lib")

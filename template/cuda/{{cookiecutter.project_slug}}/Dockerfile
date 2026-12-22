@@ -1,4 +1,4 @@
-FROM nvidia/cuda:12.6.2-devel-ubuntu22.04 AS builder
+FROM nvidia/cuda:13.3.1-devel-ubuntu24.04 AS builder
 LABEL author="{{ cookiecutter.full_name | replace('\\', '\\\\') | replace('"', '\\"') }}"
 {% if cookiecutter.cxx_build_tool == "cmake" %}
 RUN apt-get update && \
@@ -28,7 +28,7 @@ RUN cmake --preset release && cmake --build --preset release
 RUN xmake --root -y
 {%- endif %}
 
-FROM nvidia/cuda:12.6.2-runtime-ubuntu22.04
+FROM nvidia/cuda:13.3.1-runtime-ubuntu24.04
 
 LABEL author="{{ cookiecutter.full_name | replace('\\', '\\\\') | replace('"', '\\"') }}"
 
