@@ -32,7 +32,9 @@ This document will walk you through setting up your development environment, run
     make build
     ```
 
-3. **Install Git Hooks** (optional): Install the pre-configured hooks with `prek`:
+3. **Install Git Hooks** (optional): Git hooks are managed with `husky-rs`
+   and installed automatically when running `cargo test`. To install them
+   without running tests:
 
     ```bash
     make init

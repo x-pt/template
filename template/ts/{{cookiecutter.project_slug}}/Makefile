@@ -6,11 +6,6 @@ APP_NAME := {{cookiecutter.project_slug}}
 # Init dependencies and git hooks
 init:
 	@pnpm install
-	@if command -v prek >/dev/null 2>&1; then \
-		prek install --hook-type commit-msg --hook-type pre-commit --hook-type pre-push; \
-	else \
-		echo "prek not found; skipping Git hook installation"; \
-	fi
 
 # Build the project
 build:
@@ -26,7 +21,7 @@ lint:
 
 # Type check
 typecheck:
-	@pnpm exec tsc --noEmit
+	@pnpm typecheck
 
 # Build image
 image:

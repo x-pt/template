@@ -8,15 +8,10 @@
 ## Setup
 
 ```bash
-make init
+pnpm install
 ```
 
-This installs dependencies and configures the prek Git hooks when `prek` is
-available. You can also run the hooks directly with:
-
-```bash
-prek run --all-files
-```
+This installs dependencies and configures the Husky Git hooks.
 
 ## Tests
 
@@ -24,17 +19,19 @@ prek run --all-files
 pnpm test
 ```
 
-## Lint and format
+## Check, lint, and format
 
 ```bash
-pnpm lint
+pnpm check
 pnpm format
 ```
+
+`pnpm check` runs Oxfmt, Oxlint, and TypeScript type checking through Vite+.
 
 ## Type checking
 
 ```bash
-pnpm exec tsc --noEmit
+pnpm typecheck
 ```
 
 ## Build
@@ -43,11 +40,11 @@ pnpm exec tsc --noEmit
 pnpm build
 ```
 
-The compiled JavaScript and type declarations are written to `dist/`.
+`vp pack` emits the ESM bundle and type declarations to `dist/`.
 
 ## Working with Git hooks
 
-Prek runs the hooks configured in `prek.toml`:
+Husky runs the hooks configured for the project:
 
-- `commit-msg`: validates conventional commit messages with commitizen.
-- `pre-commit`: runs Biome and file hygiene hooks on staged files.
+- `commit-msg`: validates conventional commit messages with commitlint.
+- `pre-commit`: runs `vp staged` checks on staged files using `vite.config.ts`.

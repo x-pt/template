@@ -38,8 +38,8 @@ This repository contains 6 sub-templates. After running `cookiecutter`, you will
 | `ts` | TypeScript project | `node_version` (default `24`) |
 
 Version options are validated against supported sets: Python `3.10`-`3.14`, Go
-`1.23`-`1.27`, and Node.js `20`, `22`, or `24`. Docker base images use clear
-version tags.
+`1.23`-`1.27`, and Node.js `22` or `24`. Docker base images use clear version
+tags.
 
 ### Usage
 
@@ -68,8 +68,8 @@ The selected build tool's files are kept; the other is removed. CUDA tests skip
 GPU-dependent cases automatically when no CUDA device is available.
 
 **Rust** — Choose between `bin` (executable) and `lib` (library) crate type.
-The unused entry point (`main.rs` or `lib.rs`) is removed. Library crates do
-not include Docker files.
+The unused entry point (`main.rs` or `lib.rs`) is removed. Git hooks are
+managed with `husky-rs`. Library crates do not include Docker files.
 
 **Python** — Uses uv for dependency management, ruff for linting, ty for type
 checking, pytest with coverage for tests, and prek for Git hooks.
@@ -77,8 +77,8 @@ checking, pytest with coverage for tests, and prek for Git hooks.
 **Go** — Standard Go module layout with `cmd/`, `internal/`, and `docs/`.
 Includes `go.sum`, Cobra/Viper wiring, and a root command test.
 
-**TypeScript** — Uses pnpm with a committed lockfile, Biome for linting and
-formatting, Jest for tests, and prek for Git hooks.
+**TypeScript** — Uses Vite+ (Vite, Vitest, Oxlint, Oxfmt, tsdown, tsrs) with a
+committed pnpm lockfile, Husky for Git hooks, and commitlint for commit checks.
 
 ## Example Project
 
@@ -118,8 +118,12 @@ make check  # ruff format --check, ruff check, rumdl check, ty check, pytest
 
 All hooks across sub-templates follow a consistent pattern: template-specific
 cleanup (e.g., removing unused build files) followed by `git init -b main` with
-standardized error handling. Hook definitions live in native `prek.toml`
-configuration files and are run in CI with `j178/prek-action`.
+standardized error handling. Root, Python, Go, C++, and CUDA templates use
+`.pre-commit-config.yaml` with native `builtin` hooks plus commitizen and
+language plugins (rumdl at the root; ruff, ty, and uv for Python; golangci-lint
+for Go), and run hooks in CI via `j178/prek-action`; TypeScript uses Husky with
+commitlint and Vite+ staged checks, while Rust uses `husky-rs` with standalone
+`.husky` scripts.
 
 Pull requests are validated by `.github/workflows/ci.yml`: repository checks,
 prek hooks, template generation for every configured variant, per-language

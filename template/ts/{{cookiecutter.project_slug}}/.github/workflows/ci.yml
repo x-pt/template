@@ -10,34 +10,27 @@ on:
 permissions:
     contents: read
 
+env:
+    HUSKY: "0"
+
 jobs:
     lint:
         runs-on: ubuntu-latest
         steps:
             -   uses: actions/checkout@v7
 
-            -   name: Set up pnpm
-                uses: pnpm/action-setup@v6
-
-            -   name: Set up Node.js
-                uses: actions/setup-node@v7
+            -   name: Set up Vite+
+                uses: voidzero-dev/setup-vp@v1.23.1
                 with:
                     node-version-file: .node-version
-                    cache: pnpm
+                    cache: true
+                    run-install: false
 
             -   name: Install dependencies
-                run: pnpm install --frozen-lockfile
+                run: vp install --frozen-lockfile
 
-            -   name: Run prek hooks
-                uses: j178/prek-action@v3.1.3
-                with:
-                    prek-version: latest-known
-
-            -   name: Lint
-                run: pnpm lint
-
-            -   name: Type check
-                run: pnpm exec tsc --noEmit
+            -   name: Check
+                run: vp check
 
     build-and-test:
         name: Node.js on {{ '${{ matrix.os }}' }}
@@ -56,20 +49,18 @@ jobs:
         steps:
             -   uses: actions/checkout@v7
 
-            -   name: Set up pnpm
-                uses: pnpm/action-setup@v6
-
-            -   name: Set up Node.js
-                uses: actions/setup-node@v7
+            -   name: Set up Vite+
+                uses: voidzero-dev/setup-vp@v1.23.1
                 with:
                     node-version-file: .node-version
-                    cache: pnpm
+                    cache: true
+                    run-install: false
 
             -   name: Install dependencies
-                run: pnpm install --frozen-lockfile
-
-            -   name: Build
-                run: pnpm build
+                run: vp install --frozen-lockfile
 
             -   name: Test
-                run: pnpm test
+                run: vp test
+
+            -   name: Build
+                run: vp pack

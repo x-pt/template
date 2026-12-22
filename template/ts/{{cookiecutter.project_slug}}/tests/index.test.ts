@@ -1,4 +1,5 @@
-import { add, greet } from "../src";
+import { describe, expect, it } from "vite-plus/test";
+import { add, greet } from "../src/index.ts";
 
 describe("greet", () => {
     it("greets a named user", () => {

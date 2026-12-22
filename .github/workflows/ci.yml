@@ -128,6 +128,8 @@ jobs:
     rust:
         name: Rust template
         runs-on: ubuntu-latest
+        env:
+            NO_HUSKY_HOOKS: "1"
         steps:
             -   uses: actions/checkout@v7
             -   uses: astral-sh/setup-uv@v10.4.2
@@ -159,6 +161,8 @@ jobs:
     typescript:
         name: TypeScript template
         runs-on: ubuntu-latest
+        env:
+            HUSKY: "0"
         steps:
             -   uses: actions/checkout@v7
             -   uses: astral-sh/setup-uv@v10.4.2
@@ -172,14 +176,13 @@ jobs:
             -   uses: actions/setup-node@v7
                 with:
                     node-version: "24"
-            -   name: Install dependencies, lint, type check, build, and test
+            -   name: Install dependencies, check, test, and build
                 run: |
                     cd /tmp/generated/example-ts
                     pnpm install --frozen-lockfile
-                    pnpm lint
-                    pnpm exec tsc --noEmit
-                    pnpm build
+                    pnpm check
                     pnpm test
+                    pnpm build
 
     cxx:
         name: C++ template (${{ matrix.build_tool }})

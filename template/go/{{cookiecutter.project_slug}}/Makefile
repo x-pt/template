@@ -8,7 +8,7 @@ GOLANGCI_LINT_VERSION := v2.16.0
 init:
 	@go mod download
 	@if command -v prek >/dev/null 2>&1; then \
-		prek install --hook-type commit-msg --hook-type pre-commit --hook-type pre-push; \
+		prek install; \
 	else \
 		echo "prek not found; skipping Git hook installation"; \
 	fi

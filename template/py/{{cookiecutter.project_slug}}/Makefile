@@ -5,7 +5,7 @@ APP_NAME := {{cookiecutter.project_slug}}
 
 # Init the venv and install git hooks
 init: sync
-	@uv run prek install --hook-type commit-msg --hook-type pre-commit --hook-type pre-push
+	@uv run prek install
 
 # Sync the project with the venv
 sync:

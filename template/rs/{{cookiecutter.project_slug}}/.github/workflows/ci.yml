@@ -10,16 +10,14 @@ on:
 permissions:
     contents: read
 
+env:
+    NO_HUSKY_HOOKS: "1"
+
 jobs:
     lint:
         runs-on: ubuntu-latest
         steps:
             -   uses: actions/checkout@v7
-
-            -   name: Run prek hooks
-                uses: j178/prek-action@v3.1.3
-                with:
-                    prek-version: latest-known
 
             -   name: Install Rust toolchain
                 uses: dtolnay/rust-toolchain@stable

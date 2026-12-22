@@ -14,22 +14,25 @@ npm install -g pnpm@12.30.1
 Run `pnpm install` locally and commit the updated `pnpm-lock.yaml`. The CI
 workflow uses the frozen lockfile to guarantee reproducible installs.
 
-## `prek: command not found`
+## `vp: command not found`
 
-Install prek from <https://prek.j178.dev/> and open a new shell. Verify with
-`prek --version`.
+Run Vite+ commands through the project scripts (`pnpm check`, `pnpm test`,
+`pnpm build`) or directly with `pnpm exec vp`. Vite+ requires Node.js 22.18+ or
+24.11+.
 
 ## Git hooks are not running
 
-Install the hooks from the project root:
+Husky installs hooks during `pnpm install` when a `.git` directory exists.
+Reinstall them with:
 
 ```bash
-make init
+pnpm exec husky
 ```
 
-This runs `pnpm install` and `prek install` for the configured hook types.
+Set `HUSKY=0` to skip hook installation temporarily, for example in CI.
 
 ## Tests fail on Windows
 
 Ensure line endings are LF; the repository ships a `.editorconfig` that
-enforces it. Run `pnpm lint` to catch formatting differences before pushing.
+enforces it. Run `pnpm check` to catch formatting and lint differences before
+pushing.

@@ -23,7 +23,7 @@ add(-1, 1); // 0
 
 ```bash
 pnpm build
-node dist/index.js
+node dist/index.mjs
 ```
 
-Running `dist/index.js` directly prints `Hello, world!`.
+Running `dist/index.mjs` directly prints `Hello, world!`.

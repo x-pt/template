@@ -6,7 +6,7 @@ APP_NAME := {{cookiecutter.project_slug}}
 # init
 init:
 	@if command -v prek >/dev/null 2>&1; then \
-		prek install --hook-type commit-msg --hook-type pre-commit --hook-type pre-push; \
+		prek install; \
 	else \
 		echo "prek not found; skipping Git hook installation"; \
 	fi

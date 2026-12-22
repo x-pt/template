@@ -4,7 +4,7 @@
 # init
 init:
 	@uv sync
-	@uv run prek install --skip template/ --hook-type commit-msg --hook-type pre-commit --hook-type pre-push
+	@uv run prek install --skip template/
 
 # Generate cookiecutter.json from common definition
 gen-config:

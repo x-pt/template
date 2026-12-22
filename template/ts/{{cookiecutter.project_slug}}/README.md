@@ -10,10 +10,10 @@
 ## Features
 
 - TypeScript with strict compiler settings.
+- Unified toolchain via Vite+ (Vite, Vitest, Oxlint, Oxfmt, tsdown, tsrs).
 - Package management with pnpm and a committed lockfile.
-- Linting and formatting with Biome.
-- Tests with Jest and `ts-jest`.
-- Git hooks managed with `prek`.
+- Tests with Vitest and coverage.
+- Git hooks with Husky and commitlint.
 
 ## Quick Start
 

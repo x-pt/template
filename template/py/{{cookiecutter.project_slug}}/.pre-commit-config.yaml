@@ -1,0 +1,45 @@
+default_install_hook_types:
+    - pre-commit
+    - commit-msg
+    - pre-push
+
+default_stages:
+    - pre-commit
+
+fail_fast: true
+
+repos:
+    - repo: builtin
+      hooks:
+          - id: check-merge-conflict
+          - id: check-toml
+          - id: check-yaml
+          - id: end-of-file-fixer
+          - id: mixed-line-ending
+            args: ["--fix=lf"]
+          - id: trailing-whitespace
+            exclude: \.md$
+
+    - repo: https://github.com/commitizen-tools/commitizen
+      rev: v4.20.6
+      hooks:
+          - id: commitizen
+          - id: commitizen-branch
+            stages: [pre-push]
+
+    - repo: https://github.com/astral-sh/ruff-pre-commit
+      rev: v0.17.8
+      hooks:
+          - id: ruff-check
+          - id: ruff-format
+            args: ["--check"]
+
+    - repo: https://github.com/astral-sh/ty-pre-commit
+      rev: v1.5.0
+      hooks:
+          - id: ty
+
+    - repo: https://github.com/astral-sh/uv-pre-commit
+      rev: 0.14.0
+      hooks:
+          - id: uv-lock

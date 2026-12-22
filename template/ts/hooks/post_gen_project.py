@@ -45,12 +45,12 @@ if not re.fullmatch(r"[^@\s]+@[^@\s]+", email):
     fail("email must be a valid email address")
 if not re.fullmatch(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", project_version):
     fail("project_version must be a semantic version such as 0.0.1")
-if node_version not in {"20", "22", "24"}:
-    fail("node_version must be 20, 22, or 24")
+if node_version not in {"22", "24"}:
+    fail("node_version must be 22 or 24")
 
 package_json = Path("package.json")
 package_text = package_json.read_text(encoding="utf-8")
-requirement = '"node": ">=20"'
+requirement = '"node": ">=22"'
 if package_text.count(requirement) != 1:
     fail("package.json is missing the expected Node.js engine placeholder")
 package_json.write_text(

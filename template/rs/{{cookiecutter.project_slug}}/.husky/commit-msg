@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+
+msg_file="$1"
+first_line=$(head -n 1 "$msg_file")
+
+case "$first_line" in
+    "Merge "*|"Revert "*|"fixup! "*|"squash! "*) exit 0 ;;
+esac
+
+if ! printf '%s\n' "$first_line" | grep -Eq '^[a-z]+(\([^)]+\))?!?: .+'; then
+    echo "Commit message must follow Conventional Commits, e.g. feat: add feature" >&2
+    exit 1
+fi

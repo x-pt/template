@@ -75,7 +75,7 @@ def test_template_manifests_are_parseable_before_rendering() -> None:
     package_path = template_root / "ts" / "{{cookiecutter.project_slug}}" / "package.json"
     package = json.loads(package_path.read_text(encoding="utf-8"))
     assert package["name"] == "{{cookiecutter.project_slug}}"
-    assert package["engines"]["node"] == ">=20"
+    assert package["engines"]["node"] == ">=22"
 
     cargo_path = template_root / "rs" / "{{cookiecutter.project_slug}}" / "Cargo.toml"
     cargo = tomllib.loads(cargo_path.read_text(encoding="utf-8"))
@@ -203,15 +203,25 @@ def test_special_characters_generate_valid_projects(tmp_path: Path) -> None:
             assert 'DESCRIPTION "A \\"quoted\\" description: with colon #hash and \\\\ slash"' in cmake
 
 
-def test_templates_use_prek_configuration() -> None:
-    """Root and every sub-template use prek.toml instead of legacy hook configs."""
+def test_templates_use_expected_hook_configuration() -> None:
+    """Use prek-compatible YAML for most templates, Husky for web, and husky-rs for Rust."""
     root = generator.ROOT
-    assert (root / "prek.toml").is_file()
-    assert not (root / ".pre-commit-config.yaml").exists()
-    for template_dir in (root / "template").iterdir():
-        project = template_dir / "{{cookiecutter.project_slug}}"
-        assert (project / "prek.toml").is_file()
-        assert not (project / ".pre-commit-config.yaml").exists()
+    assert (root / ".pre-commit-config.yaml").is_file()
+    assert not (root / "prek.toml").exists()
+    for template_name in ("cuda", "cxx", "go", "py"):
+        project = root / "template" / template_name / "{{cookiecutter.project_slug}}"
+        assert (project / ".pre-commit-config.yaml").is_file()
+        assert not (project / "prek.toml").exists()
+    ts_project = root / "template" / "ts" / "{{cookiecutter.project_slug}}"
+    assert (ts_project / ".husky" / "pre-commit").is_file()
+    assert (ts_project / ".husky" / "commit-msg").is_file()
+    assert (ts_project / "commitlint.config.cjs").is_file()
+    assert not (ts_project / "prek.toml").exists()
+    rs_project = root / "template" / "rs" / "{{cookiecutter.project_slug}}"
+    assert (rs_project / ".husky" / "pre-commit").is_file()
+    assert (rs_project / ".husky" / "commit-msg").is_file()
+    assert (rs_project / ".husky" / "pre-push").is_file()
+    assert not (rs_project / "prek.toml").exists()
 
 
 def test_default_dockerfiles_use_readable_base_tags(tmp_path: Path) -> None:
@@ -249,6 +259,7 @@ def test_invalid_context_is_rejected(tmp_path: Path) -> None:
         ("go", {"go_version": "1.22"}),
         ("go", {"go_version": "1.99"}),
         ("ts", {"node_version": "18"}),
+        ("ts", {"node_version": "20"}),
         ("ts", {"node_version": "21"}),
         ("ts", {"node_version": "999"}),
         ("py", {"package_name": "class"}),

@@ -16,6 +16,7 @@
 
 - Rust 2024 edition package managed with Cargo.
 - Formatting and linting enforced with `rustfmt` and `clippy`.
+- Git hooks managed with `husky-rs`.
 - Continuous integration across Linux, macOS, and Windows.
 
 ## Quick Start
