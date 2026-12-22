@@ -26,7 +26,7 @@ Useful targets:
 - `make type` — run ty
 - `make test` — run pytest
 - `make check` — run all checks
-- `make cliff` — update `CHANGELOG.md` with git-cliff
+- `make cliff` — update `CHANGELOG.md` with git-cliff (requires the `git-cliff` CLI)
 
 Template post-generation hooks run inside the user's Cookiecutter Python. Keep them compatible with the template's minimum supported Python version (currently 3.14+) and avoid relying on the repository's Python 3.15 tooling environment.
 
