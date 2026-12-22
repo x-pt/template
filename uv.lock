@@ -474,8 +474,8 @@ dev = [
 dev = [
     { name = "cookiecutter", specifier = ">=2.7.1" },
     { name = "prek", specifier = ">=0.6.2" },
-    { name = "pytest", specifier = ">=8.3.5" },
-    { name = "pyyaml", specifier = ">=6.0" },
+    { name = "pytest", specifier = ">=9.2.0" },
+    { name = "pyyaml", specifier = ">=6.0.5" },
     { name = "ruff", specifier = ">=0.17.8" },
     { name = "rumdl", specifier = ">=0.4.3" },
     { name = "ty", specifier = ">=1.5.0" },
