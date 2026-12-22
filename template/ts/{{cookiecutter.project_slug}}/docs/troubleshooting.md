@@ -14,16 +14,20 @@ npm install -g pnpm@12.30.1
 Run `pnpm install` locally and commit the updated `pnpm-lock.yaml`. The CI
 workflow uses the frozen lockfile to guarantee reproducible installs.
 
+## `prek: command not found`
+
+Install prek from <https://prek.j178.dev/> and open a new shell. Verify with
+`prek --version`.
+
 ## Git hooks are not running
 
-Husky installs hooks during `pnpm install` when a `.git` directory exists.
-Reinstall them with:
+Install the hooks from the project root:
 
 ```bash
-pnpm exec husky
+make init
 ```
 
-Set `HUSKY=0` to skip hook installation temporarily, for example in CI.
+This runs `pnpm install` and `prek install` for the configured hook types.
 
 ## Tests fail on Windows
 

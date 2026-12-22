@@ -26,6 +26,11 @@ jobs:
             -   name: Synchronize Dependencies
                 run: make sync
 
+            -   name: Run prek hooks
+                uses: j178/prek-action@v3.1.3
+                with:
+                    prek-version: latest-known
+
             -   name: Lint
                 run: make lint
 

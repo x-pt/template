@@ -21,6 +21,11 @@ jobs:
                 with:
                     go-version-file: go.mod
 
+            -   name: Run prek hooks
+                uses: j178/prek-action@v3.1.3
+                with:
+                    prek-version: latest-known
+
             -   name: Build
                 run: make init && make build
 

@@ -41,7 +41,7 @@ make lint
 ```
 
 `make lint` runs `go vet ./...`, `gofmt`, and `golangci-lint`. The repository
-ships a pre-commit configuration; `make init` installs hooks when `prek` is
+ships a `prek.toml` configuration; `make init` installs hooks when `prek` is
 available.
 
 ## Project layout

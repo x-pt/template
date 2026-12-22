@@ -1,0 +1,23 @@
+#:schema https://www.schemastore.org/prek.json
+fail_fast = true
+
+[[repos]]
+repo = "builtin"
+hooks = [
+    { id = "check-merge-conflict" },
+    { id = "check-toml" },
+    { id = "check-yaml" },
+    { id = "end-of-file-fixer" },
+    { id = "mixed-line-ending", args = ["--fix=lf"] },
+    { id = "trailing-whitespace" },
+]
+
+[[repos]]
+repo = "https://github.com/commitizen-tools/commitizen"
+rev = "v4.20.6"
+[[repos.hooks]]
+id = "commitizen"
+stages = ["commit-msg"]
+[[repos.hooks]]
+id = "commitizen-branch"
+stages = ["pre-push"]

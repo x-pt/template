@@ -130,7 +130,6 @@ def _run_cookiecutter(
     config_path.parent.mkdir(parents=True, exist_ok=True)
     config_path.write_text(yaml.safe_dump({"default_context": context}), encoding="utf-8")
     env = os.environ.copy()
-    env["HUSKY"] = "0"
     return subprocess.run(
         [
             str(_cookiecutter_executable()),
@@ -202,6 +201,17 @@ def test_special_characters_generate_valid_projects(tmp_path: Path) -> None:
             cmake = (project / "CMakeLists.txt").read_text(encoding="utf-8")
             assert "VERSION 1.2.3" in cmake
             assert 'DESCRIPTION "A \\"quoted\\" description: with colon #hash and \\\\ slash"' in cmake
+
+
+def test_templates_use_prek_configuration() -> None:
+    """Root and every sub-template use prek.toml instead of legacy hook configs."""
+    root = generator.ROOT
+    assert (root / "prek.toml").is_file()
+    assert not (root / ".pre-commit-config.yaml").exists()
+    for template_dir in (root / "template").iterdir():
+        project = template_dir / "{{cookiecutter.project_slug}}"
+        assert (project / "prek.toml").is_file()
+        assert not (project / ".pre-commit-config.yaml").exists()
 
 
 def test_default_dockerfiles_use_readable_base_tags(tmp_path: Path) -> None:

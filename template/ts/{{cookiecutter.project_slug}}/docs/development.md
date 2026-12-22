@@ -8,10 +8,15 @@
 ## Setup
 
 ```bash
-pnpm install
+make init
 ```
 
-This installs dependencies and configures the Husky Git hooks.
+This installs dependencies and configures the prek Git hooks when `prek` is
+available. You can also run the hooks directly with:
+
+```bash
+prek run --all-files
+```
 
 ## Tests
 
@@ -42,5 +47,7 @@ The compiled JavaScript and type declarations are written to `dist/`.
 
 ## Working with Git hooks
 
-- `commit-msg`: validates conventional commit messages with commitlint.
-- `pre-commit`: runs `lint-staged` on staged files.
+Prek runs the hooks configured in `prek.toml`:
+
+- `commit-msg`: validates conventional commit messages with commitizen.
+- `pre-commit`: runs Biome and file hygiene hooks on staged files.

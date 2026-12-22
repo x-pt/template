@@ -1,15 +1,7 @@
 {
     "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
     "files": {
-        "includes": [
-            "src/**/*.ts",
-            "tests/**/*.ts",
-            "package.json",
-            "tsconfig.json",
-            "biome.json",
-            "jest.config.json",
-            "commitlint.config.cjs"
-        ]
+        "includes": ["src/**/*.ts", "tests/**/*.ts", "package.json", "tsconfig.json", "biome.json", "jest.config.json"]
     },
     "formatter": {
         "enabled": true,

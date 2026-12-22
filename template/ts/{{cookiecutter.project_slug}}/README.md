@@ -13,7 +13,7 @@
 - Package management with pnpm and a committed lockfile.
 - Linting and formatting with Biome.
 - Tests with Jest and `ts-jest`.
-- Git hooks with Husky and commitlint.
+- Git hooks managed with `prek`.
 
 ## Quick Start
 

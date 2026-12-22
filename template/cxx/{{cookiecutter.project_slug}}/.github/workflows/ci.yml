@@ -20,6 +20,12 @@ jobs:
         runs-on: {{ "${{ matrix.os }}" }}
         steps:
             -   uses: actions/checkout@v7
+
+            -   name: Run prek hooks
+                if: matrix.os == 'ubuntu-latest'
+                uses: j178/prek-action@v3.1.3
+                with:
+                    prek-version: latest-known
 {% if cookiecutter.cxx_build_tool == "xmake" %}
             -   uses: xmake-io/github-action-setup-xmake@v1
                 with:

@@ -1,7 +1,6 @@
 allowBuilds:
   "@parcel/watcher": true
 minimumReleaseAgeExclude:
-  - lint-staged@17.7.1
   - minimatch@11.0.20
 overrides:
   glob: 14.0.9

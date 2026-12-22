@@ -21,24 +21,14 @@
         "build": "tsc",
         "test": "jest",
         "lint": "biome check .",
-        "format": "biome check --write .",
-        "prepare": "husky"
+        "format": "biome check --write ."
     },
     "devDependencies": {
         "@biomejs/biome": "^2.6.11",
-        "@commitlint/cli": "^21.3.0",
-        "@commitlint/config-conventional": "^21.3.0",
         "@types/jest": "^30.0.0",
         "@types/node": "^24.0.0",
-        "husky": "^9.1.7",
         "jest": "^30.5.2",
-        "lint-staged": "^17.7.1",
         "ts-jest": "^29.4.15",
         "typescript": "^6.0.3"
-    },
-    "lint-staged": {
-        "*.{ts,js,cjs,json}": [
-            "biome check --write"
-        ]
     }
 }

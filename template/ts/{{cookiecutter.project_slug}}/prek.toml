@@ -1,0 +1,34 @@
+#:schema https://www.schemastore.org/prek.json
+fail_fast = true
+
+[[repos]]
+repo = "builtin"
+hooks = [
+    { id = "check-json" },
+    { id = "check-merge-conflict" },
+    { id = "check-yaml", exclude = '^pnpm-lock\.yaml$' },
+    { id = "end-of-file-fixer" },
+    { id = "mixed-line-ending", args = ["--fix=lf"] },
+    { id = "trailing-whitespace" },
+]
+
+[[repos]]
+repo = "https://github.com/commitizen-tools/commitizen"
+rev = "v4.20.6"
+[[repos.hooks]]
+id = "commitizen"
+stages = ["commit-msg"]
+[[repos.hooks]]
+id = "commitizen-branch"
+stages = ["pre-push"]
+
+[[repos]]
+repo = "local"
+[[repos.hooks]]
+id = "biome-check"
+name = "biome check"
+language = "system"
+entry = "pnpm exec biome check --write"
+files = '\.(?:[cm]?[jt]sx?|json|jsonc)$'
+pass_filenames = true
+stage_fixed = true

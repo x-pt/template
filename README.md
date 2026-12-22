@@ -78,7 +78,7 @@ checking, pytest with coverage for tests, and prek for Git hooks.
 Includes `go.sum`, Cobra/Viper wiring, and a root command test.
 
 **TypeScript** — Uses pnpm with a committed lockfile, Biome for linting and
-formatting, Jest for tests, and Husky with commitlint for Git hooks.
+formatting, Jest for tests, and prek for Git hooks.
 
 ## Example Project
 
@@ -118,13 +118,14 @@ make check  # ruff format --check, ruff check, rumdl check, ty check, pytest
 
 All hooks across sub-templates follow a consistent pattern: template-specific
 cleanup (e.g., removing unused build files) followed by `git init -b main` with
-standardized error handling.
+standardized error handling. Hook definitions live in native `prek.toml`
+configuration files and are run in CI with `j178/prek-action`.
 
 Pull requests are validated by `.github/workflows/ci.yml`: repository checks,
-template generation for every configured variant, per-language build/test
-smoke runs, Compose validation, and Docker builds for the CPU-based templates.
-After merge to `main`, `.github/workflows/cd.yaml` regenerates the example
-repositories.
+prek hooks, template generation for every configured variant, per-language
+build/test smoke runs, Compose validation, and Docker builds for the CPU-based
+templates. After merge to `main`, `.github/workflows/cd.yaml` regenerates the
+example repositories.
 
 ## Contributing
 
