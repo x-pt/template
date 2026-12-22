@@ -44,7 +44,7 @@ fn main() {
 
 ### Requirements
 
-- Rust 1.85+
+- Rust 1.100+
 
 {% if cookiecutter.crate_type == "bin" -%}
 

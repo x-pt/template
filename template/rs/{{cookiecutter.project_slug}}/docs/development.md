@@ -16,7 +16,7 @@ This document will walk you through setting up your development environment, run
 
 ### Prerequisites
 
-- Rust 1.85+ with `rustfmt` and `clippy` components
+- Rust 1.100+ with `rustfmt` and `clippy` components
 - GNU Make (optional; Cargo commands can be run directly)
 
 1. **Clone the Repository**: Start by cloning the project repository to your local machine and navigate to the project directory:

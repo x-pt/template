@@ -3,8 +3,8 @@
 ## `cargo: command not found`
 
 Install Rust with `rustup` from <https://rustup.rs/> and verify with
-`cargo --version`. This template requires Rust 1.85 or newer for the 2024
-edition.
+`cargo --version`. This template requires Rust 1.100 or newer for the 2024
+edition and Cargo lint configuration.
 
 ## `make: command not found`
 
