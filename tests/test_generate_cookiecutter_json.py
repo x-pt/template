@@ -63,7 +63,7 @@ def test_template_manifests_are_parseable_before_rendering() -> None:
     pyproject_path = template_root / "py" / "{{cookiecutter.project_slug}}" / "pyproject.toml"
     pyproject = tomllib.loads(pyproject_path.read_text(encoding="utf-8"))
     assert pyproject["project"]["name"] == "{{cookiecutter.project_slug}}"
-    assert pyproject["project"]["requires-python"] == ">=3.12"
+    assert pyproject["project"]["requires-python"] == ">=3.14"
 
     package_path = template_root / "ts" / "{{cookiecutter.project_slug}}" / "package.json"
     package = json.loads(package_path.read_text(encoding="utf-8"))
@@ -223,7 +223,7 @@ def test_default_dockerfiles_use_readable_base_tags(tmp_path: Path) -> None:
     cases += [
         ("cxx", ["cxx_build_tool=xmake"]),
         ("cuda", ["cxx_build_tool=xmake"]),
-        ("py", ["python_version=3.13"]),
+        ("py", ["python_version=3.14"]),
         ("go", ["go_version=1.26"]),
         ("ts", ["node_version=22"]),
     ]
@@ -270,8 +270,9 @@ def test_invalid_context_is_rejected(tmp_path: Path) -> None:
     """Invalid template options fail cleanly without leaving a generated project."""
     config_cases = [
         ("py", {"python_version": "3.9"}),
-        ("py", {"python_version": "3.10"}),
         ("py", {"python_version": "3.11"}),
+        ("py", {"python_version": "3.12"}),
+        ("py", {"python_version": "3.13"}),
         ("py", {"python_version": "3.16"}),
         ("py", {"python_version": "3.99"}),
         ("go", {"go_version": "1.22"}),
