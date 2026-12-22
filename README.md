@@ -65,10 +65,10 @@ uvx cookiecutter --no-input --directory template/rs -o . gh:x-pt/template crate_
 | -------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | `py`     | `uv` · `uv_build` · ruff · ty · pytest + coverage · prek                         | `python_version` (`3.14`–`3.15`, default `3.15`)                                            |
 | `go`     | Go modules · Cobra · Viper · GolangCI-Lint v2 · GoReleaser · prek                | `go_version` (`1.26`–`1.27`, default `1.27`)                                                |
-| `rs`     | Rust 2024 · Cargo · rustfmt · clippy · husky-rs                                  | `crate_type` (`bin` / `lib`)                                                                |
+| `rs`     | Rust 1.100+ · Rust 2024 · Cargo · rustfmt · clippy · husky-rs                    | `crate_type` (`bin` / `lib`)                                                                |
 | `ts`     | Vite+ (Vite, Vitest, Oxlint, Oxfmt, tsdown, tsrs) · pnpm · Husky · commitlint    | `node_version` (`22` / `24` / `26`, default `26`)                                           |
 | `cxx`    | CMake Presets / XMake · FetchContent/packages · GoogleTest · clang-format · prek | `cxx_build_tool`, `cxx_standard_version` (`11`–`26`, default `20`)                          |
-| `cuda`   | CMake / XMake · CUDA C++ · GoogleTest · clang-format · prek                      | `cxx_build_tool`, `cxx_standard_version`, `cuda_standard_version` (`11`–`20`, default `17`) |
+| `cuda`   | CUDA 13.3.1 · CMake / XMake · CUDA C++ · GoogleTest · clang-format · prek        | `cxx_build_tool`, `cxx_standard_version`, `cuda_standard_version` (`11`–`20`, default `17`) |
 
 Docker base images use readable version tags, and Renovate is configured with `pinDigests: false` to keep dependency versions clear.
 
