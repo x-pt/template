@@ -15,3 +15,7 @@ husky-rs = "0.4"
 
 [lints.rust]
 unsafe_code = "forbid"
+
+[lints.cargo]
+# husky-rs installs Git hooks from its build script and is not referenced in code.
+unused_dependencies = "allow"
