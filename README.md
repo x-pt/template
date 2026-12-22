@@ -28,14 +28,14 @@ Visit our [website](https://x-pt.github.io) for more details.
 
 This repository contains 6 sub-templates. After running `cookiecutter`, you will be prompted to select one:
 
-| Template | Description | Key Options |
-|----------|-------------|-------------|
-| `cuda` | CUDA project with CMake/XMake | `cxx_build_tool`, `cuda_standard_version` |
-| `cxx` | C++ project with CMake/XMake | `cxx_build_tool`, `cxx_standard_version` |
-| `go` | Go project | `go_version` (default `1.27`) |
-| `py` | Python project | `python_version` (default `3.14`) |
-| `rs` | Rust project | `crate_type` (`bin`/`lib`) |
-| `ts` | TypeScript project | `node_version` (default `24`) |
+| Template | Description                   | Key Options                               |
+| -------- | ----------------------------- | ----------------------------------------- |
+| `cuda`   | CUDA project with CMake/XMake | `cxx_build_tool`, `cuda_standard_version` |
+| `cxx`    | C++ project with CMake/XMake  | `cxx_build_tool`, `cxx_standard_version`  |
+| `go`     | Go project                    | `go_version` (default `1.27`)             |
+| `py`     | Python project                | `python_version` (default `3.14`)         |
+| `rs`     | Rust project                  | `crate_type` (`bin`/`lib`)                |
+| `ts`     | TypeScript project            | `node_version` (default `24`)             |
 
 Version options are validated against supported sets: Python `3.10`-`3.14`, Go
 `1.23`-`1.27`, and Node.js `22` or `24`. Docker base images use clear version

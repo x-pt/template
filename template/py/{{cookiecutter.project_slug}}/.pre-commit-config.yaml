@@ -43,3 +43,8 @@ repos:
       rev: 0.14.0
       hooks:
           - id: uv-lock
+
+    - repo: https://github.com/rvben/rumdl-pre-commit
+      rev: v0.4.3
+      hooks:
+          - id: rumdl-check

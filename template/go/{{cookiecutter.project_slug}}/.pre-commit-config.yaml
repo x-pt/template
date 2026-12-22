@@ -31,3 +31,8 @@ repos:
       rev: v2.16.0
       hooks:
           - id: golangci-lint
+
+    - repo: https://github.com/rvben/rumdl-pre-commit
+      rev: v0.4.3
+      hooks:
+          - id: rumdl-check

@@ -32,3 +32,8 @@ repos:
           - id: commitizen
           - id: commitizen-branch
             stages: [pre-push]
+
+    - repo: https://github.com/rvben/rumdl-pre-commit
+      rev: v0.4.3
+      hooks:
+          - id: rumdl-check

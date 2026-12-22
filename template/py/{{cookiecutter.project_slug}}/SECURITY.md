@@ -2,9 +2,7 @@
 
 ## Supported Versions
 
-| Version | Supported          |
-|---------|--------------------|
-| {{cookiecutter.project_version}} | :white_check_mark: |
+The current version, `{{cookiecutter.project_version}}`, is supported.
 
 ## Reporting a Vulnerability
 

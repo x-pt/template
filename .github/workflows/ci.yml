@@ -64,7 +64,11 @@ jobs:
                     uv run cookiecutter --no-input --directory template/py -o /tmp/nested-check .
                     test -d /tmp/nested-check/my-awesome-project
                     for project in /tmp/generated/* /tmp/nested-check/*; do
-                        (cd "$project" && "$GITHUB_WORKSPACE/.venv/bin/rumdl" check --config "$GITHUB_WORKSPACE/.rumdl.toml" .)
+                        if [ -f "$project/.rumdl.toml" ]; then
+                            (cd "$project" && "$GITHUB_WORKSPACE/.venv/bin/rumdl" check .)
+                        else
+                            (cd "$project" && "$GITHUB_WORKSPACE/.venv/bin/rumdl" check --config "$GITHUB_WORKSPACE/.rumdl.toml" .)
+                        fi
                         if [ -f "$project/.pre-commit-config.yaml" ]; then
                             (cd "$project" && "$GITHUB_WORKSPACE/.venv/bin/prek" validate-config .pre-commit-config.yaml)
                         fi
