@@ -113,8 +113,12 @@ jobs:
                     done
 
     python:
-        name: Python template
+        name: Python template (${{ matrix.python_version }})
         runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                python_version: ["3.14", "3.15"]
         steps:
             -   uses: actions/checkout@v7
             -   uses: astral-sh/setup-uv@v10.4.2
@@ -122,7 +126,7 @@ jobs:
                     version: ${{ env.UV_VERSION }}
                     enable-cache: true
             -   name: Generate template
-                run: uvx --from "cookiecutter==${COOKIECUTTER_VERSION}" cookiecutter --no-input --config-file .github/configs/template_inputs_py.yml -o /tmp/generated template/py
+                run: uvx --from "cookiecutter==${COOKIECUTTER_VERSION}" cookiecutter --no-input --config-file .github/configs/template_inputs_py.yml -o /tmp/generated template/py python_version=${{ matrix.python_version }}
             -   name: Build, lint, type check, and test
                 run: |
                     cd /tmp/generated/example-py
@@ -139,15 +143,19 @@ jobs:
                     uv run prek run --all-files --hook-stage pre-commit
 
     go:
-        name: Go template
+        name: Go template (${{ matrix.go_version }})
         runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                go_version: ["1.26", "1.27"]
         steps:
             -   uses: actions/checkout@v7
             -   uses: astral-sh/setup-uv@v10.4.2
                 with:
                     version: ${{ env.UV_VERSION }}
             -   name: Generate template
-                run: uvx --from "cookiecutter==${COOKIECUTTER_VERSION}" cookiecutter --no-input --config-file .github/configs/template_inputs_go.yml -o /tmp/generated template/go
+                run: uvx --from "cookiecutter==${COOKIECUTTER_VERSION}" cookiecutter --no-input --config-file .github/configs/template_inputs_go.yml -o /tmp/generated template/go go_version=${{ matrix.go_version }}
             -   uses: actions/setup-go@v7
                 with:
                     go-version-file: /tmp/generated/example-go/go.mod
@@ -194,17 +202,21 @@ jobs:
                     cargo test
 
     typescript:
-        name: TypeScript template
+        name: TypeScript template (Node ${{ matrix.node_version }})
         runs-on: ubuntu-latest
         env:
             HUSKY: "0"
+        strategy:
+            fail-fast: false
+            matrix:
+                node_version: ["22", "24", "26"]
         steps:
             -   uses: actions/checkout@v7
             -   uses: astral-sh/setup-uv@v10.4.2
                 with:
                     version: ${{ env.UV_VERSION }}
             -   name: Generate template
-                run: uvx --from "cookiecutter==${COOKIECUTTER_VERSION}" cookiecutter --no-input --config-file .github/configs/template_inputs_ts.yml -o /tmp/generated template/ts
+                run: uvx --from "cookiecutter==${COOKIECUTTER_VERSION}" cookiecutter --no-input --config-file .github/configs/template_inputs_ts.yml -o /tmp/generated template/ts node_version=${{ matrix.node_version }}
             -   name: Set up Vite+
                 uses: voidzero-dev/setup-vp@v1.23.1
                 with:
