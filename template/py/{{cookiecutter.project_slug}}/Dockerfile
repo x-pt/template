@@ -9,14 +9,12 @@ WORKDIR /app
 
 COPY . .
 
-# Create a runtime-only virtual environment (uses uv.lock when committed)
-RUN uv sync --no-dev
-
-# Separate stage for validation (build and test)
-FROM builder AS validator
-
+# Validate build and tests with development dependencies
 RUN uv sync
 RUN make build && make test
+
+# Trim the virtual environment to runtime dependencies only
+RUN uv sync --no-dev
 
 # Final image for running the application
 FROM python:{{cookiecutter.python_version}}-slim-bookworm

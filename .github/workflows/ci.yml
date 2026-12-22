@@ -281,3 +281,19 @@ jobs:
                 run: uvx --from cookiecutter==2.7.1 cookiecutter --no-input --config-file "${{ matrix.config }}" -o /tmp/generated "template/${{ matrix.template }}"
             -   name: Build Docker image
                 run: docker build -t template-smoke "/tmp/generated/${{ matrix.project }}"
+            -   name: Smoke test Docker image
+                run: |
+                    if [ "${{ matrix.project }}" = "example-py" ]; then
+                        docker run --rm -d --name template-smoke -p 18000:8000 template-smoke
+                        trap 'docker rm -f template-smoke' EXIT
+                        for _ in $(seq 1 15); do
+                            if curl -fsS http://127.0.0.1:18000/ >/dev/null; then
+                                exit 0
+                            fi
+                            sleep 1
+                        done
+                        docker logs template-smoke
+                        exit 1
+                    else
+                        docker run --rm template-smoke
+                    fi
