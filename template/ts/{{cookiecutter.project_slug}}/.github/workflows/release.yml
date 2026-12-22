@@ -58,7 +58,26 @@ jobs:
                 env:
                     OUTPUT: CHANGELOG.txt
 
+            -   name: Set up Vite+
+                uses: voidzero-dev/setup-vp@v1.23.1
+                with:
+                    node-version-file: .node-version
+                    cache: false
+                    run-install: false
+
+            -   name: Install dependencies
+                env:
+                    HUSKY: "0"
+                run: pnpm install --frozen-lockfile
+
+            -   name: Build package
+                run: pnpm build
+
+            -   name: Pack package
+                run: pnpm pack --pack-destination dist
+
             -   name: Create GitHub Release
                 uses: softprops/action-gh-release@v3
                 with:
                     body_path: CHANGELOG.txt
+                    files: dist/*.tgz
