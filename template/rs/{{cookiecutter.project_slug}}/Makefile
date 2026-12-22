@@ -41,8 +41,8 @@ clippy:
 doc:
 	@cargo doc --no-deps
 
-# Build image
 {%- if cookiecutter.crate_type == "bin" %}
+# Build image
 image:
 	@docker image build -t $(APP_NAME) .
 

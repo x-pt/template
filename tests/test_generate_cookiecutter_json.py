@@ -225,6 +225,21 @@ def test_special_characters_generate_valid_projects(tmp_path: Path) -> None:
             assert 'DESCRIPTION "A \\"quoted\\" description: with colon #hash and \\\\ slash"' in cmake
 
 
+def test_cmake_fetch_content_pins_url_hashes() -> None:
+    """CMake-fetched dependencies must verify archive checksums."""
+    for template in ("cxx", "cuda"):
+        for relative in ("CMakeLists.txt", "tests/CMakeLists.txt"):
+            path = generator.ROOT / "template" / template / "{{cookiecutter.project_slug}}" / relative
+            if not path.is_file():
+                continue
+            text = path.read_text(encoding="utf-8")
+            for block in re.findall(r"FetchContent_Declare\((.*?)\)", text, re.S):
+                if re.search(r"\bURL\s", block):
+                    assert re.search(r"URL_HASH\s+SHA256=[0-9a-f]{64}", block), (
+                        f"{path} has a FetchContent URL without a SHA256 hash"
+                    )
+
+
 def test_default_dockerfiles_pin_base_images(tmp_path: Path) -> None:
     """Rendered Dockerfiles pin every external base image by digest."""
     cases = [(template, []) for template in ("py", "ts", "rs", "go", "cxx", "cuda")]

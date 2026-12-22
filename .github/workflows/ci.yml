@@ -12,6 +12,7 @@ permissions:
 
 env:
     UV_VERSION: "0.14.0"
+    GO_VERSION: "1.27"
 
 jobs:
     repository:
@@ -55,7 +56,7 @@ jobs:
 
             -   uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
                 with:
-                    go-version: "stable"
+                    go-version: ${{ env.GO_VERSION }}
                     cache: false
 
             -   name: Lint GitHub Actions workflows
