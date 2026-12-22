@@ -69,6 +69,7 @@ def test_template_pyproject_is_parseable_before_rendering() -> None:
     path = generator.ROOT / "template" / "py" / "{{cookiecutter.project_slug}}" / "pyproject.toml"
     parsed = tomllib.loads(path.read_text(encoding="utf-8"))
     assert parsed["project"]["name"] == "{{cookiecutter.project_slug}}"
+    assert parsed["project"]["requires-python"] == ">=3.10"
 
 
 def test_workflows_pin_actions_to_commit_shas() -> None:
@@ -167,6 +168,7 @@ def test_special_characters_generate_valid_projects(tmp_path: Path) -> None:
             pyproject = tomllib.loads((project / "pyproject.toml").read_text(encoding="utf-8"))
             assert pyproject["project"]["description"] == context["project_desc"]
             assert pyproject["project"]["authors"][0]["name"] == context["full_name"]
+            assert pyproject["project"]["requires-python"] == ">=3.14"
 
         docker = (project / ".github" / "workflows" / "docker.yml").read_text(encoding="utf-8")
         assert "ghcr.io/x-pt-org/special-test" in docker

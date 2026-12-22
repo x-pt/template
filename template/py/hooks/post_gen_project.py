@@ -1,6 +1,7 @@
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 
 def fail(message):
@@ -46,6 +47,16 @@ if not re.fullmatch(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", project_version):
     fail("project_version must be a semantic version such as 0.0.1")
 if not re.fullmatch(r"3\.(\d+)", python_version) or int(python_version.split(".")[1]) < 10:
     fail("python_version must be 3.10 or newer, e.g. 3.14")
+
+pyproject = Path("pyproject.toml")
+pyproject_text = pyproject.read_text(encoding="utf-8")
+requirement = 'requires-python = ">=3.10"'
+if pyproject_text.count(requirement) != 1:
+    fail("pyproject.toml is missing the expected requires-python placeholder")
+pyproject.write_text(
+    pyproject_text.replace(requirement, f'requires-python = ">={python_version}"', 1),
+    encoding="utf-8",
+)
 
 # Initialize Git repository
 try:
