@@ -66,6 +66,8 @@ make init
 make build
 ```
 
+## Release
+
 Pushing a `v*.*.*` tag triggers the release workflow, which builds Linux, macOS,
 and Windows binaries with GoReleaser, attaches checksums, and publishes the
 release notes.
