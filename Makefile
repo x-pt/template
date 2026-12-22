@@ -4,7 +4,7 @@
 # init
 init:
 	@uv sync
-	@uv run prek install --skip template/
+	@uv run prek install
 
 # Generate cookiecutter.json from common definition
 gen-config:

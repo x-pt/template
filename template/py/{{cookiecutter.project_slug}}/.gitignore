@@ -5,7 +5,8 @@
 Thumbs.db
 
 ### Project Specific ###
-allure-results/
+.ruff_cache/
+.ty_cache/
 
 ### Python Bytecode ###
 __pycache__/

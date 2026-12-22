@@ -2,7 +2,7 @@
 
 # X Project Template
 
-A [**CookieCutter**](https://github.com/cookiecutter/cookiecutter)-based template designed to serve as a robust starting point for most startup projects hosted on GitHub.
+A [**Cookiecutter**](https://github.com/cookiecutter/cookiecutter)-based template designed to serve as a robust starting point for most startup projects hosted on GitHub.
 
 This template aims to streamline the initial setup and provide a solid foundation for new projects, ensuring best practices are followed from the start.
 
@@ -21,7 +21,7 @@ Visit our [website](https://x-pt.github.io) for more details.
 ### Prerequisites
 
 - Python 3.10+
-- [CookieCutter](https://cookiecutter.readthedocs.io/en/latest/installation.html) 2.7+ (verified with 2.7.1)
+- [Cookiecutter](https://cookiecutter.readthedocs.io/en/latest/installation.html) 2.7+ (verified with 2.7.1)
 - Optional: `uv` for maintaining this repository
 
 ### Available Templates
@@ -128,8 +128,8 @@ commitlint and Vite+ staged checks, while Rust uses `husky-rs` with standalone
 Pull requests are validated by `.github/workflows/ci.yml`: repository checks,
 prek hooks, template generation for every configured variant, per-language
 build/test smoke runs, Compose validation, and Docker builds for the CPU-based
-templates. After merge to `main`, `.github/workflows/cd.yaml` regenerates the
-example repositories.
+templates. After CI passes on `main`, `.github/workflows/cd.yaml` regenerates
+the example repositories.
 
 ## Contributing
 

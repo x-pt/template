@@ -33,7 +33,6 @@ WORKDIR /app
 # Copy the runtime environment and application code
 COPY --from=builder /app/.venv /app/.venv
 COPY src ./src
-COPY --from=validator /app/dist /app/dist
 
 HEALTHCHECK --start-period=30s CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/', timeout=2)"
 

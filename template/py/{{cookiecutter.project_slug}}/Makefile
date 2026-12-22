@@ -47,7 +47,7 @@ compose-down:
 
 # Clean build artifacts
 clean:
-	@rm -rf build dist *.egg-info htmlcov allure-results .coverage coverage.xml coverage.lcov
+	@rm -rf build dist *.egg-info htmlcov .coverage coverage.xml coverage.lcov
 	-@docker compose -f ./compose.yml down -v
 	-@docker image rm -f $(APP_NAME)
 

@@ -65,6 +65,9 @@ jobs:
                     test -d /tmp/nested-check/my-awesome-project
                     for project in /tmp/generated/* /tmp/nested-check/*; do
                         (cd "$project" && "$GITHUB_WORKSPACE/.venv/bin/rumdl" check --config "$GITHUB_WORKSPACE/.rumdl.toml" .)
+                        if [ -f "$project/.pre-commit-config.yaml" ]; then
+                            (cd "$project" && "$GITHUB_WORKSPACE/.venv/bin/prek" validate-config .pre-commit-config.yaml)
+                        fi
                     done
 
             -   uses: actions/setup-go@v7
@@ -102,6 +105,12 @@ jobs:
                     make type
                     make build
                     make test
+            -   name: Install and run Git hooks
+                run: |
+                    cd /tmp/generated/example-py
+                    git add -A
+                    make init
+                    uv run prek run --all-files --hook-stage pre-commit
 
     go:
         name: Go template

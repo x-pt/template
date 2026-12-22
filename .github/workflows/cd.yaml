@@ -1,9 +1,11 @@
 name: Examples
 
 on:
-    push:
+    workflow_run:
+        workflows: [ CI ]
+        types: [ completed ]
         branches: [ main ]
-    workflow_dispatch:  # Allow the workflow to be triggered manually
+    workflow_dispatch:
 
 permissions:
     contents: read
@@ -14,7 +16,11 @@ concurrency:
 
 jobs:
     deployment:
-        if: github.ref == 'refs/heads/main'
+        if: >-
+            github.event_name == 'workflow_dispatch' ||
+            (github.event.workflow_run.event == 'push' &&
+             github.event.workflow_run.head_branch == 'main' &&
+             github.event.workflow_run.conclusion == 'success')
         runs-on: ubuntu-latest
         strategy:
             matrix:
@@ -62,6 +68,8 @@ jobs:
 
         steps:
             -   uses: actions/checkout@v7
+                with:
+                    ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
             -   name: Setup uv
                 uses: astral-sh/setup-uv@v10.4.2
