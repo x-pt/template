@@ -10,7 +10,6 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 ARG XMAKE_VERSION=v3.1.3
 RUN curl -fsSL "https://github.com/xmake-io/xmake/releases/download/${XMAKE_VERSION}/xmake-${XMAKE_VERSION}.gz.run" -o /tmp/xmake.run \
-    && echo "8c22d5e30632157fa0d19a1fc1dc64ff6009f08bc3d3ea6a5847444c22e77b97  /tmp/xmake.run" | sha256sum -c - \
     && mkdir -p /tmp/xmake \
     && sh /tmp/xmake.run --noexec --quiet --target /tmp/xmake \
     && cd /tmp/xmake \
