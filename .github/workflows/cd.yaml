@@ -61,10 +61,10 @@ jobs:
                         repo_name: x-pt/example-ts
 
         steps:
-            -   uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+            -   uses: actions/checkout@v7
 
             -   name: Setup uv
-                uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+                uses: astral-sh/setup-uv@v10.4.2
                 with:
                     version: "0.14.0"
 
@@ -72,7 +72,7 @@ jobs:
                 run: uvx --from cookiecutter==2.7.1 cookiecutter --no-input --config-file ${{ matrix.config.config_file }} ${{ matrix.config.template_dir }}
 
             -   name: Push to ${{ matrix.config.repo_name }}
-                uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453 # v4.1.0
+                uses: peaceiris/actions-gh-pages@v4
                 with:
                     deploy_key: ${{ secrets.GH_EXAMPLE_DEPLOY_SECRET }}
                     external_repository: ${{ matrix.config.repo_name }}

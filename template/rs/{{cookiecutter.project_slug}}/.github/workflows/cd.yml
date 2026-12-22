@@ -29,15 +29,15 @@ jobs:
 
         steps:
             -   name: Checkout repository
-                uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+                uses: actions/checkout@v7
 
             -   name: Install Rust toolchain
-                uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+                uses: dtolnay/rust-toolchain@stable
                 with:
                     toolchain: {{ "${{ matrix.rust }}" }}
                     targets: {{ "${{ matrix.job.target }}" }}
 
-            -   uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+            -   uses: Swatinem/rust-cache@v2
 
             -   name: Install cross for cross-compilation
                 if: matrix.job.use-cross
@@ -71,7 +71,7 @@ jobs:
                     fi
 
             -   name: Release assets
-                uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
+                uses: softprops/action-gh-release@v3
                 with:
                     files: |
                         target/{{ "${{ matrix.job.target }}" }}/release/{{cookiecutter.project_slug}}-*.tar.gz
@@ -86,14 +86,12 @@ jobs:
             contents: read
         steps:
             -   name: Checkout repository
-                uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+                uses: actions/checkout@v7
 
             -   name: Install Rust toolchain
-                uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
-                with:
-                    toolchain: stable
+                uses: dtolnay/rust-toolchain@stable
 
-            -   uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+            -   uses: Swatinem/rust-cache@v2
 
             -   run: cargo publish
                 env:

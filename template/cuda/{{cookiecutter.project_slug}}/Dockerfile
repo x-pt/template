@@ -1,4 +1,4 @@
-FROM nvidia/cuda:12.6.2-devel-ubuntu22.04@sha256:1c253f721b28b27c924677493c8ed45812c1b1a562bca828c144683b444e7298 AS builder
+FROM nvidia/cuda:12.6.2-devel-ubuntu22.04 AS builder
 LABEL author="{{ cookiecutter.full_name | replace('\\', '\\\\') | replace('"', '\\"') }}"
 {% if cookiecutter.cxx_build_tool == "cmake" %}
 RUN apt-get update && \
@@ -29,7 +29,7 @@ RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --para
 RUN xmake --root -y
 {%- endif %}
 
-FROM nvidia/cuda:12.6.2-runtime-ubuntu22.04@sha256:b4506fed312e533afe2fc310e789744a9f4f5bd25d999c1ae2a2025fc48ee223
+FROM nvidia/cuda:12.6.2-runtime-ubuntu22.04
 
 LABEL author="{{ cookiecutter.full_name | replace('\\', '\\\\') | replace('"', '\\"') }}"
 

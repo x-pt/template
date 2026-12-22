@@ -38,8 +38,8 @@ This repository contains 6 sub-templates. After running `cookiecutter`, you will
 | `ts` | TypeScript project | `node_version` (default `24`) |
 
 Version options are validated against supported sets: Python `3.10`-`3.14`, Go
-`1.23`-`1.27`, and Node.js `20`, `22`, or `24`. Every supported version has
-digest-pinned Docker base images.
+`1.23`-`1.27`, and Node.js `20`, `22`, or `24`. Docker base images use clear
+version tags.
 
 ### Usage
 

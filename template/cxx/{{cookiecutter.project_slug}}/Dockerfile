@@ -1,4 +1,4 @@
-FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS builder
+FROM debian:bookworm-slim AS builder
 LABEL author="{{ cookiecutter.full_name | replace('\\', '\\\\') | replace('"', '\\"') }}"
 {% if cookiecutter.cxx_build_tool == "cmake" %}
 RUN apt-get update && \
@@ -32,7 +32,7 @@ RUN xmake --root -y
 {%- endif %}
 
 # Runtime stage (glibc + libstdc++ compatible with debian:bookworm)
-FROM gcr.io/distroless/cc-debian12:nonroot@sha256:9dac0a79194e45a7da0158a9c6da57b217585af0786db3845d1f0ec1a0dd182f
+FROM gcr.io/distroless/cc-debian12:nonroot
 
 COPY --from=builder /app/build/bin/{{cookiecutter.project_slug}} /{{cookiecutter.project_slug}}
 

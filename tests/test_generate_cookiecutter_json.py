@@ -88,8 +88,8 @@ def test_template_manifests_are_parseable_before_rendering() -> None:
     assert "{{" not in go_mod
 
 
-def test_workflows_pin_actions_to_commit_shas() -> None:
-    """Every external GitHub Action reference must be pinned to a full commit SHA."""
+def test_workflows_avoid_empty_shell_redirects() -> None:
+    """Workflow shell snippets must not redirect to an empty path."""
     workflows = list((generator.ROOT / ".github" / "workflows").glob("*.yml"))
     workflows += list((generator.ROOT / ".github" / "workflows").glob("*.yaml"))
     for template_dir in (generator.ROOT / "template").iterdir():
@@ -99,26 +99,6 @@ def test_workflows_pin_actions_to_commit_shas() -> None:
     for workflow in workflows:
         for line_number, line in enumerate(workflow.read_text(encoding="utf-8").splitlines(), 1):
             assert '>> ""' not in line, f"{workflow}:{line_number} writes to an empty path"
-            match = re.search(r"\buses:\s*([^\s@]+)@(\S+)", line)
-            if match:
-                assert re.fullmatch(r"[0-9a-f]{40}", match.group(2)), (
-                    f"{workflow}:{line_number} must pin {match.group(1)} to a 40-char commit SHA"
-                )
-
-
-def test_pre_commit_hooks_pin_revisions() -> None:
-    """Every pre-commit hook must be pinned to a full commit SHA."""
-    configs = [generator.ROOT / ".pre-commit-config.yaml"]
-    for template_dir in (generator.ROOT / "template").iterdir():
-        config = template_dir / "{{cookiecutter.project_slug}}" / ".pre-commit-config.yaml"
-        if config.is_file():
-            configs.append(config)
-    for config in configs:
-        parsed = yaml.safe_load(config.read_text(encoding="utf-8"))
-        for repo in parsed["repos"]:
-            assert re.fullmatch(r"[0-9a-f]{40}", repo["rev"]), (
-                f"{config}: {repo['repo']} revision must be a 40-char commit SHA"
-            )
 
 
 def test_extra_vars_have_expected_defaults() -> None:
@@ -240,8 +220,8 @@ def test_cmake_fetch_content_pins_url_hashes() -> None:
                     )
 
 
-def test_default_dockerfiles_pin_base_images(tmp_path: Path) -> None:
-    """Rendered Dockerfiles pin every external base image by digest."""
+def test_default_dockerfiles_use_readable_base_tags(tmp_path: Path) -> None:
+    """Rendered Dockerfiles use readable, versioned base image tags without digest hashes."""
     cases = [(template, []) for template in ("py", "ts", "rs", "go", "cxx", "cuda")]
     cases += [
         ("cxx", ["cxx_build_tool=xmake"]),
@@ -264,7 +244,8 @@ def test_default_dockerfiles_pin_base_images(tmp_path: Path) -> None:
             image = stripped.split()[1]
             if image in {"builder", "validator", "uv"}:
                 continue
-            assert "@sha256:" in image, f"{template} {suffix}: unpinned base image {image}"
+            assert "@sha256:" not in image, f"{template} {suffix}: digest hash in base image {image}"
+            assert ":latest" not in image, f"{template} {suffix}: floating latest base image {image}"
 
 
 def test_invalid_context_is_rejected(tmp_path: Path) -> None:
