@@ -9,4 +9,4 @@ default_context:
     project_version: 0.0.1
 
     # Python
-    python_version: 3.14
+    python_version: 3.15

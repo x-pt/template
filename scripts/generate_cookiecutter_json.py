@@ -97,7 +97,7 @@ TEMPLATE_CONFIGS: dict[str, dict[str, Any]] = {
     "py": {
         "desc": "A nice python project",
         "extra_vars": {
-            "python_version": "3.14",
+            "python_version": "3.15",
         },
         "extra_prompts": {
             "python_version": "Python version",
@@ -115,7 +115,7 @@ TEMPLATE_CONFIGS: dict[str, dict[str, Any]] = {
     "ts": {
         "desc": "A nice typescript project",
         "extra_vars": {
-            "node_version": "24",
+            "node_version": "26",
         },
         "extra_prompts": {
             "node_version": "Node.js version",

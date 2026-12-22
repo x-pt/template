@@ -48,8 +48,8 @@ if not re.fullmatch(r"[^@\s]+@[^@\s]+", email):
     fail("email must be a valid email address")
 if not re.fullmatch(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", project_version):
     fail("project_version must be a semantic version such as 0.0.1")
-if python_version not in {"3.10", "3.11", "3.12", "3.13", "3.14"}:
-    fail("python_version must be one of 3.10, 3.11, 3.12, 3.13, or 3.14")
+if python_version not in {"3.10", "3.11", "3.12", "3.13", "3.14", "3.15"}:
+    fail("python_version must be one of 3.10, 3.11, 3.12, 3.13, 3.14, or 3.15")
 
 pyproject = Path("pyproject.toml")
 pyproject_text = pyproject.read_text(encoding="utf-8")

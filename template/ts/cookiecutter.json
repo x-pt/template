@@ -8,7 +8,7 @@
     "full_name": "Firstname Lastname",
     "github_username": "your-org-or-username",
 
-    "node_version": "24",
+    "node_version": "26",
 
     "__gh_slug": "{{ cookiecutter.github_username }}/{{ cookiecutter.project_slug }}",
     "__gh_slug_lower": "{{ (cookiecutter.github_username ~ '/' ~ cookiecutter.project_slug) | lower }}",

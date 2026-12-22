@@ -63,10 +63,10 @@ uvx cookiecutter --no-input --directory template/rs -o . gh:x-pt/template crate_
 
 | Template | Stack & tooling                                                                  | Key options                                                                                 |
 | -------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `py`     | `uv` · `uv_build` · ruff · ty · pytest + coverage · prek                         | `python_version` (`3.10`–`3.14`, default `3.14`)                                            |
+| `py`     | `uv` · `uv_build` · ruff · ty · pytest + coverage · prek                         | `python_version` (`3.10`–`3.15`, default `3.15`)                                            |
 | `go`     | Go modules · Cobra · Viper · GolangCI-Lint v2 · prek                             | `go_version` (`1.23`–`1.27`, default `1.27`)                                                |
 | `rs`     | Rust 2024 · Cargo · rustfmt · clippy · husky-rs                                  | `crate_type` (`bin` / `lib`)                                                                |
-| `ts`     | Vite+ (Vite, Vitest, Oxlint, Oxfmt, tsdown, tsrs) · pnpm · Husky · commitlint    | `node_version` (`22` / `24`, default `24`)                                                  |
+| `ts`     | Vite+ (Vite, Vitest, Oxlint, Oxfmt, tsdown, tsrs) · pnpm · Husky · commitlint    | `node_version` (`22` / `24` / `26`, default `26`)                                           |
 | `cxx`    | CMake Presets / XMake · FetchContent/packages · GoogleTest · clang-format · prek | `cxx_build_tool`, `cxx_standard_version` (`11`–`26`, default `20`)                          |
 | `cuda`   | CMake / XMake · CUDA C++ · GoogleTest · clang-format · prek                      | `cxx_build_tool`, `cxx_standard_version`, `cuda_standard_version` (`11`–`20`, default `17`) |
 
@@ -110,7 +110,7 @@ my-project/
 
 - Unified Vite+ toolchain: Vite, Vitest, Oxlint, Oxfmt, tsdown, and tsrs.
 - Strict TypeScript, ESM output, Vitest coverage, pnpm with a committed lockfile, Husky, and commitlint.
-- Node.js 22 or 24 support with multi-stage Dockerfile and Compose setup.
+- Node.js 22, 24, or 26 support with multi-stage Dockerfile and Compose setup.
 
 ### C++
 

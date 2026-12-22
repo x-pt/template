@@ -45,8 +45,8 @@ if not re.fullmatch(r"[^@\s]+@[^@\s]+", email):
     fail("email must be a valid email address")
 if not re.fullmatch(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", project_version):
     fail("project_version must be a semantic version such as 0.0.1")
-if node_version not in {"22", "24"}:
-    fail("node_version must be 22 or 24")
+if node_version not in {"22", "24", "26"}:
+    fail("node_version must be 22, 24, or 26")
 
 package_json = Path("package.json")
 package_text = package_json.read_text(encoding="utf-8")

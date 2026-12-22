@@ -17,8 +17,7 @@ workflow uses the frozen lockfile to guarantee reproducible installs.
 ## `vp: command not found`
 
 Run Vite+ commands through the project scripts (`pnpm check`, `pnpm test`,
-`pnpm build`) or directly with `pnpm exec vp`. Vite+ requires Node.js 22.18+ or
-24.11+.
+`pnpm build`) or directly with `pnpm exec vp`. Vite+ requires Node.js 22.18+, 24.11+, or 26+.
 
 ## Git hooks are not running
 

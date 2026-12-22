@@ -72,11 +72,5 @@ venv.bak/
 ### Jupyter Notebook ###
 .ipynb_checkpoints
 
-### MyPy / Type Checkers ###
-.mypy_cache/
-.dmypy.json
-.pyre/
-.pytype/
-
 ### Cython ###
 cython_debug/

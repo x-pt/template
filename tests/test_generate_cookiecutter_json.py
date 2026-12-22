@@ -100,8 +100,8 @@ def test_extra_vars_have_expected_defaults() -> None:
         assert value.startswith("A nice ")
 
     assert generator.build_cookiecutter_json("go")["go_version"] == "1.27"
-    assert generator.build_cookiecutter_json("py")["python_version"] == "3.14"
-    assert generator.build_cookiecutter_json("ts")["node_version"] == "24"
+    assert generator.build_cookiecutter_json("py")["python_version"] == "3.15"
+    assert generator.build_cookiecutter_json("ts")["node_version"] == "26"
     assert generator.build_cookiecutter_json("rs")["crate_type"] == ["bin", "lib"]
     assert generator.build_cookiecutter_json("cxx")["cxx_build_tool"] == ["cmake", "xmake"]
     assert generator.build_cookiecutter_json("cuda")["cxx_build_tool"] == ["cmake", "xmake"]
@@ -171,12 +171,12 @@ def test_special_characters_generate_valid_projects(tmp_path: Path) -> None:
             pyproject = tomllib.loads((project / "pyproject.toml").read_text(encoding="utf-8"))
             assert pyproject["project"]["description"] == context["project_desc"]
             assert pyproject["project"]["authors"][0]["name"] == context["full_name"]
-            assert pyproject["project"]["requires-python"] == ">=3.14"
+            assert pyproject["project"]["requires-python"] == ">=3.15"
         if template == "ts":
             package = json.loads((project / "package.json").read_text(encoding="utf-8"))
             assert package["description"] == context["project_desc"]
             assert package["author"] == context["full_name"]
-            assert package["engines"]["node"] == ">=24"
+            assert package["engines"]["node"] == ">=26"
         if template == "rs":
             cargo = tomllib.loads((project / "Cargo.toml").read_text(encoding="utf-8"))
             assert cargo["package"]["description"] == context["project_desc"]
@@ -264,12 +264,14 @@ def test_invalid_context_is_rejected(tmp_path: Path) -> None:
     """Invalid template options fail cleanly without leaving a generated project."""
     config_cases = [
         ("py", {"python_version": "3.9"}),
+        ("py", {"python_version": "3.16"}),
         ("py", {"python_version": "3.99"}),
         ("go", {"go_version": "1.22"}),
         ("go", {"go_version": "1.99"}),
         ("ts", {"node_version": "18"}),
         ("ts", {"node_version": "20"}),
         ("ts", {"node_version": "21"}),
+        ("ts", {"node_version": "25"}),
         ("ts", {"node_version": "999"}),
         ("py", {"package_name": "class"}),
         ("py", {"package_name": "123_pkg"}),
