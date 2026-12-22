@@ -9,7 +9,7 @@
 
 ## Features
 
-- Managed with [uv](https://docs.astral.sh/uv/) and `pyproject.toml`.
+- Managed with [uv](https://docs.astral.sh/uv/) and its native `uv_build` backend.
 - Linting and formatting with `ruff`, type checking with `ty`.
 - Tests with `pytest` and coverage reports.
 - Git hooks managed with `prek`.

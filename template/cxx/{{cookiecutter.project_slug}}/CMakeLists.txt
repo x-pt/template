@@ -39,12 +39,32 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(spdlog)
 
+FetchContent_Declare(
+    cxxopts
+    URL "https://github.com/jarro2783/cxxopts/archive/refs/tags/v3.3.1.tar.gz"
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+)
+set(CXXOPTS_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(CXXOPTS_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(cxxopts)
+
+set(HTTPLIB_USE_OPENSSL_IF_AVAILABLE OFF CACHE BOOL "" FORCE)
+set(HTTPLIB_USE_ZLIB_IF_AVAILABLE OFF CACHE BOOL "" FORCE)
+set(HTTPLIB_USE_BROTLI_IF_AVAILABLE OFF CACHE BOOL "" FORCE)
+set(HTTPLIB_USE_ZSTD_IF_AVAILABLE OFF CACHE BOOL "" FORCE)
+set(HTTPLIB_USE_NON_BLOCKING_GETADDRINFO OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(
+    httplib
+    URL "https://github.com/yhirose/cpp-httplib/archive/refs/tags/v0.28.0.tar.gz"
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+)
+FetchContent_MakeAvailable(httplib)
+
 # ===== Source File Discovery =====
 # Centralized source file discovery with better organization
 set(PROJECT_SOURCE_DIRS
     ${CMAKE_SOURCE_DIR}/src
     ${CMAKE_SOURCE_DIR}/include
-    ${CMAKE_SOURCE_DIR}/third_party
 )
 
 # Advanced file discovery with more robust configuration
@@ -82,13 +102,14 @@ add_library(${PROJECT_NAME}_lib STATIC
 target_link_libraries(${PROJECT_NAME}_lib
     PUBLIC
     spdlog::spdlog
+    cxxopts::cxxopts
+    httplib::httplib
 )
 
 # Advanced include directory management
 target_include_directories(${PROJECT_NAME}_lib
     PUBLIC
     $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/include>
-    $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/third_party>
 )
 
 # ===== Compiler-Specific Optimizations =====

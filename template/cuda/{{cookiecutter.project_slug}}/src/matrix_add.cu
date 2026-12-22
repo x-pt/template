@@ -4,26 +4,26 @@
 // Namespace to encapsulate CUDA kernel functions
 namespace cuda_kernel {
 
-// CUDA Kernel: Adds two matrices element-wise on the GPU
-// Each thread computes a single element of the result matrix
-// Parameters:
-// - matrixA: Device pointer to the input matrix A
-// - matrixB: Device pointer to the input matrix B
-// - resultMatrix: Device pointer to the output result matrix
-// - numRows: Number of rows in the matrices
-// - numCols: Number of columns in the matrices
-template <typename T>
-__global__ void addMatricesKernel(const T* matrixA, const T* matrixB, T* resultMatrix, int numRows, int numCols) {
-    // Calculate the row and column indices for this thread
-    int row = blockIdx.y * blockDim.y + threadIdx.y;
-    int col = blockIdx.x * blockDim.x + threadIdx.x;
+    // CUDA Kernel: Adds two matrices element-wise on the GPU
+    // Each thread computes a single element of the result matrix
+    // Parameters:
+    // - matrixA: Device pointer to the input matrix A
+    // - matrixB: Device pointer to the input matrix B
+    // - resultMatrix: Device pointer to the output result matrix
+    // - numRows: Number of rows in the matrices
+    // - numCols: Number of columns in the matrices
+    template <typename T>
+    __global__ void addMatricesKernel(const T* matrixA, const T* matrixB, T* resultMatrix, int numRows, int numCols) {
+        // Calculate the row and column indices for this thread
+        int row = blockIdx.y * blockDim.y + threadIdx.y;
+        int col = blockIdx.x * blockDim.x + threadIdx.x;
 
-    // Ensure the thread is within valid matrix bounds
-    if (row < numRows && col < numCols) {
-        int index = row * numCols + col;
-        resultMatrix[index] = matrixA[index] + matrixB[index];  // Perform element-wise addition
+        // Ensure the thread is within valid matrix bounds
+        if (row < numRows && col < numCols) {
+            int index = row * numCols + col;
+            resultMatrix[index] = matrixA[index] + matrixB[index];  // Perform element-wise addition
+        }
     }
-}
 
 }  // namespace cuda_kernel
 

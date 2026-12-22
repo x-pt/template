@@ -11,6 +11,9 @@
 
 - Install {% if cookiecutter.cxx_build_tool == 'cmake' %}[CMake](https://cmake.org/install/){% else %}[XMake](https://xmake.io/#/guide/installation){% endif %} and any necessary dependencies.
 
+- Third-party dependencies (`spdlog`, `cxxopts`, `cpp-httplib`, and GoogleTest
+  for tests) are resolved by CMake FetchContent or XMake packages.
+
 - Clone the repository:
 
     ```sh

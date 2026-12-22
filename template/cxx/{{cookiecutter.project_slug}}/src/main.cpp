@@ -1,8 +1,8 @@
+#include <httplib.h>
 #include <spdlog/spdlog.h>
-#include <iostream>
 
-#include "cxxopts/cxxopts.hpp"
-#include "httplib/httplib.h"
+#include <cxxopts.hpp>
+#include <iostream>
 
 int main(int argc, char* argv[]) {
     try {
@@ -10,12 +10,8 @@ int main(int argc, char* argv[]) {
         cxxopts::Options options("{{cookiecutter.project_slug}}", "A simple HTTP server with command-line options");
 
         // Add command-line options
-        options.add_options()
-            ("h,help", "Print usage information")
-            ("m,mode", "Server mode", cxxopts::value<std::string>()->default_value(""))
-            ("n,name", "Name of the user", cxxopts::value<std::string>())
-            ("v,verbose", "Enable verbose mode")
-            ("p,port", "Server port", cxxopts::value<int>()->default_value("8080"));
+        options.add_options()("h,help", "Print usage information")("m,mode", "Server mode", cxxopts::value<std::string>()->default_value(""))(
+            "n,name", "Name of the user", cxxopts::value<std::string>())("v,verbose", "Enable verbose mode")("p,port", "Server port", cxxopts::value<int>()->default_value("8080"));
 
         // Parse the arguments
         auto result = options.parse(argc, argv);

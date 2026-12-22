@@ -56,13 +56,6 @@ def test_generated_cookiecutter_json_is_valid_and_has_prompts() -> None:
         assert "__project_version_numeric" in data
 
 
-def test_copy_without_render_only_on_cxx() -> None:
-    """Only the C++ template vendors non-rendered third_party headers."""
-    assert generator.build_cookiecutter_json("cxx")["_copy_without_render"] == ["third_party"]
-    for template_name in sorted(set(generator.TEMPLATE_CONFIGS) - {"cxx"}):
-        assert "_copy_without_render" not in generator.build_cookiecutter_json(template_name)
-
-
 def test_template_manifests_are_parseable_before_rendering() -> None:
     """Unrendered template manifests must remain parseable by dependency graph tooling."""
     template_root = generator.ROOT / "template"

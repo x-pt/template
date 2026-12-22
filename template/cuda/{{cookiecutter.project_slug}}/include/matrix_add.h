@@ -4,11 +4,11 @@
 
 namespace cuda_kernel {
 
-// CUDA kernel for matrix addition
-template <typename T>
-__global__ void addMatricesKernel(const T* matrixA, const T* matrixB, T* resultMatrix, int numRows, int numCols);
+    // CUDA kernel for matrix addition
+    template <typename T>
+    __global__ void addMatricesKernel(const T* matrixA, const T* matrixB, T* resultMatrix, int numRows, int numCols);
 
-} // namespace cuda_kernel
+}  // namespace cuda_kernel
 
 // Function to perform matrix addition on the GPU
 template <typename T>

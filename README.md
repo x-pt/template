@@ -63,16 +63,19 @@ cookiecutter --no-input --directory template/py -o my-project gh:x-pt/template
 
 ### Template-Specific Details
 
-**C++ / CUDA** — Choose between CMake and XMake as the build system.
-The selected build tool's files are kept; the other is removed. CUDA tests skip
-GPU-dependent cases automatically when no CUDA device is available.
+ **C++ / CUDA** — Choose between CMake and XMake as the build system.
+ The selected build tool's files are kept; the other is removed. C++ dependencies
+ are resolved with CMake FetchContent or XMake packages instead of vendored
+ headers, and C++/CUDA sources are checked with `clang-format`. CUDA tests skip
+ GPU-dependent cases automatically when no CUDA device is available.
 
 **Rust** — Choose between `bin` (executable) and `lib` (library) crate type.
 The unused entry point (`main.rs` or `lib.rs`) is removed. Git hooks are
 managed with `husky-rs`. Library crates do not include Docker files.
 
-**Python** — Uses uv for dependency management, ruff for linting, ty for type
-checking, pytest with coverage for tests, and prek for Git hooks.
+**Python** — Uses uv and its `uv_build` backend for dependency management and
+packaging, ruff for linting, ty for type checking, pytest with coverage for
+tests, and prek for Git hooks.
 
 **Go** — Standard Go module layout with `cmd/`, `internal/`, and `docs/`.
 Includes `go.sum`, Cobra/Viper wiring, and a root command test.

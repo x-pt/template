@@ -26,7 +26,5 @@
         "github_username": "GitHub username or organization",
         "cxx_build_tool": "Build tool for the C++ project (cmake or xmake)",
         "cxx_standard_version": "C++ standard version"
-    },
-
-    "_copy_without_render": ["third_party"]
+    }
 }

@@ -2,7 +2,7 @@
 # Base Style
 BasedOnStyle: Google                       # Based on Google style guidelines
 Language: Cpp                              # Explicitly specify C++
-Standard: c++17                            # Use C++17 standard
+Standard: c++20                            # Use C++20 standard
 
 # Code Layout
 ColumnLimit: 180                           # Recommended maximum line length
@@ -15,7 +15,7 @@ AllowShortIfStatementsOnASingleLine: Never # Prevent single-line if statements
 AllowShortFunctionsOnASingleLine: Inline   # Allow short functions on single line
 AllowShortLoopsOnASingleLine: false        # Prevent single-line loops
 BinPackArguments: false
-BinPackParameters: OnePerLine
+BinPackParameters: false
 BreakBeforeBraces: Attach                  # Attach braces to code block
 BreakBeforeBinaryOperators: NonAssignment  # Break before non-assignment operators
 BreakBeforeTernaryOperators: true          # Break before ternary operators

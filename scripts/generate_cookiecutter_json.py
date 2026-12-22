@@ -60,7 +60,6 @@ COMMON_PROMPTS: dict[str, str] = {
 #   - desc: project description (overrides common)
 #   - extra_vars: additional cookiecutter variables specific to this template
 #   - extra_prompts: additional __prompts__ specific to this template
-#   - copy_without_render: list of paths to exclude from rendering (optional)
 TEMPLATE_CONFIGS: dict[str, dict[str, Any]] = {
     "cuda": {
         "desc": "A nice cuda project",
@@ -85,7 +84,6 @@ TEMPLATE_CONFIGS: dict[str, dict[str, Any]] = {
             "cxx_build_tool": "Build tool for the C++ project (cmake or xmake)",
             "cxx_standard_version": "C++ standard version",
         },
-        "copy_without_render": ["third_party"],
     },
     "go": {
         "desc": "A nice go project",
@@ -134,7 +132,6 @@ def build_cookiecutter_json(template_name: str) -> dict[str, Any]:
     2. Template-specific variables
     3. __gh_slug (computed)
     4. __prompts__
-    5. _copy_without_render (if applicable)
     """
     config = TEMPLATE_CONFIGS[template_name]
 
@@ -152,10 +149,6 @@ def build_cookiecutter_json(template_name: str) -> dict[str, Any]:
     extra_prompts: dict[str, str] = config.get("extra_prompts", {})
     prompts.update(extra_prompts)
     result["__prompts__"] = prompts
-    # 5. _copy_without_render (if applicable)
-    copy_without_render: list[str] | None = config.get("copy_without_render")
-    if copy_without_render is not None:
-        result["_copy_without_render"] = copy_without_render
 
     return result
 
@@ -168,29 +161,24 @@ def format_cookiecutter_json(data: dict[str, Any], template_name: str) -> str:
       2. Template-specific variables
       3. __gh_slug (computed)
       4. __prompts__
-      5. _copy_without_render (if applicable)
     """
     lines = ["{"]
 
     config = TEMPLATE_CONFIGS[template_name]
     extra_keys = list(config.get("extra_vars", {}).keys())
 
-    # Build key ordering: common, extra, computed, __prompts__, _copy_without_render
+    # Build key ordering: common, extra, computed, __prompts__
     all_ordered_keys: list[str] = []
     all_ordered_keys.extend(COMMON_VARS)
     all_ordered_keys.extend(extra_keys)
     all_ordered_keys.extend(COMPUTED_VARS)
     all_ordered_keys.append("__prompts__")
-    if "copy_without_render" in config:
-        all_ordered_keys.append("_copy_without_render")
 
     # Insert blank lines between groups
     computed_keys = list(COMPUTED_VARS)
     group_boundaries = {computed_keys[0], "__prompts__"}
     if extra_keys:
         group_boundaries.add(extra_keys[0])
-    if "copy_without_render" in config:
-        group_boundaries.add("_copy_without_render")
 
     for index, key in enumerate(all_ordered_keys):
         if index > 0 and key in group_boundaries:

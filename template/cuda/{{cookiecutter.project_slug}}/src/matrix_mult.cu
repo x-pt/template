@@ -41,23 +41,37 @@ void multiplyMatricesOnGPU(const T* hostMatrixA, const T* hostMatrixB, T* hostRe
     // Perform matrix multiplication using cuBLAS based on the type of T (float or double)
     // For float: Use cublasSgemm (single precision)
     if constexpr (std::is_same_v<T, float>) {
-        CUBLAS_CHECK(cublasSgemm(cublasHandle, CUBLAS_OP_N, CUBLAS_OP_N,  // No transposition for both matrices
-                                 numColsB, numRowsA, numColsA,            // Dimensions of matrices
-                                 &alpha,                                  // Scalar alpha
-                                 deviceMatrixB, numColsB,                 // Matrix B in device memory
-                                 deviceMatrixA, numColsA,                 // Matrix A in device memory
-                                 &beta,                                   // Scalar beta
-                                 deviceResultMatrix, numColsB));          // Result matrix C in device memory
+        CUBLAS_CHECK(cublasSgemm(cublasHandle,
+                                 CUBLAS_OP_N,
+                                 CUBLAS_OP_N,  // No transposition for both matrices
+                                 numColsB,
+                                 numRowsA,
+                                 numColsA,  // Dimensions of matrices
+                                 &alpha,    // Scalar alpha
+                                 deviceMatrixB,
+                                 numColsB,  // Matrix B in device memory
+                                 deviceMatrixA,
+                                 numColsA,  // Matrix A in device memory
+                                 &beta,     // Scalar beta
+                                 deviceResultMatrix,
+                                 numColsB));  // Result matrix C in device memory
     }
     // For double: Use cublasDgemm (double precision)
     else if constexpr (std::is_same_v<T, double>) {
-        CUBLAS_CHECK(cublasDgemm(cublasHandle, CUBLAS_OP_N, CUBLAS_OP_N,  // No transposition for both matrices
-                                 numColsB, numRowsA, numColsA,            // Dimensions of matrices
-                                 &alpha,                                  // Scalar alpha
-                                 deviceMatrixB, numColsB,                 // Matrix B in device memory
-                                 deviceMatrixA, numColsA,                 // Matrix A in device memory
-                                 &beta,                                   // Scalar beta
-                                 deviceResultMatrix, numColsB));          // Result matrix C in device memory
+        CUBLAS_CHECK(cublasDgemm(cublasHandle,
+                                 CUBLAS_OP_N,
+                                 CUBLAS_OP_N,  // No transposition for both matrices
+                                 numColsB,
+                                 numRowsA,
+                                 numColsA,  // Dimensions of matrices
+                                 &alpha,    // Scalar alpha
+                                 deviceMatrixB,
+                                 numColsB,  // Matrix B in device memory
+                                 deviceMatrixA,
+                                 numColsA,  // Matrix A in device memory
+                                 &beta,     // Scalar beta
+                                 deviceResultMatrix,
+                                 numColsB));  // Result matrix C in device memory
     }
     // If neither float nor double, throw a compile-time error
     else {
