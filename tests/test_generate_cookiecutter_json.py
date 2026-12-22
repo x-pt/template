@@ -4,9 +4,9 @@ import json
 import os
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
-import tomli as tomllib
 import yaml
 
 from scripts import generate_cookiecutter_json as generator

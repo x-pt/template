@@ -2,7 +2,7 @@
 name = "x-pt-template"
 version = "0.1.0"
 description = "Cookiecutter templates for x-pt projects"
-requires-python = ">=3.10"
+requires-python = ">=3.15"
 dependencies = []
 
 [dependency-groups]
@@ -13,12 +13,11 @@ dev = [
     "pyyaml>=6.0",
     "ruff>=0.17.8",
     "rumdl>=0.4.3",
-    "tomli>=2.0",
     "ty>=1.5.0",
 ]
 
 [tool.ruff]
-target-version = "py310"
+target-version = "py315"
 line-length = 120
 extend-exclude = ["template"]
 

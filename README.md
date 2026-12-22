@@ -140,7 +140,7 @@ Every template variant has a generated example repository you can inspect before
 
 ## For Template Maintainers
 
-The six sub-templates share common Cookiecutter variables (project name, slug, author, and more) defined in a single source of truth.
+The six sub-templates share common Cookiecutter variables (project name, slug, author, and more) defined in a single source of truth. Repository tooling targets Python 3.15+, which `uv` installs automatically and which does not affect template users.
 
 ### Repository layout
 
