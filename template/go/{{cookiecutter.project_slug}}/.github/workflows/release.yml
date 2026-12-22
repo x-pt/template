@@ -58,11 +58,20 @@ jobs:
                 env:
                     OUTPUT: CHANGELOG.txt
 
-            -   name: Run GoReleaser
+            -   name: Build Release Artifacts
                 uses: goreleaser/goreleaser-action@v7
                 with:
                     distribution: goreleaser
                     version: "~> v2"
-                    args: release --clean --release-notes=CHANGELOG.txt
+                    args: release --clean --skip=publish
+
+            -   name: Create GitHub Release
+                uses: softprops/action-gh-release@v3
+                with:
+                    body_path: CHANGELOG.txt
+                    files: |
+                        dist/*.tar.gz
+                        dist/*.zip
+                        dist/checksums.txt
                 env:
                     GITHUB_TOKEN: {{ "${{ secrets.GITHUB_TOKEN }}" }}
