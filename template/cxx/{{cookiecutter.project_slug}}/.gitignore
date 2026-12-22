@@ -52,6 +52,9 @@ compile_commands.json
 CTestTestfile.cmake
 _deps/
 
+### XMake
+.xmake/
+
 ### Visual Studio Code
 .vscode/
 

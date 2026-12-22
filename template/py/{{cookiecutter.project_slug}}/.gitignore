@@ -14,63 +14,30 @@ __pycache__/
 *$py.class
 *.pyo
 
-### C Extensions ###
-*.so
-
 ### Distribution / Packaging ###
 .Python
 build/
 dist/
-downloads/
-eggs/
-.eggs/
 *.egg-info/
 MANIFEST
 
-### PyInstaller ###
-*.spec
-*.manifest
-
-### Logs / Reports ###
-*.log
-pip-log.txt
-pip-delete-this-directory.txt
-
 ### Unit Test / Coverage ###
 htmlcov/
-.tox/
-.nox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-coverage.lcov
-*.cover
-*.py,cover
 .pytest_cache/
 .hypothesis/
-cover/
+.coverage
+.coverage.*
+coverage.xml
+coverage.lcov
 
-### Database ###
-db.sqlite3
-db.sqlite3-journal
+### Logs ###
+*.log
+
+### Virtual Environments ###
+.env
+.venv/
+venv/
 
 ### Documentation Builds ###
 docs/_build/
 site/
-
-### Virtual Environments ###
-.env
-.venv
-env/
-venv/
-ENV/
-env.bak/
-venv.bak/
-
-### Jupyter Notebook ###
-.ipynb_checkpoints
-
-### Cython ###
-cython_debug/

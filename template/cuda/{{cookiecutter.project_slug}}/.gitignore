@@ -45,11 +45,15 @@ CMakeCache.txt
 CMakeFiles/
 CMakeScripts/
 Testing/
+build/
 cmake_install.cmake
 install_manifest.txt
 compile_commands.json
 CTestTestfile.cmake
 _deps/
+
+### XMake
+.xmake/
 
 ### Visual Studio Code
 .vscode/
