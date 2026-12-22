@@ -21,13 +21,13 @@ jobs:
             -   name: Checkout repository
                 uses: actions/checkout@v7
 
-            -   name: Set up UV Environment
+            -   name: Set up uv
                 uses: astral-sh/setup-uv@v10.4.2
                 with:
                     version: "0.14.0"
                     enable-cache: true
 
-            -   name: Synchronize Dependencies
+            -   name: Install dependencies
                 run: make sync
 
             -   name: Run prek hooks
@@ -52,17 +52,17 @@ jobs:
             -   name: Checkout repository
                 uses: actions/checkout@v7
 
-            -   name: Set up UV Environment
+            -   name: Set up uv
                 uses: astral-sh/setup-uv@v10.4.2
                 with:
                     version: "0.14.0"
                     enable-cache: true
 
-            -   name: Synchronize Dependencies
+            -   name: Install dependencies
                 run: make sync
 
-            -   name: Build Project
+            -   name: Build
                 run: make build
 
-            -   name: Run Tests
+            -   name: Test
                 run: make test
