@@ -1,144 +1,179 @@
-[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
-
 # X Project Template
 
-A [**Cookiecutter**](https://github.com/cookiecutter/cookiecutter)-based template designed to serve as a robust starting point for most startup projects hosted on GitHub.
+<div align="center">
 
-This template aims to streamline the initial setup and provide a solid foundation for new projects, ensuring best practices are followed from the start.
+**Production-ready Cookiecutter templates for modern GitHub projects.**
 
-Visit our [website](https://x-pt.github.io) for more details.
+[![CI](https://github.com/x-pt/template/actions/workflows/ci.yml/badge.svg)](https://github.com/x-pt/template/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/badge/Website-x--pt.github.io-blueviolet?style=flat-square&logo=github)](https://x-pt.github.io)
+[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE.md)
+[![Cookiecutter](https://img.shields.io/badge/Powered%20by-Cookiecutter-D4AA00?style=flat-square&logo=cookiecutter&logoColor=white)](https://github.com/cookiecutter/cookiecutter)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
 
-## Features
+[Quick Start](#quick-start) · [Templates](#available-templates) · [Examples](#live-examples) · [Maintainers](#for-template-maintainers)
 
-- **Clean and Modular Structure**: Predefined directory structure to keep your code organized.
-- **CI/CD Integration**: Pre-configured GitHub Actions workflows for automated testing and deployment.
-- **Pre-configured Linters**: Integrated with language-appropriate linters and type checkers.
-- **Docker Support**: Ready-to-use Dockerfile and Docker Compose setup for easy containerization.
-- **Customizable Templates**: Modify to fit your project’s specific needs with minimal effort.
+</div>
 
-## Getting Started
+## Overview
+
+X Project Template is a [Cookiecutter](https://github.com/cookiecutter/cookiecutter)-based collection of six opinionated starter templates for projects hosted on GitHub. Pick a language, answer a few prompts, and get a repository with modern tooling, CI/CD, quality gates, container support, and release automation configured from the first commit.
+
+Visit [x-pt.github.io](https://x-pt.github.io) for project updates.
+
+## Highlights
+
+- **Six curated stacks** — Python, Go, Rust, TypeScript, C++, and CUDA, each with modern defaults and clear conventions.
+- **Modern toolchains from day one** — uv + `uv_build`, Rust 2024, Vite+, CMake FetchContent/XMake packages, GolangCI-Lint v2, ruff, ty, clippy, and clang-format.
+- **Consistent developer experience** — every template ships a `Makefile` with predictable `init`, `build`, `test`, `lint`, `image`, and `clean` workflows where applicable.
+- **Quality gates & automation** — GitHub Actions CI, prek/Husky/husky-rs Git hooks, commitizen/commitlint, rumdl, Renovate without digest pinning, and git-cliff release notes.
+- **Container & release ready** — multi-stage Dockerfiles and Compose files for runnable projects, with CPU image smoke tests in CI.
+- **Single source of truth** — shared Cookiecutter fields are generated and tested, and live example repositories stay in sync automatically after CI passes.
+
+## Quick Start
 
 ### Prerequisites
 
-- Python 3.10+
-- [Cookiecutter](https://cookiecutter.readthedocs.io/en/latest/installation.html) 2.7+ (verified with 2.7.1)
-- Optional: `uv` for running repository checks and `make` targets
+- [uv](https://docs.astral.sh/uv/) — manages Python and Cookiecutter automatically
+- Alternatively, install Python 3.10+ and [Cookiecutter](https://cookiecutter.readthedocs.io/en/latest/installation.html) 2.7+ (verified with 2.7.1) manually
 
-### Available Templates
-
-This repository contains 6 sub-templates. After running `cookiecutter`, you will be prompted to select one:
-
-| Template | Description                   | Key Options                               |
-| -------- | ----------------------------- | ----------------------------------------- |
-| `cuda`   | CUDA project with CMake/XMake | `cxx_build_tool`, `cuda_standard_version` |
-| `cxx`    | C++ project with CMake/XMake  | `cxx_build_tool`, `cxx_standard_version`  |
-| `go`     | Go project                    | `go_version` (default `1.27`)             |
-| `py`     | Python project                | `python_version` (default `3.14`)         |
-| `rs`     | Rust project                  | `crate_type` (`bin`/`lib`)                |
-| `ts`     | TypeScript project            | `node_version` (default `24`)             |
-
-Version options are validated against supported sets: Python `3.10`-`3.14`, Go
-`1.23`-`1.27`, and Node.js `22` or `24`. Docker base images use clear version
-tags.
-
-### Usage
-
-To generate a new project, run `cookiecutter` and select a template from the prompt:
+### Generate a project
 
 ```bash
+# Recommended: run without a global install
+uvx cookiecutter gh:x-pt/template
+
+# Or install Cookiecutter once
+uv tool install cookiecutter
 cookiecutter gh:x-pt/template
 ```
 
-You will be prompted to:
+Cookiecutter prompts you to choose one of `cuda`, `cxx`, `go`, `py`, `rs`, or `ts`, followed by common project metadata and template-specific options.
 
-1. **Select a template** (cuda, cxx, go, py, rs, ts)
-2. **Enter project details** (name, slug, description, version, author info, etc.)
-3. **Configure template-specific options** (e.g., `cxx_build_tool`, `crate_type`, etc.)
-
-Example selecting the Python template non-interactively:
+### Non-interactive generation
 
 ```bash
-cookiecutter --no-input --directory template/py -o my-project gh:x-pt/template
+# Generate a Python project using defaults
+uvx cookiecutter --no-input --directory template/py -o . gh:x-pt/template
+
+# Choose a specific variant
+uvx cookiecutter --no-input --directory template/rs -o . gh:x-pt/template crate_type=lib
 ```
 
-### Template-Specific Details
+## Available Templates
 
-**C++ / CUDA** — Choose between CMake and XMake as the build system.
-The selected build tool's files are kept; the other is removed. C++ dependencies
-are resolved with CMake FetchContent or XMake packages instead of vendored
-headers, CMake presets cover debug/release builds, and C++/CUDA sources are
-checked with `clang-format`. CUDA tests skip GPU-dependent cases automatically
-when no CUDA device is available.
+| Template | Stack & tooling                                                                  | Key options                                                                                 |
+| -------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `py`     | `uv` · `uv_build` · ruff · ty · pytest + coverage · prek                         | `python_version` (`3.10`–`3.14`, default `3.14`)                                            |
+| `go`     | Go modules · Cobra · Viper · GolangCI-Lint v2 · prek                             | `go_version` (`1.23`–`1.27`, default `1.27`)                                                |
+| `rs`     | Rust 2024 · Cargo · rustfmt · clippy · husky-rs                                  | `crate_type` (`bin` / `lib`)                                                                |
+| `ts`     | Vite+ (Vite, Vitest, Oxlint, Oxfmt, tsdown, tsrs) · pnpm · Husky · commitlint    | `node_version` (`22` / `24`, default `24`)                                                  |
+| `cxx`    | CMake Presets / XMake · FetchContent/packages · GoogleTest · clang-format · prek | `cxx_build_tool`, `cxx_standard_version` (`11`–`26`, default `20`)                          |
+| `cuda`   | CMake / XMake · CUDA C++ · GoogleTest · clang-format · prek                      | `cxx_build_tool`, `cxx_standard_version`, `cuda_standard_version` (`11`–`20`, default `17`) |
 
-**Rust** — Choose between `bin` (executable) and `lib` (library) crate type.
-The unused entry point (`main.rs` or `lib.rs`) is removed. Git hooks are
-managed with `husky-rs`. Library crates do not include Docker files.
+Docker base images use readable version tags, and Renovate is configured with `pinDigests: false` to keep dependency versions clear.
 
-**Python** — Uses uv and its `uv_build` backend for dependency management and
-packaging, ruff for linting, ty for type checking, pytest with coverage for
-tests, and prek for Git hooks.
+## What Gets Generated
 
-**Go** — Standard Go module layout with `cmd/`, `internal/`, and `docs/`.
-Includes `go.sum`, Cobra/Viper wiring, and a root command test.
+The generated layout varies by language, but every project follows the same principles:
 
-**TypeScript** — Uses Vite+ (Vite, Vitest, Oxlint, Oxfmt, tsdown, tsrs) with a
-committed pnpm lockfile, Husky for Git hooks, and commitlint for commit checks.
+```text
+my-project/
+├── .github/workflows/       # CI, Docker, release, and repository automation
+├── .pre-commit-config.yaml  # prek hooks (or .husky/ for TypeScript/Rust)
+├── Dockerfile + compose.yml # multi-stage container setup where applicable
+├── Makefile                 # consistent init/build/test/lint/image targets
+├── docs/ + README.md        # usage, development, and troubleshooting guides
+└── ...                      # language sources, tests, and project metadata
+```
 
-## Example Project
+## Template Details
 
-Check out an example project generated with this template:
+### Python
 
-- [Example for C++ with CMake](https://github.com/x-pt/example-cxx-cmake)
-- [Example for C++ with XMake](https://github.com/x-pt/example-cxx-xmake)
-- [Example for CUDA with CMake](https://github.com/x-pt/example-cuda-cmake)
-- [Example for CUDA with XMake](https://github.com/x-pt/example-cuda-xmake)
-- [Example for Golang](https://github.com/x-pt/example-go)
-- [Example for Python](https://github.com/x-pt/example-py)
-- [Example for Rust](https://github.com/x-pt/example-rs)
-- [Example for TypeScript](https://github.com/x-pt/example-ts)
+- Managed with `uv` and the native `uv_build` backend; `src/` package layout and `uv`-managed virtual environments.
+- `ruff` formatting/linting, `ty` type checking, and `pytest` with coverage reports.
+- prek hooks with builtin, commitizen, rumdl, ruff, ty, and uv plugins; multi-stage Dockerfile and Compose setup; small HTTP server example.
+
+### Go
+
+- Standard Go module layout with `cmd/`, `internal/`, and `docs/`, wired with Cobra and Viper.
+- `gofmt`, `go vet`, GolangCI-Lint v2, prek hooks, and a root command test.
+- Multi-stage distroless Docker image and Compose setup; `go.sum` is committed.
+
+### Rust
+
+- Rust 2024 edition with rustfmt 2024 style, clippy warnings as errors, and `unsafe_code = "forbid"`.
+- Choose a `bin` or `lib` crate; Git hooks are managed with `husky-rs`.
+- Binaries include a multi-stage distroless Docker image, Compose setup, and cross-platform release builds.
+
+### TypeScript
+
+- Unified Vite+ toolchain: Vite, Vitest, Oxlint, Oxfmt, tsdown, and tsrs.
+- Strict TypeScript, ESM output, Vitest coverage, pnpm with a committed lockfile, Husky, and commitlint.
+- Node.js 22 or 24 support with multi-stage Dockerfile and Compose setup.
+
+### C++
+
+- Choose CMake (with `debug`/`release` presets) or XMake.
+- Dependencies (`spdlog`, `cxxopts`, `cpp-httplib`, and GoogleTest) are resolved through CMake FetchContent or XMake packages instead of vendored headers.
+- clang-format and prek hooks; C++11 through C++26 support; multi-stage Dockerfile and Compose setup.
+
+### CUDA
+
+- CMake or XMake builds with CUDA C++ separated compilation.
+- GoogleTest suite with automatic GPU-test skipping when no CUDA device is available.
+- clang-format and prek hooks; multi-stage CUDA Dockerfile and Compose setup.
+
+## Live Examples
+
+Every template variant has a generated example repository you can inspect before scaffolding:
+
+| Template | Examples                                                                                                  |
+| -------- | --------------------------------------------------------------------------------------------------------- |
+| `py`     | [example-py](https://github.com/x-pt/example-py)                                                          |
+| `go`     | [example-go](https://github.com/x-pt/example-go)                                                          |
+| `rs`     | [example-rs](https://github.com/x-pt/example-rs)                                                          |
+| `ts`     | [example-ts](https://github.com/x-pt/example-ts)                                                          |
+| `cxx`    | [CMake](https://github.com/x-pt/example-cxx-cmake) · [XMake](https://github.com/x-pt/example-cxx-xmake)   |
+| `cuda`   | [CMake](https://github.com/x-pt/example-cuda-cmake) · [XMake](https://github.com/x-pt/example-cuda-xmake) |
 
 ## For Template Maintainers
 
-The 6 sub-templates share common cookiecutter variables (project name, slug,
-author, etc.) defined in a single source of truth. To regenerate all
-`cookiecutter.json` files after modifying the common definition or adding a new
-template:
+The six sub-templates share common Cookiecutter variables (project name, slug, author, and more) defined in a single source of truth.
 
-```bash
-make gen-config
+### Repository layout
+
+```text
+template/<lang>/                 # Cookiecutter templates and post-generation hooks
+scripts/generate_cookiecutter_json.py  # shared cookiecutter.json generator
+tests/                           # template integrity and generation tests
+.github/configs/                 # non-interactive inputs used by CI and examples
+.github/workflows/               # CI, example sync, release, and repository automation
 ```
 
-This runs `scripts/generate_cookiecutter_json.py`, which merges the common
-variable definitions in the script with per-template overrides and writes
-`cookiecutter.json` for each sub-template. Tests fail when the committed JSON
-files are out of sync with the generator.
-
-Set up the repository tooling and run all checks:
+### Common tasks
 
 ```bash
-make init   # uv sync + install prek hooks
-make check  # ruff format --check, ruff check, rumdl check, ty check, pytest
+make init        # uv sync + install prek hooks
+make check       # ruff, rumdl, ty, and pytest
+make gen-config  # regenerate all template cookiecutter.json files
 ```
 
-All hooks across sub-templates follow a consistent pattern: template-specific
-cleanup (e.g., removing unused build files) followed by `git init -b main` with
-standardized error handling. Root, Python, Go, C++, and CUDA templates use
-`.pre-commit-config.yaml` with native `builtin` hooks plus commitizen and
-language plugins (rumdl for prek-managed templates, clang-format for
-C++/CUDA, ruff/ty/uv for Python, and golangci-lint for Go), and run hooks in
-CI via `j178/prek-action`;
-TypeScript uses Husky with commitlint and Vite+ staged checks, while Rust uses
-`husky-rs` with standalone `.husky` scripts.
+### Git hook strategy
 
-Pull requests are validated by `.github/workflows/ci.yml`: repository checks,
-prek hooks, template generation for every configured variant, per-language
-build/test smoke runs, Compose validation, and Docker builds plus runtime smoke
-tests for the CPU-based templates. After CI passes on `main`,
-`.github/workflows/cd.yaml` regenerates the example repositories.
+| Ecosystem                   | Git hooks                                                                     |
+| --------------------------- | ----------------------------------------------------------------------------- |
+| Root, Python, Go, C++, CUDA | prek with `.pre-commit-config.yaml` (builtin + commitizen + language plugins) |
+| TypeScript                  | Husky with commitlint and Vite+ staged checks                                 |
+| Rust                        | husky-rs with standalone `.husky` scripts                                     |
+
+### CI and example synchronization
+
+`.github/workflows/ci.yml` validates repository checks, prek hooks, every template variant, Compose files, per-language builds and tests, Docker builds, and container smoke tests. After CI passes on `main`, `.github/workflows/cd.yaml` regenerates the example repositories from the tested commit.
 
 ## Contributing
 
-We welcome contributions! Please see our [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on how to contribute to this project.
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
 
 ## Security
 
@@ -146,4 +181,10 @@ Please report vulnerabilities privately according to [SECURITY.md](SECURITY.md).
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE.md) file for details.
+This repository is licensed under the MIT License — see [LICENSE.md](LICENSE.md). Generated projects are dual licensed under MIT OR Apache-2.0.
+
+<div align="center">
+
+Maintained by [**@pplmx**](https://github.com/pplmx) · *To infinity and beyond* 🚀
+
+</div>
