@@ -21,6 +21,7 @@ dependencies = []
 
 [dependency-groups]
 dev = [
+    "coverage[toml]>=7.14.0",
     "prek>=0.6.2",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
@@ -35,49 +36,3 @@ Source = "https://github.com/{{cookiecutter.__gh_slug}}"
 
 [tool.uv.build-backend]
 module-name = "{{cookiecutter.package_name}}"
-
-[tool.pytest.ini_options]
-minversion = "8.1"
-addopts = [
-    "-ra",
-    "-q",
-    "--cov={{cookiecutter.package_name}}",
-    "--cov-report=term-missing",
-    "--cov-report=html",
-    "--cov-report=lcov",
-]
-consider_namespace_packages=true # Enable this to allow using the same filename in different test directories without needing __init__.py in each one
-pythonpath = ["src", "."]
-testpaths = ["tests"]
-python_files = ["test_*.py", "*_test.py"]
-python_classes = ["Test*"]
-python_functions = ["test_*"]
-markers = [
-    "integration: marks tests as integration tests (deselect with '-m \"not integration\"')",
-]
-
-[tool.coverage.run]
-branch = true
-parallel = true
-omit = [
-    "*/.venv/*",
-    "*/tests/*",
-    "*/site-packages/*",
-]
-
-[tool.coverage.paths]
-"{{cookiecutter.package_name}}" = ["src/{{cookiecutter.package_name}}", "*/{{cookiecutter.project_slug}}/src/{{cookiecutter.package_name}}"]
-tests = ["tests", "*/{{cookiecutter.project_slug}}/tests"]
-
-[tool.coverage.report]
-exclude_lines = [
-    "if __name__ == .__main__.:",
-    "if self.debug:",
-    "if TYPE_CHECKING:",
-    "no cov",
-    "raise NotImplementedError",
-    "pass",
-    "pragma: no cover",
-]
-show_missing = true  # Show missing lines in the report
-precision = 2  # Number of decimal places to use when rounding

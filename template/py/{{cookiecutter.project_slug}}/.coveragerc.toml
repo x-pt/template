@@ -1,0 +1,31 @@
+[run]
+branch = true
+parallel = true
+omit = [
+    "*/.venv/*",
+    "*/tests/*",
+    "*/site-packages/*",
+]
+
+[paths]
+"{{cookiecutter.package_name}}" = [
+    "src/{{cookiecutter.package_name}}",
+    "*/{{cookiecutter.project_slug}}/src/{{cookiecutter.package_name}}",
+]
+tests = [
+    "tests",
+    "*/{{cookiecutter.project_slug}}/tests",
+]
+
+[report]
+exclude_lines = [
+    "if __name__ == .__main__.:",
+    "if self.debug:",
+    "if TYPE_CHECKING:",
+    "no cov",
+    "raise NotImplementedError",
+    "pass",
+    "pragma: no cover",
+]
+show_missing = true
+precision = 2

@@ -1,0 +1,19 @@
+[pytest]
+minversion = "9.0"
+addopts = [
+    "-ra",
+    "-q",
+    "--cov={{cookiecutter.package_name}}",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+    "--cov-report=lcov",
+]
+consider_namespace_packages = true
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+markers = [
+    "integration: marks tests as integration tests (deselect with '-m \"not integration\"')",
+]

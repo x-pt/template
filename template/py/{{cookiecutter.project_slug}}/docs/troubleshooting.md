@@ -9,7 +9,7 @@ open a new shell. Verify with `uv --version`.
 
 The test configuration measures coverage for
 `{{cookiecutter.package_name}}`. If you rename the package directory, update
-`--cov` and `[tool.coverage.run]` in `pyproject.toml` accordingly.
+`--cov` in `pytest.toml` and `[run]` in `.coveragerc.toml` accordingly.
 
 ## Git hooks are not running
 

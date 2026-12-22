@@ -1,0 +1,4 @@
+[pytest]
+minversion = "9.0"
+pythonpath = ["."]
+testpaths = ["tests"]
