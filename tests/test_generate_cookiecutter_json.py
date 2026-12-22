@@ -247,7 +247,7 @@ def test_default_dockerfiles_use_readable_base_tags(tmp_path: Path) -> None:
                 (output_dir / template / "demo-project" / "Cargo.toml").read_text(encoding="utf-8")
             )
             rust_version = cargo_toml["package"]["rust-version"]
-            assert f"FROM rust:{rust_version}-bookworm AS builder" in dockerfile
+            assert f"FROM rust:{rust_version}-trixie AS builder" in dockerfile
 
 
 def test_xmake_generation_removes_cmake_files(tmp_path: Path) -> None:

@@ -1,4 +1,4 @@
-FROM debian:bookworm-slim AS builder
+FROM debian:trixie-slim AS builder
 LABEL author="{{ cookiecutter.full_name | replace('\\', '\\\\') | replace('"', '\\"') }}"
 {% if cookiecutter.cxx_build_tool == "cmake" %}
 RUN apt-get update && \
@@ -30,8 +30,8 @@ RUN cmake --preset release && cmake --build --preset release
 RUN xmake --root -y
 {%- endif %}
 
-# Runtime stage (glibc + libstdc++ compatible with debian:bookworm)
-FROM gcr.io/distroless/cc-debian12:nonroot
+# Runtime stage (glibc + libstdc++ compatible with debian:trixie)
+FROM gcr.io/distroless/cc-debian13:nonroot
 
 COPY --from=builder /app/build/bin/{{cookiecutter.project_slug}} /{{cookiecutter.project_slug}}
 

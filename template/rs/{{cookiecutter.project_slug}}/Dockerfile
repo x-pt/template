@@ -1,5 +1,5 @@
 # Stage 1: Build the Rust project using the official Rust image
-FROM rust:1.100-bookworm AS builder
+FROM rust:1.100-trixie AS builder
 
 WORKDIR /app
 
@@ -10,7 +10,7 @@ COPY . .
 RUN cargo build --release
 
 # Stage 2: Create a minimal image using distroless for running the app
-FROM gcr.io/distroless/cc-debian12:nonroot
+FROM gcr.io/distroless/cc-debian13:nonroot
 
 # Create app directory
 WORKDIR /app

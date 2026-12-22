@@ -1,7 +1,7 @@
 # Base image for building the virtual environment
 FROM ghcr.io/astral-sh/uv:0.14 AS uv
 
-FROM python:{{cookiecutter.python_version}}-bookworm AS builder
+FROM python:{{cookiecutter.python_version}}-trixie AS builder
 
 COPY --from=uv /uv /uvx /bin/
 
@@ -17,7 +17,7 @@ RUN make build && make test
 RUN uv sync --no-dev
 
 # Final image for running the application
-FROM python:{{cookiecutter.python_version}}-slim-bookworm
+FROM python:{{cookiecutter.python_version}}-slim-trixie
 
 LABEL author="{{ cookiecutter.full_name | replace('\\', '\\\\') | replace('"', '\\"') }}"
 

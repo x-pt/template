@@ -1,4 +1,4 @@
-FROM node:{{cookiecutter.node_version}}-bookworm AS builder
+FROM node:{{cookiecutter.node_version}}-trixie AS builder
 
 WORKDIR /app
 
@@ -15,7 +15,7 @@ FROM builder AS validator
 
 RUN pnpm test
 
-FROM node:{{cookiecutter.node_version}}-bookworm-slim
+FROM node:{{cookiecutter.node_version}}-trixie-slim
 
 LABEL author="{{ cookiecutter.full_name | replace('\\', '\\\\') | replace('"', '\\"') }}"
 
