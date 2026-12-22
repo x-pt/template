@@ -9,6 +9,7 @@
 - [Features](#features)
 - [Quick Start](#quick-start)
 - [Installation](#installation)
+- [Release](#release)
 - [Usage](#usage)
 - [Development](#development)
 - [Troubleshooting](#troubleshooting)
