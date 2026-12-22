@@ -26,7 +26,11 @@ run: build
 
 # test
 test: build
+{%- if cookiecutter.cxx_build_tool == "cmake" %}
+	@ctest --preset release --output-on-failure
+{%- else %}
 	@./build/bin/$(APP_NAME)-tests
+{%- endif %}
 
 # build image
 image:

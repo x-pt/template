@@ -23,7 +23,7 @@ WORKDIR /app
 COPY . .
 
 {% if cookiecutter.cxx_build_tool == "cmake" -%}
-RUN cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --parallel
+RUN cmake --preset release && cmake --build --preset release
 {%- else -%}
 RUN xmake --root -y
 {%- endif %}

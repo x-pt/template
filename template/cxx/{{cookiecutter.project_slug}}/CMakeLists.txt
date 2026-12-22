@@ -140,4 +140,7 @@ target_link_libraries(${PROJECT_NAME}
 )
 
 # ===== Testing =====
-add_subdirectory(tests)
+include(CTest)
+if(BUILD_TESTING)
+    add_subdirectory(tests)
+endif()

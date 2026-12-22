@@ -244,6 +244,22 @@ def test_default_dockerfiles_use_readable_base_tags(tmp_path: Path) -> None:
             assert ":latest" not in image, f"{template} {suffix}: floating latest base image {image}"
 
 
+def test_xmake_generation_removes_cmake_files(tmp_path: Path) -> None:
+    """XMake variants remove CMake files and presets."""
+    context = {
+        "project_name": "Demo Project",
+        "project_slug": "demo-project",
+        "package_name": "demo_project",
+    }
+    for template in ("cxx", "cuda"):
+        result = _run_cookiecutter(template, context, tmp_path, extra_args=["cxx_build_tool=xmake"])
+        assert result.returncode == 0, f"{template}: {result.stdout}\n{result.stderr}"
+        project = tmp_path / template / "demo-project"
+        assert (project / "xmake.lua").is_file()
+        assert not (project / "CMakeLists.txt").exists()
+        assert not (project / "CMakePresets.json").exists()
+
+
 def test_invalid_context_is_rejected(tmp_path: Path) -> None:
     """Invalid template options fail cleanly without leaving a generated project."""
     config_cases = [

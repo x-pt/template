@@ -12,6 +12,7 @@ permissions:
 
 env:
     UV_VERSION: "0.14.0"
+    COOKIECUTTER_VERSION: "2.7.1"
     GO_VERSION: "1.27"
 
 jobs:
@@ -100,7 +101,7 @@ jobs:
                     version: ${{ env.UV_VERSION }}
                     enable-cache: true
             -   name: Generate template
-                run: uvx --from cookiecutter==2.7.1 cookiecutter --no-input --config-file .github/configs/template_inputs_py.yml -o /tmp/generated template/py
+                run: uvx --from "cookiecutter==${COOKIECUTTER_VERSION}" cookiecutter --no-input --config-file .github/configs/template_inputs_py.yml -o /tmp/generated template/py
             -   name: Build, lint, type check, and test
                 run: |
                     cd /tmp/generated/example-py
@@ -125,7 +126,7 @@ jobs:
                 with:
                     version: ${{ env.UV_VERSION }}
             -   name: Generate template
-                run: uvx --from cookiecutter==2.7.1 cookiecutter --no-input --config-file .github/configs/template_inputs_go.yml -o /tmp/generated template/go
+                run: uvx --from "cookiecutter==${COOKIECUTTER_VERSION}" cookiecutter --no-input --config-file .github/configs/template_inputs_go.yml -o /tmp/generated template/go
             -   uses: actions/setup-go@v7
                 with:
                     go-version-file: /tmp/generated/example-go/go.mod
@@ -150,8 +151,8 @@ jobs:
                     version: ${{ env.UV_VERSION }}
             -   name: Generate bin and lib templates
                 run: |
-                    uvx --from cookiecutter==2.7.1 cookiecutter --no-input --config-file .github/configs/template_inputs_rs.yml -o /tmp/generated-bin template/rs
-                    uvx --from cookiecutter==2.7.1 cookiecutter --no-input --config-file .github/configs/template_inputs_rs.yml -o /tmp/generated-lib template/rs crate_type=lib
+                    uvx --from "cookiecutter==${COOKIECUTTER_VERSION}" cookiecutter --no-input --config-file .github/configs/template_inputs_rs.yml -o /tmp/generated-bin template/rs
+                    uvx --from "cookiecutter==${COOKIECUTTER_VERSION}" cookiecutter --no-input --config-file .github/configs/template_inputs_rs.yml -o /tmp/generated-lib template/rs crate_type=lib
                     test ! -e /tmp/generated-lib/example-rs/Dockerfile
                     test ! -e /tmp/generated-lib/example-rs/compose.yml
                     test ! -e /tmp/generated-lib/example-rs/.github/workflows/docker.yml
@@ -182,7 +183,7 @@ jobs:
                 with:
                     version: ${{ env.UV_VERSION }}
             -   name: Generate template
-                run: uvx --from cookiecutter==2.7.1 cookiecutter --no-input --config-file .github/configs/template_inputs_ts.yml -o /tmp/generated template/ts
+                run: uvx --from "cookiecutter==${COOKIECUTTER_VERSION}" cookiecutter --no-input --config-file .github/configs/template_inputs_ts.yml -o /tmp/generated template/ts
             -   name: Set up Vite+
                 uses: voidzero-dev/setup-vp@v1.23.1
                 with:
@@ -211,7 +212,7 @@ jobs:
                 with:
                     version: ${{ env.UV_VERSION }}
             -   name: Generate template
-                run: uvx --from cookiecutter==2.7.1 cookiecutter --no-input --config-file ".github/configs/template_inputs_cxx_${{ matrix.build_tool }}.yml" -o /tmp/generated template/cxx
+                run: uvx --from "cookiecutter==${COOKIECUTTER_VERSION}" cookiecutter --no-input --config-file ".github/configs/template_inputs_cxx_${{ matrix.build_tool }}.yml" -o /tmp/generated template/cxx
             -   uses: xmake-io/github-action-setup-xmake@v1
                 if: matrix.build_tool == 'xmake'
                 with:
@@ -236,7 +237,7 @@ jobs:
                 with:
                     version: ${{ env.UV_VERSION }}
             -   name: Generate template
-                run: uvx --from cookiecutter==2.7.1 cookiecutter --no-input --config-file ".github/configs/template_inputs_cuda_${{ matrix.build_tool }}.yml" -o /tmp/generated template/cuda
+                run: uvx --from "cookiecutter==${COOKIECUTTER_VERSION}" cookiecutter --no-input --config-file ".github/configs/template_inputs_cuda_${{ matrix.build_tool }}.yml" -o /tmp/generated template/cuda
             -   uses: Jimver/cuda-toolkit@v0.2.36
                 with:
                     cuda: '12.6.2'
@@ -283,7 +284,7 @@ jobs:
                 with:
                     version: ${{ env.UV_VERSION }}
             -   name: Generate template
-                run: uvx --from cookiecutter==2.7.1 cookiecutter --no-input --config-file "${{ matrix.config }}" -o /tmp/generated "template/${{ matrix.template }}"
+                run: uvx --from "cookiecutter==${COOKIECUTTER_VERSION}" cookiecutter --no-input --config-file "${{ matrix.config }}" -o /tmp/generated "template/${{ matrix.template }}"
             -   name: Build Docker image
                 run: docker build -t template-smoke "/tmp/generated/${{ matrix.project }}"
             -   name: Smoke test Docker image

@@ -1,6 +1,3 @@
-# Enable testing functionality.
-enable_testing()
-
 # ===== GoogleTest Dependency =====
 # Ensure googletest is only fetched and built once.
 if(NOT TARGET GTest::gtest)

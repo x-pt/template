@@ -10,6 +10,10 @@ on:
 permissions:
     contents: read
 
+env:
+    UV_VERSION: "0.14.0"
+    COOKIECUTTER_VERSION: "2.7.1"
+
 concurrency:
     group: examples-deploy
     cancel-in-progress: true
@@ -74,10 +78,10 @@ jobs:
             -   name: Setup uv
                 uses: astral-sh/setup-uv@v10.4.2
                 with:
-                    version: "0.14.0"
+                    version: ${{ env.UV_VERSION }}
 
             -   name: Generate ${{ matrix.config.name }}
-                run: uvx --from cookiecutter==2.7.1 cookiecutter --no-input --config-file ${{ matrix.config.config_file }} ${{ matrix.config.template_dir }}
+                run: uvx --from "cookiecutter==${COOKIECUTTER_VERSION}" cookiecutter --no-input --config-file ${{ matrix.config.config_file }} ${{ matrix.config.template_dir }}
 
             -   name: Push to ${{ matrix.config.repo_name }}
                 uses: peaceiris/actions-gh-pages@v4

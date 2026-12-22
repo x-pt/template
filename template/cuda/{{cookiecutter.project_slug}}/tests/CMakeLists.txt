@@ -1,6 +1,3 @@
-# Enable testing
-enable_testing()
-
 # Fetch and make available Google Test
 include(FetchContent)
 FetchContent_Declare(
