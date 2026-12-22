@@ -228,7 +228,13 @@ def test_special_characters_generate_valid_projects(tmp_path: Path) -> None:
 def test_default_dockerfiles_pin_base_images(tmp_path: Path) -> None:
     """Rendered Dockerfiles pin every external base image by digest."""
     cases = [(template, []) for template in ("py", "ts", "rs", "go", "cxx", "cuda")]
-    cases += [("cxx", ["cxx_build_tool=xmake"]), ("cuda", ["cxx_build_tool=xmake"])]
+    cases += [
+        ("cxx", ["cxx_build_tool=xmake"]),
+        ("cuda", ["cxx_build_tool=xmake"]),
+        ("py", ["python_version=3.13"]),
+        ("go", ["go_version=1.26"]),
+        ("ts", ["node_version=22"]),
+    ]
     context = {"project_name": "Demo Project", "project_slug": "demo-project", "package_name": "demo_project"}
     for template, extra_args in cases:
         suffix = "-".join(extra_args) or "default"
@@ -250,8 +256,15 @@ def test_invalid_context_is_rejected(tmp_path: Path) -> None:
     """Invalid template options fail cleanly without leaving a generated project."""
     config_cases = [
         ("py", {"python_version": "3.9"}),
+        ("py", {"python_version": "3.99"}),
         ("go", {"go_version": "1.22"}),
+        ("go", {"go_version": "1.99"}),
         ("ts", {"node_version": "18"}),
+        ("ts", {"node_version": "21"}),
+        ("ts", {"node_version": "999"}),
+        ("py", {"package_name": "class"}),
+        ("py", {"package_name": "123_pkg"}),
+        ("rs", {"project_slug": "123"}),
     ]
     cli_cases = [
         ("cxx", ["cxx_build_tool=make"]),

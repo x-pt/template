@@ -44,11 +44,12 @@ This is no different from other C++ projects.
 ```shell
 git clone https://github.com/{{cookiecutter.__gh_slug}}
 cd {{cookiecutter.project_slug}}
+make build
 make test
 ```
 
 ### Useful Commands
 
-- `make init`: install dependencies and Git hooks
-- `make test`: run the test suite
+- `make init`: install Git hooks when `prek` is available
+- `make test`: build and run the test suite
 - `make build`: build the project

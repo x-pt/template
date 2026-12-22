@@ -23,6 +23,6 @@ This runs `uv sync` and `prek install` for the configured hook types.
 
 ## Docker health check fails
 
-The container serves an HTTP directory listing on port `8000`. Make sure the
-port mapping in `compose.yml` matches the port used by the application, then
-check the container logs with `docker compose logs`.
+The container serves a JSON status response (`{"status": "ok"}`) on port
+`8000`. Make sure the port mapping in `compose.yml` matches the port used by
+the application, then check the container logs with `docker compose logs`.

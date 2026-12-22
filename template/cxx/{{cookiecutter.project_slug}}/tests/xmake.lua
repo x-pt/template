@@ -1,5 +1,5 @@
 -- Add Google Test package
-add_requires("gtest", {configs = {main = true, gmock = true}})
+add_requires("gtest v1.18.0", {configs = {main = true, gmock = true}})
 
 -- Add test target
 target("{{cookiecutter.project_slug}}-tests")

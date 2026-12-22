@@ -70,6 +70,7 @@ endforeach()
 # Remove duplicates to prevent potential compilation issues
 list(REMOVE_DUPLICATES PROJECT_HEADERS)
 list(REMOVE_DUPLICATES PROJECT_SOURCES)
+list(FILTER PROJECT_SOURCES EXCLUDE REGEX "/main\\.cpp$")
 
 # ===== Library Target =====
 # Create modular library with comprehensive configurations

@@ -86,7 +86,8 @@ To generate the project documentation, run:
 make doc
 ```
 
-This will create the documentation for your project and its dependencies.
+This generates documentation for the project's public API without building
+dependency documentation.
 
 ## Cleaning Up
 
@@ -96,4 +97,4 @@ To clean up build artifacts and other generated files, you can use:
 make clean
 ```
 
-This will remove the `target` directory and clean up any Docker-related resources.
+This will remove the `target` directory{% if cookiecutter.crate_type == "bin" %} and clean up any Docker-related resources{% endif %}.

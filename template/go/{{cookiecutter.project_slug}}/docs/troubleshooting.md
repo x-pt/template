@@ -23,4 +23,5 @@ Use the Go toolchain directly, for example:
 go build -o bin/ .
 ```
 
-`make` commands require GNU Make to be available in `PATH`.
+`make` commands require GNU Make and a POSIX-compatible shell (for example Git
+Bash or MSYS2) to be available. You can always use the Go toolchain directly.

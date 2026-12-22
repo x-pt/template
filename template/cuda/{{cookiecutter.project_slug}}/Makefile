@@ -21,11 +21,11 @@ build:
 {%- endif %}
 
 # run
-run:
+run: build
 	@./build/bin/$(APP_NAME)
 
 # test
-test:
+test: build
 	@./build/bin/$(APP_NAME)-tests
 
 # build image

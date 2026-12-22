@@ -40,8 +40,9 @@ make test
 make lint
 ```
 
-`make lint` runs `go vet ./...`. The repository also ships a pre-commit
-configuration; install hooks with `prek install` if you use `prek`.
+`make lint` runs `go vet ./...`, `gofmt`, and `golangci-lint`. The repository
+ships a pre-commit configuration; `make init` installs hooks when `prek` is
+available.
 
 ## Project layout
 

@@ -1,3 +1,4 @@
+import keyword
 import re
 import subprocess
 import sys
@@ -35,18 +36,20 @@ for field_name, value in {
     if any(ord(ch) < 32 or ord(ch) == 127 for ch in value):
         fail(f"{field_name} must not contain control characters or newlines")
 
-if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", project_slug):
-    fail("project_slug must contain only lowercase letters, digits, and hyphens")
-if not re.fullmatch(r"[a-z0-9_]+", package_name):
-    fail("package_name must contain only lowercase letters, digits, and underscores")
+if not re.fullmatch(r"[a-z][a-z0-9-]*", project_slug):
+    fail("project_slug must start with a lowercase letter and contain only lowercase letters, digits, and hyphens")
+if not re.fullmatch(r"[a-z][a-z0-9_]*", package_name):
+    fail("package_name must start with a lowercase letter and contain only lowercase letters, digits, and underscores")
+if keyword.iskeyword(package_name):
+    fail("package_name must not be a Python keyword")
 if not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?", github_username):
     fail("github_username must be a valid GitHub username or organization")
 if not re.fullmatch(r"[^@\s]+@[^@\s]+", email):
     fail("email must be a valid email address")
 if not re.fullmatch(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", project_version):
     fail("project_version must be a semantic version such as 0.0.1")
-if not re.fullmatch(r"3\.(\d+)", python_version) or int(python_version.split(".")[1]) < 10:
-    fail("python_version must be 3.10 or newer, e.g. 3.14")
+if python_version not in {"3.10", "3.11", "3.12", "3.13", "3.14"}:
+    fail("python_version must be one of 3.10, 3.11, 3.12, 3.13, or 3.14")
 
 pyproject = Path("pyproject.toml")
 pyproject_text = pyproject.read_text(encoding="utf-8")

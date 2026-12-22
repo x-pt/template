@@ -35,18 +35,18 @@ for field_name, value in {
     if any(ord(ch) < 32 or ord(ch) == 127 for ch in value):
         fail(f"{field_name} must not contain control characters or newlines")
 
-if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", project_slug):
-    fail("project_slug must contain only lowercase letters, digits, and hyphens")
-if not re.fullmatch(r"[a-z0-9_]+", package_name):
-    fail("package_name must contain only lowercase letters, digits, and underscores")
+if not re.fullmatch(r"[a-z][a-z0-9-]*", project_slug):
+    fail("project_slug must start with a lowercase letter and contain only lowercase letters, digits, and hyphens")
+if not re.fullmatch(r"[a-z][a-z0-9_]*", package_name):
+    fail("package_name must start with a lowercase letter and contain only lowercase letters, digits, and underscores")
 if not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?", github_username):
     fail("github_username must be a valid GitHub username or organization")
 if not re.fullmatch(r"[^@\s]+@[^@\s]+", email):
     fail("email must be a valid email address")
 if not re.fullmatch(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", project_version):
     fail("project_version must be a semantic version such as 0.0.1")
-if not re.fullmatch(r"\d+", node_version) or int(node_version) < 20:
-    fail("node_version must be an integer Node.js major version 20 or newer, e.g. 24")
+if node_version not in {"20", "22", "24"}:
+    fail("node_version must be 20, 22, or 24")
 
 package_json = Path("package.json")
 package_text = package_json.read_text(encoding="utf-8")

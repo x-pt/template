@@ -35,7 +35,7 @@ fmt:
 
 # Run clippy
 clippy:
-	@cargo clippy -- -D warnings
+	@cargo clippy --all-targets --all-features --workspace -- -D warnings
 
 # Generate documentation
 doc:
@@ -58,7 +58,6 @@ compose-down:
 # Clean build artifacts
 clean:
 	@cargo clean
-	@rm -rf target
 {%- if cookiecutter.crate_type == "bin" %}
 	-@docker compose -f ./compose.yml down -v
 	-@docker image rm -f $(APP_NAME)

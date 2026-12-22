@@ -35,18 +35,18 @@ for field_name, value in {
     if any(ord(ch) < 32 or ord(ch) == 127 for ch in value):
         fail(f"{field_name} must not contain control characters or newlines")
 
-if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", project_slug):
-    fail("project_slug must contain only lowercase letters, digits, and hyphens")
-if not re.fullmatch(r"[a-z0-9_]+", package_name):
-    fail("package_name must contain only lowercase letters, digits, and underscores")
+if not re.fullmatch(r"[a-z][a-z0-9-]*", project_slug):
+    fail("project_slug must start with a lowercase letter and contain only lowercase letters, digits, and hyphens")
+if not re.fullmatch(r"[a-z][a-z0-9_]*", package_name):
+    fail("package_name must start with a lowercase letter and contain only lowercase letters, digits, and underscores")
 if not re.fullmatch(r"[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?", github_username):
     fail("github_username must be a valid GitHub username or organization")
 if not re.fullmatch(r"[^@\s]+@[^@\s]+", email):
     fail("email must be a valid email address")
 if not re.fullmatch(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", project_version):
     fail("project_version must be a semantic version such as 0.0.1")
-if not re.fullmatch(r"1\.(\d+)", go_version) or int(go_version.split(".")[1]) < 23:
-    fail("go_version must be 1.23 or newer, e.g. 1.27")
+if go_version not in {"1.23", "1.24", "1.25", "1.26", "1.27"}:
+    fail("go_version must be one of 1.23, 1.24, 1.25, 1.26, or 1.27")
 
 go_mod = Path("go.mod")
 go_mod_text = go_mod.read_text(encoding="utf-8")

@@ -1,10 +1,11 @@
 -- Add Google Test package
-add_requires("gtest", {configs = {main = true}})
+add_requires("gtest v1.18.0", {configs = {main = true}})
 
 -- Add test target
 target("{{cookiecutter.project_slug}}-tests")
     set_targetdir("$(builddir)/bin")
     set_kind("binary")
+    set_languages("cxx{{cookiecutter.cxx_standard_version}}")
     add_files("*.cpp")
     add_deps("{{cookiecutter.package_name}}_lib")
     add_packages("gtest", "cuda")

@@ -6,6 +6,11 @@ APP_NAME := {{cookiecutter.project_slug}}
 # init
 init:
 	@go mod download
+	@if command -v prek >/dev/null 2>&1; then \
+		prek install --hook-type commit-msg --hook-type pre-commit --hook-type pre-push; \
+	else \
+		echo "prek not found; skipping Git hook installation"; \
+	fi
 
 # build image
 image:
@@ -28,6 +33,7 @@ test:
 lint:
 	@go vet ./...
 	@test -z "$$(gofmt -l .)"
+	@go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0 run ./...
 
 # Start a compose service
 compose-up:

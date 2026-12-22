@@ -37,6 +37,10 @@ This repository contains 6 sub-templates. After running `cookiecutter`, you will
 | `rs` | Rust project | `crate_type` (`bin`/`lib`) |
 | `ts` | TypeScript project | `node_version` (default `24`) |
 
+Version options are validated against supported sets: Python `3.10`-`3.14`, Go
+`1.23`-`1.27`, and Node.js `20`, `22`, or `24`. Every supported version has
+digest-pinned Docker base images.
+
 ### Usage
 
 To generate a new project, run `cookiecutter` and select a template from the prompt:
