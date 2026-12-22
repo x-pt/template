@@ -74,10 +74,14 @@ jobs:
                 run: pnpm build
 
             -   name: Pack package
-                run: pnpm pack --pack-destination dist
+                run: |
+                    pnpm pack --pack-destination dist
+                    sha256sum dist/*.tgz > dist/SHA256SUMS
 
             -   name: Create GitHub Release
                 uses: softprops/action-gh-release@v3
                 with:
                     body_path: CHANGELOG.txt
-                    files: dist/*.tgz
+                    files: |
+                        dist/*.tgz
+                        dist/SHA256SUMS

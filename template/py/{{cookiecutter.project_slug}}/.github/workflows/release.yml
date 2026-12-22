@@ -65,7 +65,9 @@ jobs:
                     enable-cache: true
 
             -   name: Build distributions
-                run: uv build
+                run: |
+                    uv build
+                    sha256sum dist/* > dist/SHA256SUMS
 
             -   name: Create GitHub Release
                 uses: softprops/action-gh-release@v3

@@ -66,7 +66,8 @@ See the [Troubleshooting Guide](docs/troubleshooting.md) for common issues. If y
 ## Release
 
 Pushing a `v*.*.*` tag runs the release workflows to update `CHANGELOG.md` and
-create a GitHub Release with the built wheel and source distribution.
+create a GitHub Release with the built wheel, source distribution, and SHA-256
+checksums.
 
 ## Contributing
 
