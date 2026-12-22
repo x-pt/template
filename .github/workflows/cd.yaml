@@ -8,6 +8,10 @@ on:
 permissions:
     contents: read
 
+concurrency:
+    group: examples-deploy
+    cancel-in-progress: true
+
 jobs:
     deployment:
         if: github.ref == 'refs/heads/main'

@@ -1,6 +1,7 @@
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 
 def fail(message):
@@ -46,6 +47,19 @@ if not re.fullmatch(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", project_version):
     fail("project_version must be a semantic version such as 0.0.1")
 if not re.fullmatch(r"1\.(\d+)", go_version) or int(go_version.split(".")[1]) < 23:
     fail("go_version must be 1.23 or newer, e.g. 1.27")
+
+go_mod = Path("go.mod")
+go_mod_text = go_mod.read_text(encoding="utf-8")
+module_line = "module example.com/example"
+go_line = "go 1.23"
+if go_mod_text.count(module_line) != 1 or go_mod_text.count(go_line) != 1:
+    fail("go.mod is missing the expected module or go version placeholder")
+go_mod.write_text(
+    go_mod_text.replace(module_line, f"module github.com/{github_username}/{project_slug}", 1).replace(
+        go_line, f"go {go_version}", 1
+    ),
+    encoding="utf-8",
+)
 
 # Initialize Git repository
 try:

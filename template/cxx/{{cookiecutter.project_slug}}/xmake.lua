@@ -4,7 +4,7 @@ set_version("{{cookiecutter.project_version}}")
 set_languages("c++{{cookiecutter.cxx_standard_version}}")
 
 -- Dependencies
-add_requires("spdlog")       -- Add spdlog as a required dependency
+add_requires("spdlog v1.17.0") -- Pin spdlog to match the CMake template
 
 -- Define Library Target
 target("{{cookiecutter.package_name}}_lib")

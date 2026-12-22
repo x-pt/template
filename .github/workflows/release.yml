@@ -11,15 +11,13 @@ permissions:
 jobs:
     changelog:
         runs-on: ubuntu-latest
+        env:
+            CURRENT_TAG: ${{ github.ref_name }}
         steps:
             -   name: Checkout Code
                 uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
                 with:
                     fetch-depth: 0
-
-            -   name: Get Tag Version
-                id: tag_version
-                run: echo "CURRENT_TAG=${GITHUB_REF#refs/tags/}" >> ""
 
             -   name: Generate Full Changelog
                 uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff # v4.9.1

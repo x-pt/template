@@ -2,7 +2,7 @@ fail_fast: true
 
 repos:
     -   repo: https://github.com/pre-commit/pre-commit-hooks
-        rev: v6.0.0
+        rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # v6.0.0
         hooks:
             -   id: check-merge-conflict
             -   id: check-toml
@@ -12,18 +12,18 @@ repos:
                 args: [ --fix=lf ]
             -   id: trailing-whitespace
     -   repo: https://github.com/commitizen-tools/commitizen
-        rev: v4.20.6
+        rev: d404e5f8df91caf272f64aaa0330d88504f09d28 # v4.20.6
         hooks:
             -   id: commitizen
             -   id: commitizen-branch
                 stages: [ pre-push ]
     -   repo: https://github.com/astral-sh/ruff-pre-commit
-        rev: v0.17.8
+        rev: 580f4ecf88124e8226fb96231fe92f115d14b339 # v0.17.8
         hooks:
             -   id: ruff-format
             -   id: ruff-check
                 args: [--fix, --exit-non-zero-on-fix]
     -   repo: https://github.com/astral-sh/uv-pre-commit
-        rev: 0.9.9
+        rev: 9c045ec19dc98040ec6b39dc18b1939e9640187a # 0.14.0
         hooks:
             -   id: uv-lock

@@ -64,12 +64,28 @@ def test_copy_without_render_only_on_cxx() -> None:
         assert "_copy_without_render" not in generator.build_cookiecutter_json(template_name)
 
 
-def test_template_pyproject_is_parseable_before_rendering() -> None:
-    """Unrendered template manifests must remain parseable by GitHub dependency graph tooling."""
-    path = generator.ROOT / "template" / "py" / "{{cookiecutter.project_slug}}" / "pyproject.toml"
-    parsed = tomllib.loads(path.read_text(encoding="utf-8"))
-    assert parsed["project"]["name"] == "{{cookiecutter.project_slug}}"
-    assert parsed["project"]["requires-python"] == ">=3.10"
+def test_template_manifests_are_parseable_before_rendering() -> None:
+    """Unrendered template manifests must remain parseable by dependency graph tooling."""
+    template_root = generator.ROOT / "template"
+
+    pyproject_path = template_root / "py" / "{{cookiecutter.project_slug}}" / "pyproject.toml"
+    pyproject = tomllib.loads(pyproject_path.read_text(encoding="utf-8"))
+    assert pyproject["project"]["name"] == "{{cookiecutter.project_slug}}"
+    assert pyproject["project"]["requires-python"] == ">=3.10"
+
+    package_path = template_root / "ts" / "{{cookiecutter.project_slug}}" / "package.json"
+    package = json.loads(package_path.read_text(encoding="utf-8"))
+    assert package["name"] == "{{cookiecutter.project_slug}}"
+    assert package["engines"]["node"] == ">=20"
+
+    cargo_path = template_root / "rs" / "{{cookiecutter.project_slug}}" / "Cargo.toml"
+    cargo = tomllib.loads(cargo_path.read_text(encoding="utf-8"))
+    assert cargo["package"]["name"] == "{{cookiecutter.project_slug}}"
+
+    go_mod = (template_root / "go" / "{{cookiecutter.project_slug}}" / "go.mod").read_text(encoding="utf-8")
+    assert "module example.com/example\n" in go_mod
+    assert "\ngo 1.23\n" in go_mod
+    assert "{{" not in go_mod
 
 
 def test_workflows_pin_actions_to_commit_shas() -> None:
@@ -82,11 +98,27 @@ def test_workflows_pin_actions_to_commit_shas() -> None:
             workflows.extend(workflow_dir.glob("*.yml"))
     for workflow in workflows:
         for line_number, line in enumerate(workflow.read_text(encoding="utf-8").splitlines(), 1):
+            assert '>> ""' not in line, f"{workflow}:{line_number} writes to an empty path"
             match = re.search(r"\buses:\s*([^\s@]+)@(\S+)", line)
             if match:
                 assert re.fullmatch(r"[0-9a-f]{40}", match.group(2)), (
                     f"{workflow}:{line_number} must pin {match.group(1)} to a 40-char commit SHA"
                 )
+
+
+def test_pre_commit_hooks_pin_revisions() -> None:
+    """Every pre-commit hook must be pinned to a full commit SHA."""
+    configs = [generator.ROOT / ".pre-commit-config.yaml"]
+    for template_dir in (generator.ROOT / "template").iterdir():
+        config = template_dir / "{{cookiecutter.project_slug}}" / ".pre-commit-config.yaml"
+        if config.is_file():
+            configs.append(config)
+    for config in configs:
+        parsed = yaml.safe_load(config.read_text(encoding="utf-8"))
+        for repo in parsed["repos"]:
+            assert re.fullmatch(r"[0-9a-f]{40}", repo["rev"]), (
+                f"{config}: {repo['repo']} revision must be a 40-char commit SHA"
+            )
 
 
 def test_extra_vars_have_expected_defaults() -> None:
@@ -169,6 +201,19 @@ def test_special_characters_generate_valid_projects(tmp_path: Path) -> None:
             assert pyproject["project"]["description"] == context["project_desc"]
             assert pyproject["project"]["authors"][0]["name"] == context["full_name"]
             assert pyproject["project"]["requires-python"] == ">=3.14"
+        if template == "ts":
+            package = json.loads((project / "package.json").read_text(encoding="utf-8"))
+            assert package["description"] == context["project_desc"]
+            assert package["author"] == context["full_name"]
+            assert package["engines"]["node"] == ">=24"
+        if template == "rs":
+            cargo = tomllib.loads((project / "Cargo.toml").read_text(encoding="utf-8"))
+            assert cargo["package"]["description"] == context["project_desc"]
+            assert cargo["package"]["authors"] == [f"{context['full_name']} <{context['email']}>"]
+        if template == "go":
+            go_mod = (project / "go.mod").read_text(encoding="utf-8")
+            assert go_mod.startswith("module github.com/X-Pt-Org/special-test\n")
+            assert "\ngo 1.27\n" in go_mod
 
         docker = (project / ".github" / "workflows" / "docker.yml").read_text(encoding="utf-8")
         assert "ghcr.io/x-pt-org/special-test" in docker

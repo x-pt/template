@@ -1,6 +1,6 @@
-module github.com/{{cookiecutter.__gh_slug}}
+module example.com/example
 
-go {{cookiecutter.go_version}}
+go 1.23
 
 require (
 	github.com/spf13/cobra v1.10.2

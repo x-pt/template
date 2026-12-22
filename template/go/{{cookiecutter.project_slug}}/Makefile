@@ -1,4 +1,4 @@
-.PHONY: help init image run build test lint clean
+.PHONY: help init image run build test lint compose-up compose-down clean
 .DEFAULT_GOAL := help
 
 APP_NAME := {{cookiecutter.project_slug}}
@@ -28,6 +28,14 @@ test:
 lint:
 	@go vet ./...
 	@test -z "$$(gofmt -l .)"
+
+# Start a compose service
+compose-up:
+	@docker compose -f ./compose.yml -p $(APP_NAME) up -d
+
+# Shutdown a compose service
+compose-down:
+	@docker compose -f ./compose.yml down
 
 # clean
 clean:

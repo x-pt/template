@@ -1,8 +1,8 @@
 {
     "name": "{{cookiecutter.project_slug}}",
     "version": "{{cookiecutter.project_version}}",
-    "description": {{ cookiecutter.project_desc | tojson }},
-    "author": {{ cookiecutter.full_name | tojson }},
+    "description": "{{ cookiecutter.project_desc | replace('\\', '\\\\') | replace('\"', '\\\"') }}",
+    "author": "{{ cookiecutter.full_name | replace('\\', '\\\\') | replace('\"', '\\\"') }}",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/{{cookiecutter.__gh_slug}}"
@@ -14,7 +14,7 @@
         "dist"
     ],
     "engines": {
-        "node": ">={{cookiecutter.node_version}}"
+        "node": ">=20"
     },
     "packageManager": "pnpm@12.30.1",
     "scripts": {

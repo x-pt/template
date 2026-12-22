@@ -3,8 +3,8 @@ name = "{{cookiecutter.project_slug}}"
 version = "{{cookiecutter.project_version}}"
 edition = "2024"
 rust-version = "1.85"
-authors = [{{ (cookiecutter.full_name ~ ' <' ~ cookiecutter.email ~ '>') | tojson }}]
-description = {{ cookiecutter.project_desc | tojson }}
+authors = ["{{ cookiecutter.full_name | replace('\\', '\\\\') | replace('\"', '\\\"') }} <{{ cookiecutter.email | replace('\\', '\\\\') | replace('\"', '\\\"') }}>"]
+description = "{{ cookiecutter.project_desc | replace('\\', '\\\\') | replace('\"', '\\\"') }}"
 repository = "https://github.com/{{cookiecutter.__gh_slug}}"
 license = "MIT OR Apache-2.0"
 

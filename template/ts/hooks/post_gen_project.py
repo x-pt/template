@@ -1,6 +1,7 @@
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 
 def fail(message):
@@ -46,6 +47,16 @@ if not re.fullmatch(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", project_version):
     fail("project_version must be a semantic version such as 0.0.1")
 if not re.fullmatch(r"\d+", node_version) or int(node_version) < 20:
     fail("node_version must be an integer Node.js major version 20 or newer, e.g. 24")
+
+package_json = Path("package.json")
+package_text = package_json.read_text(encoding="utf-8")
+requirement = '"node": ">=20"'
+if package_text.count(requirement) != 1:
+    fail("package.json is missing the expected Node.js engine placeholder")
+package_json.write_text(
+    package_text.replace(requirement, f'"node": ">={node_version}"', 1),
+    encoding="utf-8",
+)
 
 # Initialize Git repository
 try:
