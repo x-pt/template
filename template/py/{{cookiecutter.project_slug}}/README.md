@@ -63,6 +63,11 @@ See the [Development Guide](docs/development.md) for setup, tests, linting, and 
 See the [Troubleshooting Guide](docs/troubleshooting.md) for common issues. If you still need help,
 [open an issue](https://github.com/{{cookiecutter.__gh_slug}}/issues).
 
+## Release
+
+Pushing a `v*.*.*` tag runs the release workflows to update `CHANGELOG.md` and
+create a GitHub Release with the built wheel and source distribution.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
