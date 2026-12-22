@@ -34,7 +34,7 @@ Visit [x-pt.github.io](https://x-pt.github.io) for project updates.
 ### Prerequisites
 
 - [uv](https://docs.astral.sh/uv/) — manages Python and Cookiecutter automatically
-- Alternatively, install Python 3.10+ and [Cookiecutter](https://cookiecutter.readthedocs.io/en/latest/installation.html) 2.7+ (verified with 2.7.1) manually
+- Alternatively, install Python 3.12+ and [Cookiecutter](https://cookiecutter.readthedocs.io/en/latest/installation.html) 2.7+ (verified with 2.7.1) manually
 
 ### Generate a project
 
@@ -63,7 +63,7 @@ uvx cookiecutter --no-input --directory template/rs -o . gh:x-pt/template crate_
 
 | Template | Stack & tooling                                                                  | Key options                                                                                 |
 | -------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `py`     | `uv` · `uv_build` · ruff · ty · pytest + coverage · prek                         | `python_version` (`3.10`–`3.15`, default `3.15`)                                            |
+| `py`     | `uv` · `uv_build` · ruff · ty · pytest + coverage · prek                         | `python_version` (`3.12`–`3.15`, default `3.15`)                                            |
 | `go`     | Go modules · Cobra · Viper · GolangCI-Lint v2 · GoReleaser · prek                | `go_version` (`1.23`–`1.27`, default `1.27`)                                                |
 | `rs`     | Rust 2024 · Cargo · rustfmt · clippy · husky-rs                                  | `crate_type` (`bin` / `lib`)                                                                |
 | `ts`     | Vite+ (Vite, Vitest, Oxlint, Oxfmt, tsdown, tsrs) · pnpm · Husky · commitlint    | `node_version` (`22` / `24` / `26`, default `26`)                                           |
@@ -140,7 +140,7 @@ Every template variant has a generated example repository you can inspect before
 
 ## For Template Maintainers
 
-The six sub-templates share common Cookiecutter variables (project name, slug, author, and more) defined in a single source of truth. Repository tooling targets Python 3.15+ (pinned in `.python-version`), which `uv` installs automatically. Post-generation hooks run inside the user's Cookiecutter Python, so they must remain compatible with Python 3.10+.
+The six sub-templates share common Cookiecutter variables (project name, slug, author, and more) defined in a single source of truth. Repository tooling targets Python 3.15+ (pinned in `.python-version`), which `uv` installs automatically. Post-generation hooks run inside the user's Cookiecutter Python, so they must remain compatible with Python 3.12+.
 
 ### Repository layout
 
