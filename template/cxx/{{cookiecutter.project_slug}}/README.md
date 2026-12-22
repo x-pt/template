@@ -23,6 +23,13 @@
     make test
     ```
 
+## Release
+
+Pushing a `v*.*.*` tag runs the release workflows to create a GitHub Release and
+publish a tested container image to
+`ghcr.io/{{cookiecutter.__gh_slug_lower}}` tagged with `latest` and the release
+version.
+
 ## License
 
 Licensed under either of
