@@ -188,7 +188,7 @@ jobs:
                 with:
                     working-directory: /tmp/generated/example-ts
                     node-version-file: .node-version
-                    cache: true
+                    cache: false
                     run-install: false
             -   name: Install dependencies, check, test, and build
                 working-directory: /tmp/generated/example-ts
