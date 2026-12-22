@@ -79,6 +79,23 @@ jobs:
                         fi
                     done
 
+            -   name: Validate post-generation hooks with Python 3.10
+                run: |
+                    set -euo pipefail
+                    mkdir -p /tmp/generated-py310
+                    while read -r template config; do
+                        uvx --python 3.10 --from "cookiecutter==${COOKIECUTTER_VERSION}" cookiecutter --no-input --config-file "$config" -o /tmp/generated-py310 "$template"
+                    done <<'EOF'
+                    template/cuda .github/configs/template_inputs_cuda_cmake.yml
+                    template/cuda .github/configs/template_inputs_cuda_xmake.yml
+                    template/cxx .github/configs/template_inputs_cxx_cmake.yml
+                    template/cxx .github/configs/template_inputs_cxx_xmake.yml
+                    template/go .github/configs/template_inputs_go.yml
+                    template/py .github/configs/template_inputs_py.yml
+                    template/rs .github/configs/template_inputs_rs.yml
+                    template/ts .github/configs/template_inputs_ts.yml
+                    EOF
+
             -   uses: actions/setup-go@v7
                 with:
                     go-version: ${{ env.GO_VERSION }}
