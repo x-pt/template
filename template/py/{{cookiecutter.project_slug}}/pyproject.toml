@@ -5,12 +5,12 @@ build-backend = "hatchling.build"
 [project]
 name = "{{cookiecutter.project_slug}}"
 version = "{{cookiecutter.project_version}}"
-description = {{ cookiecutter.project_desc | tojson }}
+description = "{{ cookiecutter.project_desc | replace('\\', '\\\\') | replace('\"', '\\\"') }}"
 readme = "README.md"
 requires-python = ">={{cookiecutter.python_version}}"
 license = "MIT OR Apache-2.0"
 authors = [
-    { name = {{ cookiecutter.full_name | tojson }}, email = {{ cookiecutter.email | tojson }} },
+    { name = "{{ cookiecutter.full_name | replace('\\', '\\\\') | replace('\"', '\\\"') }}", email = "{{ cookiecutter.email | replace('\\', '\\\\') | replace('\"', '\\\"') }}" },
 ]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -67,7 +67,7 @@ omit = [
 ]
 
 [tool.coverage.paths]
-{{cookiecutter.package_name}} = ["src/{{cookiecutter.package_name}}", "*/{{cookiecutter.project_slug}}/src/{{cookiecutter.package_name}}"]
+"{{cookiecutter.package_name}}" = ["src/{{cookiecutter.package_name}}", "*/{{cookiecutter.project_slug}}/src/{{cookiecutter.package_name}}"]
 tests = ["tests", "*/{{cookiecutter.project_slug}}/tests"]
 
 [tool.coverage.report]

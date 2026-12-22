@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -61,6 +62,30 @@ def test_copy_without_render_only_on_cxx() -> None:
     assert generator.build_cookiecutter_json("cxx")["_copy_without_render"] == ["third_party"]
     for template_name in sorted(set(generator.TEMPLATE_CONFIGS) - {"cxx"}):
         assert "_copy_without_render" not in generator.build_cookiecutter_json(template_name)
+
+
+def test_template_pyproject_is_parseable_before_rendering() -> None:
+    """Unrendered template manifests must remain parseable by GitHub dependency graph tooling."""
+    path = generator.ROOT / "template" / "py" / "{{cookiecutter.project_slug}}" / "pyproject.toml"
+    parsed = tomllib.loads(path.read_text(encoding="utf-8"))
+    assert parsed["project"]["name"] == "{{cookiecutter.project_slug}}"
+
+
+def test_workflows_pin_actions_to_commit_shas() -> None:
+    """Every external GitHub Action reference must be pinned to a full commit SHA."""
+    workflows = list((generator.ROOT / ".github" / "workflows").glob("*.yml"))
+    workflows += list((generator.ROOT / ".github" / "workflows").glob("*.yaml"))
+    for template_dir in (generator.ROOT / "template").iterdir():
+        workflow_dir = template_dir / "{{cookiecutter.project_slug}}" / ".github" / "workflows"
+        if workflow_dir.is_dir():
+            workflows.extend(workflow_dir.glob("*.yml"))
+    for workflow in workflows:
+        for line_number, line in enumerate(workflow.read_text(encoding="utf-8").splitlines(), 1):
+            match = re.search(r"\buses:\s*([^\s@]+)@(\S+)", line)
+            if match:
+                assert re.fullmatch(r"[0-9a-f]{40}", match.group(2)), (
+                    f"{workflow}:{line_number} must pin {match.group(1)} to a 40-char commit SHA"
+                )
 
 
 def test_extra_vars_have_expected_defaults() -> None:
@@ -138,6 +163,11 @@ def test_special_characters_generate_valid_projects(tmp_path: Path) -> None:
             for yaml_file in project.rglob(pattern):
                 list(yaml.safe_load_all(yaml_file.read_text(encoding="utf-8")))
 
+        if template == "py":
+            pyproject = tomllib.loads((project / "pyproject.toml").read_text(encoding="utf-8"))
+            assert pyproject["project"]["description"] == context["project_desc"]
+            assert pyproject["project"]["authors"][0]["name"] == context["full_name"]
+
         docker = (project / ".github" / "workflows" / "docker.yml").read_text(encoding="utf-8")
         assert "ghcr.io/x-pt-org/special-test" in docker
         release = yaml.safe_load((project / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8"))
@@ -146,6 +176,27 @@ def test_special_characters_generate_valid_projects(tmp_path: Path) -> None:
             cmake = (project / "CMakeLists.txt").read_text(encoding="utf-8")
             assert "VERSION 1.2.3" in cmake
             assert 'DESCRIPTION "A \\"quoted\\" description: with colon #hash and \\\\ slash"' in cmake
+
+
+def test_default_dockerfiles_pin_base_images(tmp_path: Path) -> None:
+    """Rendered Dockerfiles pin every external base image by digest."""
+    cases = [(template, []) for template in ("py", "ts", "rs", "go", "cxx", "cuda")]
+    cases += [("cxx", ["cxx_build_tool=xmake"]), ("cuda", ["cxx_build_tool=xmake"])]
+    context = {"project_name": "Demo Project", "project_slug": "demo-project", "package_name": "demo_project"}
+    for template, extra_args in cases:
+        suffix = "-".join(extra_args) or "default"
+        output_dir = tmp_path / f"{template}-{suffix}"
+        result = _run_cookiecutter(template, context, output_dir, extra_args=extra_args)
+        assert result.returncode == 0, f"{template}: {result.stdout}\n{result.stderr}"
+        dockerfile = (output_dir / template / "demo-project" / "Dockerfile").read_text(encoding="utf-8")
+        for line in dockerfile.splitlines():
+            stripped = line.strip()
+            if not stripped.startswith("FROM "):
+                continue
+            image = stripped.split()[1]
+            if image in {"builder", "validator", "uv"}:
+                continue
+            assert "@sha256:" in image, f"{template} {suffix}: unpinned base image {image}"
 
 
 def test_invalid_context_is_rejected(tmp_path: Path) -> None:
