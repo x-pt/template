@@ -76,7 +76,7 @@ def test_template_manifests_are_parseable_before_rendering() -> None:
 
     go_mod = (template_root / "go" / "{{cookiecutter.project_slug}}" / "go.mod").read_text(encoding="utf-8")
     assert "module example.com/example\n" in go_mod
-    assert "\ngo 1.26\n" in go_mod
+    assert "\ngo 1.26.0\n" in go_mod
     assert "{{" not in go_mod
 
 
@@ -184,7 +184,7 @@ def test_special_characters_generate_valid_projects(tmp_path: Path) -> None:
         if template == "go":
             go_mod = (project / "go.mod").read_text(encoding="utf-8")
             assert go_mod.startswith("module github.com/X-Pt-Org/special-test\n")
-            assert "\ngo 1.27\n" in go_mod
+            assert "\ngo 1.27.0\n" in go_mod
 
         docker = (project / ".github" / "workflows" / "docker.yml").read_text(encoding="utf-8")
         assert "ghcr.io/x-pt-org/special-test" in docker
