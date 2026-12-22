@@ -1,5 +1,5 @@
 # Stage 1: Build the Rust project using the official Rust image
-FROM rust:1-bookworm AS builder
+FROM rust:1.100-bookworm AS builder
 
 WORKDIR /app
 

@@ -76,7 +76,7 @@ def test_template_manifests_are_parseable_before_rendering() -> None:
 
     go_mod = (template_root / "go" / "{{cookiecutter.project_slug}}" / "go.mod").read_text(encoding="utf-8")
     assert "module example.com/example\n" in go_mod
-    assert "\ngo 1.23\n" in go_mod
+    assert "\ngo 1.26\n" in go_mod
     assert "{{" not in go_mod
 
 
@@ -242,6 +242,12 @@ def test_default_dockerfiles_use_readable_base_tags(tmp_path: Path) -> None:
             if image in {"builder", "validator", "uv"}:
                 continue
             assert ":latest" not in image, f"{template} {suffix}: floating latest base image {image}"
+        if template == "rs":
+            cargo_toml = tomllib.loads(
+                (output_dir / template / "demo-project" / "Cargo.toml").read_text(encoding="utf-8")
+            )
+            rust_version = cargo_toml["package"]["rust-version"]
+            assert f"FROM rust:{rust_version}-bookworm AS builder" in dockerfile
 
 
 def test_xmake_generation_removes_cmake_files(tmp_path: Path) -> None:
@@ -269,6 +275,9 @@ def test_invalid_context_is_rejected(tmp_path: Path) -> None:
         ("py", {"python_version": "3.16"}),
         ("py", {"python_version": "3.99"}),
         ("go", {"go_version": "1.22"}),
+        ("go", {"go_version": "1.23"}),
+        ("go", {"go_version": "1.24"}),
+        ("go", {"go_version": "1.25"}),
         ("go", {"go_version": "1.99"}),
         ("ts", {"node_version": "18"}),
         ("ts", {"node_version": "20"}),

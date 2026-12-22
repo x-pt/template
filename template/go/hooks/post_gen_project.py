@@ -45,13 +45,13 @@ if not re.fullmatch(r"[^@\s]+@[^@\s]+", email):
     fail("email must be a valid email address")
 if not re.fullmatch(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", project_version):
     fail("project_version must be a semantic version such as 0.0.1")
-if go_version not in {"1.23", "1.24", "1.25", "1.26", "1.27"}:
-    fail("go_version must be one of 1.23, 1.24, 1.25, 1.26, or 1.27")
+if go_version not in {"1.26", "1.27"}:
+    fail("go_version must be one of 1.26 or 1.27")
 
 go_mod = Path("go.mod")
 go_mod_text = go_mod.read_text(encoding="utf-8")
 module_line = "module example.com/example"
-go_line = "go 1.23"
+go_line = "go 1.26"
 if go_mod_text.count(module_line) != 1 or go_mod_text.count(go_line) != 1:
     fail("go.mod is missing the expected module or go version placeholder")
 go_mod.write_text(
