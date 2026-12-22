@@ -16,8 +16,3 @@ target("{{cookiecutter.project_slug}}-tests")
             target:add("includedirs", cuda.includedirs)
         end
     end)
-
-    -- Define test run command
-    -- after_build(function (target)
-    --     os.exec("%s", target:targetfile())
-    -- end)

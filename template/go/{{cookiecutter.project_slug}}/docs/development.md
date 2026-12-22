@@ -34,15 +34,16 @@ make run
 make test
 ```
 
-## Lint
+## Lint and format
 
 ```bash
+make fmt
 make lint
 ```
 
-`make lint` runs `go vet ./...`, `gofmt`, and `golangci-lint`. The repository
-ships a `.pre-commit-config.yaml` configuration; `make init` installs hooks
-when `prek` is available.
+`make fmt` formats packages with `go fmt ./...`. `make lint` runs `go vet ./...`,
+`gofmt`, and `golangci-lint`. The repository ships a `.pre-commit-config.yaml`
+configuration; `make init` installs hooks when `prek` is available.
 
 ## Project layout
 

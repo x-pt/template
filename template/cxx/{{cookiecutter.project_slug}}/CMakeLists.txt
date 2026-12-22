@@ -9,22 +9,19 @@ project(
     LANGUAGES CXX
 )
 
-# ===== Project-wide Configuration =====
-# Extend CMake module path for custom modules
+# ===== Project Configuration =====
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake)
 
-# C++ Standard and Compilation Settings
 set(CMAKE_CXX_STANDARD {{cookiecutter.cxx_standard_version}})
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# Default build type with configuration
 if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Choose the type of build" FORCE)
 endif()
 
-# Standardized output directories with generator expressions
+# Output directories
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "$<1:${CMAKE_BINARY_DIR}/bin>")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "$<1:${CMAKE_BINARY_DIR}/lib>")
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "$<1:${CMAKE_BINARY_DIR}/lib>")
@@ -60,14 +57,12 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(httplib)
 
-# ===== Source File Discovery =====
-# Centralized source file discovery with better organization
+# ===== Sources =====
 set(PROJECT_SOURCE_DIRS
     ${CMAKE_SOURCE_DIR}/src
     ${CMAKE_SOURCE_DIR}/include
 )
 
-# Advanced file discovery with more robust configuration
 foreach(DIR ${PROJECT_SOURCE_DIRS})
     file(GLOB_RECURSE CURRENT_HEADERS
         CONFIGURE_DEPENDS
@@ -86,19 +81,16 @@ foreach(DIR ${PROJECT_SOURCE_DIRS})
     list(APPEND PROJECT_SOURCES ${CURRENT_SOURCES})
 endforeach()
 
-# Remove duplicates to prevent potential compilation issues
 list(REMOVE_DUPLICATES PROJECT_HEADERS)
 list(REMOVE_DUPLICATES PROJECT_SOURCES)
 list(FILTER PROJECT_SOURCES EXCLUDE REGEX "/main\\.cpp$")
 
-# ===== Library Target =====
-# Create modular library with comprehensive configurations
+# ===== Library =====
 add_library(${PROJECT_NAME}_lib STATIC
     ${PROJECT_HEADERS}
     ${PROJECT_SOURCES}
 )
 
-# Intelligent library linking and include management
 target_link_libraries(${PROJECT_NAME}_lib
     PUBLIC
     spdlog::spdlog
@@ -106,14 +98,12 @@ target_link_libraries(${PROJECT_NAME}_lib
     httplib::httplib
 )
 
-# Advanced include directory management
 target_include_directories(${PROJECT_NAME}_lib
     PUBLIC
     $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/include>
 )
 
-# ===== Compiler-Specific Optimizations =====
-# Robust compiler detection and configuration
+# ===== Compiler Warnings =====
 if(MSVC)
     target_compile_options(${PROJECT_NAME}_lib PRIVATE
         /W4           # Higher warning level

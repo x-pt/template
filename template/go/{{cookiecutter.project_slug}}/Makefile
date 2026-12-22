@@ -1,4 +1,4 @@
-.PHONY: help init image run build test lint compose-up compose-down clean
+.PHONY: help init image run build test lint fmt compose-up compose-down clean
 .DEFAULT_GOAL := help
 
 APP_NAME := {{cookiecutter.project_slug}}
@@ -35,6 +35,10 @@ lint:
 	@go vet ./...
 	@test -z "$$(gofmt -l .)"
 	@go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_LINT_VERSION) run ./...
+
+# format
+fmt:
+	@go fmt ./...
 
 # Start a compose service
 compose-up:

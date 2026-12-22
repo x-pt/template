@@ -1,4 +1,4 @@
-.PHONY: help init build test lint typecheck image compose-up compose-down clean
+.PHONY: help init build test lint format typecheck image compose-up compose-down clean
 .DEFAULT_GOAL := help
 
 APP_NAME := {{cookiecutter.project_slug}}
@@ -18,6 +18,10 @@ test:
 # Lint and format check
 lint:
 	@pnpm lint
+
+# Format code
+format:
+	@pnpm format
 
 # Type check
 typecheck:

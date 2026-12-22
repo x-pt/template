@@ -15,12 +15,7 @@ var rootCmd = &cobra.Command{
 	Use:     "{{cookiecutter.project_slug}}",
 	Short:   {{ cookiecutter.project_desc | tojson }},
 	Version: "{{cookiecutter.project_version}}",
-	Long: `A long desc for the {{cookiecutter.project_slug}}.
-Such as:
-- Feature1
-- Feature2
-- Feature3
-`,
+	Long:    {{ cookiecutter.project_desc | tojson }},
 	Run: func(cmd *cobra.Command, args []string) {
 		fmt.Printf("{{cookiecutter.project_slug}} {{cookiecutter.project_version}}\n")
 	},
