@@ -53,7 +53,7 @@ Before you start, make sure you have the following installed on your system:
     make init
     ```
 
-   This step syncs dependencies and installs the Git hooks with `prek`, ensuring your code adheres to the project’s coding standards before each commit.
+   This step syncs dependencies and installs the Git hooks with `prek`, ensuring your code adheres to the project’s coding standards before each commit. Commit the generated `uv.lock` so local and CI installs resolve the same dependency versions.
 
 ## Running Tests
 

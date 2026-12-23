@@ -1,4 +1,0 @@
-# Keep the committed lockfile portable across local mirrors and CI.
-[[index]]
-url = "https://pypi.org/simple"
-default = true

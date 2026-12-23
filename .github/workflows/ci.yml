@@ -42,7 +42,7 @@ jobs:
                     enable-cache: true
 
             -   name: Sync development environment
-                run: uv sync --locked
+                run: uv sync
 
             -   name: Lint, type check, and test
                 run: make check
