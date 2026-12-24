@@ -2,7 +2,7 @@
 
 [global]
 disable = ["MD029", "MD034", "MD036", "MD059", "MD033", "MD025"]
-respect_gitignore = true
+respect-gitignore = true
 exclude = [".git", ".venv", "CHANGELOG.md", "LICENSE.md", "template/**/CHANGELOG.md"]
 
 [MD004]
