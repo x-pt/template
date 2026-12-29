@@ -96,8 +96,8 @@ my-project/
 
 ### Go
 
-- Standard Go module layout with `cmd/`, `internal/`, and `docs/`, wired with Cobra and Viper.
-- `gofmt`, `go vet`, GolangCI-Lint v2, prek hooks, and a root command test.
+- Standard Go module layout with a thin `cmd/<project>/main.go`, `internal/cli`, `internal/config`, and `docs/`.
+- `gofmt`, `go vet`, GolangCI-Lint v2, prek hooks, behavior tests, and ldflags version injection.
 - GoReleaser builds cross-platform release archives and checksums on version tags.
 - Multi-stage distroless Docker image and Compose setup; `go.sum` is committed.
 

@@ -19,15 +19,21 @@ make build
 ## Configuration
 
 The root command accepts `--config <path>` for an explicit configuration file.
-Without it, Viper searches:
+Without it, Viper searches the platform user config directory
+(`os.UserConfigDir()`) under `{{cookiecutter.project_slug}}/config.yaml`, then
+`./config/config.yaml`. A missing configuration file is not an error; defaults
+are used instead.
 
-- `$HOME/.config/{{cookiecutter.project_slug}}/config.yaml`
-- `./config/config.yaml`
+Configuration keys use the `{{ cookiecutter.project_slug | replace('-', '_') | upper }}_`
+environment prefix with `.` and `-` replaced by `_`. For example,
+`{{ cookiecutter.project_slug | replace('-', '_') | upper }}_APP_NAME` overrides
+`app.name` in the config file. The root command prints the configured
+`app.name` followed by the version.
 
-Environment variables are also read through Viper. A missing configuration file
-is not an error; defaults are used instead.
+## Commands and packages
 
-## Add commands
-
-Create new Cobra commands in `cmd/` and attach them to `rootCmd` in `init()`.
-Keep reusable packages under `internal/`.
+Create new Cobra commands in `internal/cli/` and attach them to the root
+command returned by `NewRootCmd`. Keep reusable packages under `internal/`.
+The executable entry point stays in `cmd/{{cookiecutter.project_slug}}/main.go`;
+`internal/cli` owns command behavior so it can be tested without calling
+`os.Exit`.

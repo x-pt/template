@@ -42,6 +42,7 @@ jobs:
                     tags: |
                         ghcr.io/{{cookiecutter.__gh_slug_lower}}:latest
                         ghcr.io/{{cookiecutter.__gh_slug_lower}}:{{ "${{ env.RELEASE_VERSION }}" }}
+                    build-args: VERSION={{ "${{ env.RELEASE_VERSION }}" }}
             -   name: Test it before Push
                 run: |
                     docker run --rm "ghcr.io/{{cookiecutter.__gh_slug_lower}}:${RELEASE_VERSION}"
@@ -54,3 +55,4 @@ jobs:
                     tags: |
                         ghcr.io/{{cookiecutter.__gh_slug_lower}}:latest
                         ghcr.io/{{cookiecutter.__gh_slug_lower}}:{{ "${{ env.RELEASE_VERSION }}" }}
+                    build-args: VERSION={{ "${{ env.RELEASE_VERSION }}" }}

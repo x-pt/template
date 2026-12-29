@@ -20,7 +20,8 @@ This downloads the Go module dependencies declared in `go.mod`.
 make build
 ```
 
-The binary is written to `bin/{{cookiecutter.project_slug}}`.
+The binary is written to `bin/{{cookiecutter.project_slug}}`. `make build` injects the
+version from the nearest Git tag (falling back to the template version).
 
 ## Run
 
@@ -47,7 +48,9 @@ configuration; `make init` installs hooks when `prek` is available.
 
 ## Project layout
 
-- `main.go`: executable entry point.
-- `cmd/`: Cobra commands and configuration initialization.
-- `internal/`: private application packages.
+- `cmd/{{cookiecutter.project_slug}}/main.go`: thin executable entry point and
+  signal-aware context setup.
+- `internal/cli/`: Cobra command construction, output handling, and CLI tests.
+- `internal/config/`: Viper configuration loading, environment prefix, and
+  default configuration lookup.
 - `docs/`: usage, development, and troubleshooting guides.

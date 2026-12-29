@@ -11,9 +11,9 @@ verify with `go version`.
 
 ## Unexpected configuration values
 
-Check which configuration file Viper loaded by running the command; the startup
-log prints the file path when one is found. Use `--config <path>` to select a
-file explicitly.
+Use `--config <path>` to select a configuration file explicitly and verify
+that its keys match the documented environment prefix and `app.name` setting.
+Invalid configuration files are reported by the command and exit non-zero.
 
 ## Build fails on Windows
 

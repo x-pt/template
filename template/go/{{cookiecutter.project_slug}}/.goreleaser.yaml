@@ -5,9 +5,12 @@ before:
     - go mod tidy
 
 builds:
-  - main: .
+  - main: ./cmd/{{cookiecutter.project_slug}}
+    binary: {{cookiecutter.project_slug}}
     env:
       - CGO_ENABLED=0
+    ldflags:
+      - '-s -w -X github.com/{{cookiecutter.__gh_slug}}/internal/cli.Version={{ "{{ .Version }}" }}'
     goos:
       - linux
       - darwin

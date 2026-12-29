@@ -3,6 +3,8 @@
 
 APP_NAME := {{cookiecutter.project_slug}}
 GOLANGCI_LINT_VERSION := v2.16.0
+VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo {{cookiecutter.project_version}})
+LDFLAGS := -s -w -X github.com/{{cookiecutter.__gh_slug}}/internal/cli.Version=$(VERSION)
 
 # init
 init:
@@ -19,12 +21,12 @@ image:
 
 # run
 run:
-	@go run .
+	@go run -ldflags="$(LDFLAGS)" ./cmd/$(APP_NAME)
 
 # build
 build:
 	@mkdir -p bin
-	@go build -trimpath -ldflags="-w -s" -o bin/ .
+	@go build -trimpath -ldflags="$(LDFLAGS)" -o bin/$(APP_NAME) ./cmd/$(APP_NAME)
 
 # test
 test:
